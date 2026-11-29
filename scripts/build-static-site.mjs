@@ -336,61 +336,65 @@ function renderPage({
   </header>
 
   <!-- Mobile Fullscreen Navigation Drawer -->
-  <aside id="mobile-drawer" class="mobile-drawer glass glass--strong" aria-label="${dict.nav.menu}" inert>
-    <div class="mobile-drawer-header">
-      <span class="brand-text">
-        Marrakech Séminaire
-        <small>Maison d'Hôtes</small>
-      </span>
-      <button type="button" class="btn-ghost glass glass--pill btn-sm btn-close-drawer" aria-label="${dict.nav.close}">
-        ${dict.nav.close} ✕
-      </button>
-    </div>
-
-    <ul class="mobile-nav-list">
-      <li class="mobile-nav-item">
-        <a href="${urlFor(lang, '')}">${dict.nav.home}</a>
-      </li>
-      <li class="mobile-nav-item">
-        <a href="${urlFor(lang, 'about-us')}">${dict.nav.about}</a>
-      </li>
-      <li class="mobile-nav-item">
-        <button type="button" class="mobile-accordion-trigger" aria-expanded="false">
-          <span>${dict.nav.services}</span>
-          <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="${dict.nav.menu}" inert>
+    <div class="sm-layer" aria-hidden="true"></div>
+    <div class="sm-layer" aria-hidden="true"></div>
+    <div class="sm-panel glass glass--strong">
+      <div class="mobile-drawer-header">
+        <span class="brand-text">
+          Marrakech Séminaire
+          <small>Maison d'Hôtes</small>
+        </span>
+        <button type="button" class="btn-ghost glass glass--pill btn-sm btn-close-drawer" aria-label="${dict.nav.close}">
+          ${dict.nav.close} ✕
         </button>
-        <div class="mobile-accordion-content">
-          ${Object.keys(servicesData).map(k => {
-            const s = servicesData[k];
-            const svcUrl = urlFor(lang, 'nos-services/' + s.slug);
-            const isCurrentSvc = slug === 'nos-services/' + s.slug;
-            return `<a href="${svcUrl}" ${isCurrentSvc ? 'aria-current="page"' : ''}>${s.title[lang] || s.title.fr}</a>`;
-          }).join('')}
-        </div>
-      </li>
-      <li class="mobile-nav-item">
-        <a href="${urlFor(lang, 'events')}">${dict.nav.events}</a>
-      </li>
-      <li class="mobile-nav-item">
-        <a href="${urlFor(lang, 'contact')}">${dict.nav.contact}</a>
-      </li>
-    </ul>
-
-    <div class="mobile-drawer-footer">
-      <!-- Language Switcher in Mobile Drawer -->
-      <div class="lang-switcher" style="justify-content: center; font-size: 14px; --language-index:${lang === 'fr' ? 0 : lang === 'en' ? 1 : 2}">
-        <span class="lang-pill-indicator" aria-hidden="true"></span>
-        <a href="${urlFor('fr', slug)}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}">FR</a>
-        <a href="${urlFor('en', slug)}" class="lang-link ${lang === 'en' ? 'is-active' : ''}">EN</a>
-        <a href="${urlFor('es', slug)}" class="lang-link ${lang === 'es' ? 'is-active' : ''}">ES</a>
       </div>
 
-      <a href="tel:+212619918223" class="btn-ghost glass glass--pill" style="width: 100%;">
-        ${dict.nav.call} : +212 619 918 223
-      </a>
-      <button type="button" class="btn-gold js-open-quote" style="width: 100%;">
-        ${dict.nav.quoteBtn}
-      </button>
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item">
+          <a class="sm-item" href="${urlFor(lang, '')}"><span>${dict.nav.home}</span></a>
+        </li>
+        <li class="mobile-nav-item">
+          <a class="sm-item" href="${urlFor(lang, 'about-us')}"><span>${dict.nav.about}</span></a>
+        </li>
+        <li class="mobile-nav-item">
+          <button type="button" class="mobile-accordion-trigger sm-item" aria-expanded="false">
+            <span>${dict.nav.services}</span>
+            <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="mobile-accordion-content">
+            ${Object.keys(servicesData).map(k => {
+              const s = servicesData[k];
+              const svcUrl = urlFor(lang, 'nos-services/' + s.slug);
+              const isCurrentSvc = slug === 'nos-services/' + s.slug;
+              return `<a href="${svcUrl}" ${isCurrentSvc ? 'aria-current="page"' : ''}>${s.title[lang] || s.title.fr}</a>`;
+            }).join('')}
+          </div>
+        </li>
+        <li class="mobile-nav-item">
+          <a class="sm-item" href="${urlFor(lang, 'events')}"><span>${dict.nav.events}</span></a>
+        </li>
+        <li class="mobile-nav-item">
+          <a class="sm-item" href="${urlFor(lang, 'contact')}"><span>${dict.nav.contact}</span></a>
+        </li>
+      </ul>
+
+      <div class="mobile-drawer-footer">
+        <!-- Language Switcher in Mobile Drawer -->
+        <div class="lang-switcher" style="justify-content: center; font-size: 14px; --language-index:${lang === 'fr' ? 0 : lang === 'en' ? 1 : 2}">
+          <span class="lang-pill-indicator" aria-hidden="true"></span>
+          <a href="${urlFor('fr', slug)}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}">FR</a>
+          <a href="${urlFor('en', slug)}" class="lang-link ${lang === 'en' ? 'is-active' : ''}">EN</a>
+          <a href="${urlFor('es', slug)}" class="lang-link ${lang === 'es' ? 'is-active' : ''}">ES</a>
+        </div>
+
+        <a href="tel:+212619918223" class="btn-ghost glass glass--pill" style="width: 100%;">
+          ${dict.nav.call} : +212 619 918 223
+        </a>
+        <button type="button" class="btn-gold js-open-quote" style="width: 100%;">
+          ${dict.nav.quoteBtn}
+        </button>
+      </div>
     </div>
   </aside>
 

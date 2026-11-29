@@ -362,6 +362,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const accordionTriggers = document.querySelectorAll('.mobile-accordion-trigger');
 
   if (mobileToggle && mobileDrawer) {
+    mobileDrawer.querySelectorAll('.mobile-nav-list > .mobile-nav-item > .sm-item')
+      .forEach((item, index) => item.style.setProperty('--i', index));
+
     const openDrawer = () => {
       mobileDrawer.classList.add('is-open');
       mobileDrawer.removeAttribute('inert');
@@ -385,6 +388,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     btnCloseDrawer?.addEventListener('click', () => closeDrawer());
+
+    mobileDrawer.addEventListener('click', (e) => {
+      if (e.target === mobileDrawer) closeDrawer(false);
+    });
 
     mobileDrawer.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {

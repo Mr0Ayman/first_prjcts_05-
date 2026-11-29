@@ -830,16 +830,10 @@ ul, ol {
 .mobile-drawer {
   position: fixed;
   inset: 0;
-  background: var(--bg-drawer);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   z-index: 10001;
-  display: none;
-  flex-direction: column;
-  padding: 24px var(--section-pad-x);
-  overflow-y: auto;
+  display: block;
 }
-.mobile-drawer.glass--strong {
+.sm-panel.glass--strong {
   --glass-local-tint: color-mix(in srgb, var(--bg-drawer) 90%, transparent);
   --glass-border: var(--border-color-strong);
   background: color-mix(in srgb, var(--bg-drawer) 90%, transparent);
@@ -849,9 +843,6 @@ ul, ol {
   background: color-mix(in srgb, var(--bg-drawer) 90%, transparent);
   color: var(--text-primary);
   border-color: var(--border-color);
-}
-.mobile-drawer.is-open {
-  display: flex;
 }
 .mobile-drawer-header {
   display: flex;
@@ -2304,7 +2295,7 @@ html:has(dialog.photo-viewer-dialog[open]) {
   opacity: .82;
 }
 .nav-pill > ul, .dropdown-menu > a, .lang-switcher > a,
-.mobile-drawer > .mobile-drawer-header, .mobile-drawer > .mobile-nav-list, .mobile-drawer > .mobile-drawer-footer,
+.mobile-drawer > .sm-panel > .mobile-drawer-header, .mobile-drawer > .sm-panel > .mobile-nav-list, .mobile-drawer > .sm-panel > .mobile-drawer-footer,
 .modal-card > .modal-scroll-container, .service-card > * { position: relative; z-index: 1; }
 .album-card::before { -webkit-backdrop-filter: blur(2px) saturate(150%); backdrop-filter: blur(2px) saturate(150%); }
 .glass--pill { --glass-radius: var(--radius-full); border-radius: var(--glass-radius); }
@@ -2325,7 +2316,7 @@ html:has(dialog.photo-viewer-dialog[open]) {
     radial-gradient(ellipse at 10% 82%, rgba(185,110,79,.06), transparent 30%);
 }
 .dropdown-menu.glass { --glass-local-tint: rgba(26,45,36,.97); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); z-index: 100; }
-.mobile-drawer.glass { --glass-local-tint: color-mix(in srgb, var(--bg-drawer) 90%, transparent); --glass-border: var(--border-color-strong); position: fixed; inset: 0; z-index: 10001; border: 0; border-radius: 0; }
+.sm-panel.glass { --glass-local-tint: color-mix(in srgb, var(--bg-drawer) 90%, transparent); --glass-border: var(--border-color-strong); border: 0; border-radius: 0; }
 .modal-card.glass { --glass-local-tint: color-mix(in srgb, var(--bg-card) 96%, transparent); color: var(--text-primary); }
 .album-card.glass { --glass-local-tint: rgba(248,246,240,.11); }
 .album-card::before { z-index: 1; }
@@ -2370,7 +2361,6 @@ html:has(dialog.photo-viewer-dialog[open]) {
   .header-inner { gap: 12px; }
   .header-actions { margin-left: auto; gap: 8px; }
   .header-actions > .js-open-quote { display: none; }
-  .mobile-drawer { inset-inline-start: auto; inset-inline-end: 0; }
   .header-inner { padding-right: calc(var(--section-pad-x) + env(safe-area-inset-right, 0px)); }
 }
 @media (max-width: 480px) {
@@ -2384,7 +2374,7 @@ html:has(dialog.photo-viewer-dialog[open]) {
   .sec-title { font-size: clamp(1.45rem, 7vw, 2rem); letter-spacing: .04em; }
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  .glass, .glass--strong, .mobile-drawer.glass, .btn-ghost {
+  .glass, .glass--strong, .sm-panel.glass, .btn-ghost {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     background: var(--forest) !important;
@@ -2414,7 +2404,7 @@ html:has(dialog.photo-viewer-dialog[open]) {
   .theme-switcher { order: 2; margin-left: auto; }
   .header-actions > .lang-switcher { order: 3; display: flex; }
   .header-actions > .js-open-quote { display: none; }
-  .mobile-drawer { inset-inline-start: 0; inset-inline-end: auto; width: min(420px, 100vw); }
+  .sm-panel { left: 0; right: auto; width: min(420px, 100vw); }
 }
 @media (max-width: 480px) {
   .site-header { width: calc(100% - 16px); }
@@ -2546,6 +2536,118 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
 @media (prefers-reduced-motion: reduce) {
   .lang-pill-indicator, .mobile-toggle span::before, .mobile-toggle span::after,
   .dropdown-menu { transition-duration: .01ms; }
+}
+
+.mobile-drawer {
+  --surface: var(--bg-surface);
+  isolation: isolate;
+  overflow: visible;
+  padding: 0;
+  pointer-events: none;
+}
+.mobile-drawer.is-open {
+  pointer-events: auto;
+}
+.sm-layer,
+.sm-panel {
+  position: fixed;
+  top: 0;
+  width: min(420px, 100vw);
+  height: 100dvh;
+  will-change: transform;
+}
+.sm-layer {
+  pointer-events: none;
+  background: var(--accent);
+  transform: translateX(calc(-100% - 16px));
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.sm-layer:first-child {
+  left: 16px;
+  z-index: 0;
+}
+.sm-layer:nth-child(2) {
+  left: 8px;
+  z-index: 1;
+  background: var(--surface);
+  transform: translateX(calc(-100% - 8px));
+}
+.sm-panel {
+  left: 0;
+  right: auto;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 24px var(--section-pad-x);
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.mobile-drawer.is-open .sm-layer,
+.mobile-drawer.is-open .sm-panel {
+  transform: translateX(0);
+}
+.mobile-drawer.is-open .sm-layer:first-child {
+  transition-duration: .5s;
+  transition-delay: 0s;
+}
+.mobile-drawer.is-open .sm-layer:nth-child(2) {
+  transition-duration: .5s;
+  transition-delay: .07s;
+}
+.mobile-drawer.is-open .sm-panel {
+  transition-duration: .5s;
+  transition-delay: .14s;
+}
+.mobile-drawer .sm-panel.glass:hover,
+.mobile-drawer .sm-panel.glass:active {
+  transform: translateX(-100%);
+  opacity: 1;
+}
+.mobile-drawer.is-open .sm-panel.glass:hover,
+.mobile-drawer.is-open .sm-panel.glass:active {
+  transform: translateX(0);
+}
+.sm-item {
+  overflow: hidden;
+}
+.sm-item > span {
+  display: block;
+  transform: translateY(120%) rotate(6deg);
+  opacity: 0;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
+}
+.mobile-drawer.is-open .sm-item > span {
+  transform: translateY(0) rotate(0);
+  opacity: 1;
+  transition-duration: .7s;
+  transition-delay: calc(.35s + var(--i, 0) * .08s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sm-layer,
+  .sm-panel,
+  .mobile-drawer.is-open .sm-layer,
+  .mobile-drawer.is-open .sm-panel {
+    transform: none;
+    opacity: 0;
+    transition: opacity .2s ease;
+    transition-delay: 0s;
+  }
+  .mobile-drawer.is-open .sm-layer,
+  .mobile-drawer.is-open .sm-panel {
+    opacity: 1;
+  }
+  .sm-item > span,
+  .mobile-drawer.is-open .sm-item > span {
+    transform: none;
+    opacity: 0;
+    transition: opacity .2s ease;
+    transition-delay: 0s;
+  }
+  .mobile-drawer.is-open .sm-item > span {
+    opacity: 1;
+  }
 }
 
     /* ==========================================================================
@@ -3795,56 +3897,60 @@ html[data-theme="3"] .theme-swatch[data-theme-btn="3"] {
   </header>
 
   <!-- Mobile Fullscreen Navigation Drawer -->
-  <aside id="mobile-drawer" class="mobile-drawer glass glass--strong" aria-label="Menu" inert>
-    <div class="mobile-drawer-header">
-      <span class="brand-text">
-        Marrakech Séminaire
-        <small>Maison d'Hôtes</small>
-      </span>
-      <button type="button" class="btn-ghost glass glass--pill btn-sm btn-close-drawer" aria-label="Fermer">
-        Fermer ✕
-      </button>
-    </div>
-
-    <ul class="mobile-nav-list">
-      <li class="mobile-nav-item">
-        <a href="/">Accueil</a>
-      </li>
-      <li class="mobile-nav-item">
-        <a href="/about-us/">À propos</a>
-      </li>
-      <li class="mobile-nav-item">
-        <button type="button" class="mobile-accordion-trigger" aria-expanded="false">
-          <span>Nos Services</span>
-          <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Menu" inert>
+    <div class="sm-layer" aria-hidden="true"></div>
+    <div class="sm-layer" aria-hidden="true"></div>
+    <div class="sm-panel glass glass--strong">
+      <div class="mobile-drawer-header">
+        <span class="brand-text">
+          Marrakech Séminaire
+          <small>Maison d'Hôtes</small>
+        </span>
+        <button type="button" class="btn-ghost glass glass--pill btn-sm btn-close-drawer" aria-label="Fermer">
+          Fermer ✕
         </button>
-        <div class="mobile-accordion-content">
-          <a href="/nos-services/seminaires/" >Séminaires d'entreprise</a><a href="/nos-services/mariages/" >Mariages d'exception</a><a href="/nos-services/anniversaires/" >Anniversaires & Célébrations</a><a href="/nos-services/team-building/" >Team building</a><a href="/nos-services/fetes-de-famille/" >Fêtes de famille</a><a href="/nos-services/lancements-de-produit/" >Lancements de produit</a><a href="/nos-services/stages-de-yoga/" >Stages de yoga & bien-être</a><a href="/nos-services/soirees-et-animations/" >Soirées et animations</a>
-        </div>
-      </li>
-      <li class="mobile-nav-item">
-        <a href="/events/">Événements</a>
-      </li>
-      <li class="mobile-nav-item">
-        <a href="/contact/">Contact</a>
-      </li>
-    </ul>
-
-    <div class="mobile-drawer-footer">
-      <!-- Language Switcher in Mobile Drawer -->
-      <div class="lang-switcher" style="justify-content: center; font-size: 14px; --language-index:0">
-        <span class="lang-pill-indicator" aria-hidden="true"></span>
-        <a href="/nos-services/" class="lang-link is-active">FR</a>
-        <a href="/en/nos-services/" class="lang-link ">EN</a>
-        <a href="/es/nos-services/" class="lang-link ">ES</a>
       </div>
 
-      <a href="tel:+212619918223" class="btn-ghost glass glass--pill" style="width: 100%;">
-        Appeler : +212 619 918 223
-      </a>
-      <button type="button" class="btn-gold js-open-quote" style="width: 100%;">
-        Demander un devis
-      </button>
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item">
+          <a class="sm-item" href="/"><span>Accueil</span></a>
+        </li>
+        <li class="mobile-nav-item">
+          <a class="sm-item" href="/about-us/"><span>À propos</span></a>
+        </li>
+        <li class="mobile-nav-item">
+          <button type="button" class="mobile-accordion-trigger sm-item" aria-expanded="false">
+            <span>Nos Services</span>
+            <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="mobile-accordion-content">
+            <a href="/nos-services/seminaires/" >Séminaires d'entreprise</a><a href="/nos-services/mariages/" >Mariages d'exception</a><a href="/nos-services/anniversaires/" >Anniversaires & Célébrations</a><a href="/nos-services/team-building/" >Team building</a><a href="/nos-services/fetes-de-famille/" >Fêtes de famille</a><a href="/nos-services/lancements-de-produit/" >Lancements de produit</a><a href="/nos-services/stages-de-yoga/" >Stages de yoga & bien-être</a><a href="/nos-services/soirees-et-animations/" >Soirées et animations</a>
+          </div>
+        </li>
+        <li class="mobile-nav-item">
+          <a class="sm-item" href="/events/"><span>Événements</span></a>
+        </li>
+        <li class="mobile-nav-item">
+          <a class="sm-item" href="/contact/"><span>Contact</span></a>
+        </li>
+      </ul>
+
+      <div class="mobile-drawer-footer">
+        <!-- Language Switcher in Mobile Drawer -->
+        <div class="lang-switcher" style="justify-content: center; font-size: 14px; --language-index:0">
+          <span class="lang-pill-indicator" aria-hidden="true"></span>
+          <a href="/nos-services/" class="lang-link is-active">FR</a>
+          <a href="/en/nos-services/" class="lang-link ">EN</a>
+          <a href="/es/nos-services/" class="lang-link ">ES</a>
+        </div>
+
+        <a href="tel:+212619918223" class="btn-ghost glass glass--pill" style="width: 100%;">
+          Appeler : +212 619 918 223
+        </a>
+        <button type="button" class="btn-gold js-open-quote" style="width: 100%;">
+          Demander un devis
+        </button>
+      </div>
     </div>
   </aside>
 
