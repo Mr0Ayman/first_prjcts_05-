@@ -18,46 +18,176 @@
    --sage  (#899783) NEVER used as text (fails 4.5:1 on both forest and sand)
    ========================================================================== */
 
+:root,
+html[data-theme="1"] {
+  /* ── Style 1 "Deep teal" (Default) ────────────────────────────────── */
+  --bg-page:            #0c314a;
+  --bg-surface:         #3b7772;
+  --bg-card:            #133e5b;
+  --bg-card-hover:      #1a4d6f;
+  --bg-topbar:          #082436;
+  --bg-header-sticky:   rgba(12, 49, 74, 0.95);
+  --bg-header-transparent: rgba(12, 49, 74, 0.0);
+  --bg-input:           var(--bg-card);
+  --bg-modal:           #133e5b;
+  --bg-drawer:          var(--bg-card);
+
+  --border-color:       rgba(251, 255, 255, 0.20);
+  --border-color-strong: rgba(251, 255, 255, 0.42);
+
+  --text-primary:       #ffffff;
+  --text-secondary:     #f1fbf8;
+  --text-muted:         #f1fbf8;
+  --text-on-light:      #0c314a;
+  --text-muted-on-light:#355867;
+  --text-on-topbar:     #f1fbf8;
+  --text-on-overlay:    #ffffff;
+
+  --accent:             #43887a;
+  --accent-btn:         #2d6a5f;
+  --accent-btn-hover:   #25574f;
+  --accent-text:        #ffffff;
+  --accent-glow:        rgba(67, 136, 122, 0.35);
+
+  --hero-overlay-start: rgba(12, 49, 74, 0.20);
+  --hero-overlay-mid:   rgba(12, 49, 74, 0.65);
+  --hero-overlay-end:   rgba(12, 49, 74, 0.94);
+
+  /* System compatibility mapping */
+  --forest:             var(--bg-page);
+  --forest-deep:        var(--bg-topbar);
+  --forest-card:        var(--bg-card);
+  --forest-mid:         var(--bg-card-hover);
+  --sand:               var(--bg-surface);
+  --sand-tint:          rgba(59, 119, 114, 0.22);
+  --sand-dark:          #2c5d59;
+  --clay:               var(--accent);
+  --clay-btn:           var(--accent-btn);
+  --clay-btn-hover:     var(--accent-btn-hover);
+  --clay-glow:          var(--accent-glow);
+  --offwhite:           var(--text-primary);
+  --text-white:         var(--text-primary);
+  --text-on-sand:       var(--text-primary);
+  --text-muted-on-sand: var(--text-muted);
+  --sage:               var(--accent);
+  --sage-line:          var(--border-color);
+  --sage-line-strong:   var(--border-color-strong);
+}
+
+html[data-theme="2"] {
+  /* ── Style 2 "Fresh green" ────────────────────────────────────────── */
+  --bg-page:            #fbffff;
+  --bg-surface:         #bcccc6;
+  --bg-card:            #e8f1ed;
+  --bg-card-hover:      #dce7e2;
+  --bg-topbar:          #dce7e2;
+  --bg-header-sticky:   rgba(251, 255, 255, 0.96);
+  --bg-header-transparent: rgba(251, 255, 255, 0.0);
+  --bg-input:           var(--bg-card);
+  --bg-modal:           #e8f1ed;
+  --bg-drawer:          var(--bg-card);
+
+  --border-color:       rgba(18, 49, 42, 0.18);
+  --border-color-strong: rgba(18, 49, 42, 0.38);
+
+  --text-primary:       #12312a;
+  --text-secondary:     #2c4a40;
+  --text-muted:         #2c4a40;
+  --text-on-light:      #12312a;
+  --text-muted-on-light:#2c4a40;
+  --text-on-topbar:     #2c4a40;
+  --text-on-overlay:    #ffffff;
+
+  --accent:             #57bf61;
+  --accent-btn:         #57bf61;
+  --accent-btn-hover:   #46a850;
+  --accent-text:        #0b2a1a;
+  --accent-glow:        rgba(87, 191, 97, 0.35);
+
+  --hero-overlay-start: rgba(251, 255, 255, 0.15);
+  --hero-overlay-mid:   rgba(251, 255, 255, 0.65);
+  --hero-overlay-end:   rgba(251, 255, 255, 0.95);
+
+  /* System compatibility mapping */
+  --forest:             var(--bg-page);
+  --forest-deep:        var(--bg-topbar);
+  --forest-card:        var(--bg-card);
+  --forest-mid:         var(--bg-card-hover);
+  --sand:               var(--bg-surface);
+  --sand-tint:          rgba(188, 204, 198, 0.32);
+  --sand-dark:          #a4b7b0;
+  --clay:               var(--accent);
+  --clay-btn:           var(--accent-btn);
+  --clay-btn-hover:     var(--accent-btn-hover);
+  --clay-glow:          var(--accent-glow);
+  --offwhite:           var(--text-primary);
+  --text-white:         var(--text-primary);
+  --text-on-sand:       var(--text-primary);
+  --text-muted-on-sand: var(--text-muted);
+  --sage:               #367e5e;
+  --sage-line:          var(--border-color);
+  --sage-line-strong:   var(--border-color-strong);
+}
+
+html[data-theme="3"] {
+  /* ── Style 3 "Terracotta" ─────────────────────────────────────────── */
+  --bg-page:            #c89b6b;
+  --bg-surface:         #eba78b;
+  --bg-card:            #d8a879;
+  --bg-card-hover:      #cda072;
+  --bg-topbar:          #af7f51;
+  --bg-header-sticky:   rgba(200, 155, 107, 0.95);
+  --bg-header-transparent: rgba(200, 155, 107, 0.0);
+  --bg-input:           var(--bg-card);
+  --bg-modal:           #d8a879;
+  --bg-drawer:          var(--bg-card);
+
+  --border-color:       rgba(58, 31, 26, 0.20);
+  --border-color-strong: rgba(58, 31, 26, 0.40);
+
+  --text-primary:       #1f0d0a;
+  --text-secondary:     #4a2820;
+  --text-muted:         #4a2820;
+  --text-on-light:      #1f0d0a;
+  --text-muted-on-light:#4a2820;
+  --text-on-topbar:     #1f0d0a;
+  --text-on-overlay:    #ffffff;
+
+  --accent:             #af5b50;
+  --accent-btn:         #8f3f36;
+  --accent-btn-hover:   #77352e;
+  --accent-text:        #ffffff;
+  --accent-glow:        rgba(175, 91, 80, 0.35);
+
+  --hero-overlay-start: rgba(200, 155, 107, 0.20);
+  --hero-overlay-mid:   rgba(200, 155, 107, 0.65);
+  --hero-overlay-end:   rgba(200, 155, 107, 0.95);
+
+  /* System compatibility mapping */
+  --forest:             var(--bg-page);
+  --forest-deep:        var(--bg-topbar);
+  --forest-card:        var(--bg-card);
+  --forest-mid:         var(--bg-card-hover);
+  --sand:               var(--bg-surface);
+  --sand-tint:          rgba(235, 167, 139, 0.32);
+  --sand-dark:          #df9779;
+  --clay:               var(--accent);
+  --clay-btn:           var(--accent-btn);
+  --clay-btn-hover:     var(--accent-btn-hover);
+  --clay-glow:          var(--accent-glow);
+  --offwhite:           var(--text-primary);
+  --text-white:         var(--text-primary);
+  --text-on-sand:       var(--text-primary);
+  --text-muted-on-sand: var(--text-muted);
+  --sage:               var(--accent);
+  --sage-line:          var(--border-color);
+  --sage-line-strong:   var(--border-color-strong);
+}
+
 :root {
-  /* ── Core Palette ──────────────────────────────────────────────────── */
-  --forest:      #263D32;   /* main dark background  */
-  --forest-deep: #1A2D24;   /* footer, deepest dark  */
-  --forest-card: #2E4A3A;   /* elevated card surface */
-  --forest-mid:  #344E40;   /* card hover, overlay   */
-  --sage:        #899783;   /* borders, icons, decorative ONLY — never body text */
-  --sage-line:   rgba(137, 151, 131, 0.30); /* hairlines */
-  --sage-line-strong: rgba(137, 151, 131, 0.55);
-  --sand:        #E8DDC9;   /* light section background */
-  --sand-tint:   #F3EDE2;   /* subtle card surface on white background */
-  --sand-dark:   #D9CDB3;   /* card surface on sand sections */
-  --clay:        #B96E4F;   /* icon, border, focus ring accent */
-  --clay-btn:    #9E573C;   /* CTA button fill — 5.1:1 on offwhite ✅ */
-  --clay-btn-hover: #883F27; /* darker hover — 6.3:1 ✅ */
-  --clay-glow:   rgba(185, 110, 79, 0.25);
-  --offwhite:    #F8F6F0;   /* primary text on forest */
-
-  /* ── Semantic Aliases ──────────────────────────────────────────────── */
-  --bg-page:            var(--forest);
-  --bg-surface:         var(--forest-card);
-  --bg-card:            var(--forest-card);
-  --bg-card-hover:      var(--forest-mid);
-  --bg-card-glass:      rgba(248, 246, 240, 0.07); /* frosted offwhite on forest */
-  --bg-header-transparent: rgba(26, 45, 36, 0.0);
-  --bg-header-sticky:   rgba(26, 45, 36, 0.94);
-  --bg-topbar:          var(--forest-deep);
-  --bg-input:           rgba(26, 45, 36, 0.6);
-  --bg-modal:           var(--forest-card);
-  --bg-drawer:          var(--forest-deep);
-
-  /* ── Text Colors ───────────────────────────────────────────────────── */
-  --text-primary:       var(--offwhite);
-  --text-white:         var(--offwhite);
-  --text-on-sand:       var(--forest);       /* forest on sand ✅ */
-  --text-secondary:     #D4CFC7;             /* 7.8:1 on forest ✅ */
-  --text-muted:         #BDB8AD;             /* 5.6:1 on forest ✅ */
-  --text-muted-on-sand: #4A5E52;             /* 5.2:1 on sand ✅  */
-  --text-clay:          var(--clay);         /* accents in context, not body */
-  --text-dark-btn:      var(--forest-deep);  /* text on clay button — dark on clay */
+  --header-glass-bg: rgba(15, 10, 8, .45);
+  --header-language-highlight: color-mix(in srgb, var(--accent) 30%, transparent);
+  --bg-card-glass:      rgba(248, 246, 240, 0.07);
 
   /* ── Typography Families ───────────────────────────────────────────── */
   --font-serif: "Cormorant Garamond", Garamond, Georgia, "Times New Roman", serif;
@@ -93,6 +223,14 @@
   --ease-out-cubic:   cubic-bezier(0.215, 0.61, 0.355, 1);
   --transition-fast:  0.2s var(--ease-out-cubic);
   --transition-smooth:0.35s var(--ease-out-cubic);
+}
+
+/* Smooth theme color switching */
+html, body, header, nav, section, article, aside, footer,
+.service-card, .property-card, .album-card, .modal-card, .villa-dialog,
+.btn-clay, .btn-gold, .btn-ghost, .btn-arrow, .top-bar, .site-header,
+.dropdown-menu, .mega-menu-panel, .mobile-drawer {
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

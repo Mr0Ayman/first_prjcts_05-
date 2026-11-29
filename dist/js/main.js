@@ -3,7 +3,212 @@
  * Client Demo Interactivity & Accessibility Logic
  */
 
+document.documentElement.classList.add('js');
+
 document.addEventListener('DOMContentLoaded', () => {
+  const villaMarquee = document.querySelector('[data-villa-marquee]');
+  const villaTrack = villaMarquee?.querySelector('[data-villa-track]');
+  const villaCards = villaTrack ? Array.from(villaTrack.querySelectorAll('[data-villa-card]')) : [];
+  const villaDialog = document.getElementById('villa-dialog');
+  const villaDialogImage = villaDialog?.querySelector('.villa-dialog-image');
+  const villaDialogClose = villaDialog?.querySelector('.villa-dialog-close');
+  let selectedVillaCard = null;
+  let villaAnimating = false;
+  let villaOpening = false;
+  let pendingVillaClose = false;
+
+  if (villaMarquee && villaTrack && villaCards.length) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Duplicate sets for seamless infinite loop in both directions
+    for (let s = 0; s < 2; s++) {
+      villaCards.forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.inert = true;
+        villaTrack.appendChild(clone);
+      });
+    }
+
+    let loopWidth = 0;
+    const updateLoopWidth = () => {
+      loopWidth = villaTrack.scrollWidth / 3;
+    };
+    updateLoopWidth();
+
+    // Start at middle set so user can scroll in either direction immediately
+    villaMarquee.scrollLeft = loopWidth;
+
+    let hover = false;
+    let isDragging = false;
+    let dragStartX = 0;
+    let scrollStartX = 0;
+    let userInteracting = false;
+    let resumeTimer = null;
+    let suppressClick = false;
+    let isAutoScrolling = false;
+
+    const normalSpeed = 28;
+    const hoverSpeed = normalSpeed * 0.15; // ~15% on hover
+    let currentSpeed = normalSpeed;
+    let targetSpeed = normalSpeed;
+
+    const pauseInteraction = () => {
+      userInteracting = true;
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        userInteracting = false;
+        lastFrame = performance.now();
+      }, 2000);
+    };
+
+    // User manual scroll detection (touchpad, shift+wheel, inertia)
+    villaMarquee.addEventListener('scroll', () => {
+      if (loopWidth > 0) {
+        if (villaMarquee.scrollLeft >= loopWidth * 2) {
+          villaMarquee.scrollLeft -= loopWidth;
+        } else if (villaMarquee.scrollLeft <= 0) {
+          villaMarquee.scrollLeft += loopWidth;
+        }
+      }
+      if (!isAutoScrolling) {
+        pauseInteraction();
+      }
+    }, { passive: true });
+
+    // Hover slowdown
+    villaMarquee.addEventListener('pointerenter', () => {
+      hover = true;
+      targetSpeed = hoverSpeed;
+    });
+    villaMarquee.addEventListener('pointerleave', () => {
+      hover = false;
+      targetSpeed = normalSpeed;
+    });
+
+    // Mouse / touch drag
+    villaMarquee.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      isDragging = true;
+      suppressClick = false;
+      dragStartX = e.clientX;
+      scrollStartX = villaMarquee.scrollLeft;
+      pauseInteraction();
+      villaMarquee.classList.add('is-dragging');
+      villaMarquee.setPointerCapture(e.pointerId);
+    });
+
+    villaMarquee.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 4) {
+        suppressClick = true;
+      }
+      villaMarquee.scrollLeft = scrollStartX - dx;
+      pauseInteraction();
+    });
+
+    const stopDragging = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      villaMarquee.classList.remove('is-dragging');
+      pauseInteraction();
+    };
+
+    villaMarquee.addEventListener('pointerup', stopDragging);
+    villaMarquee.addEventListener('pointercancel', stopDragging);
+
+    // Click handler for cards (prevent if dragged)
+    villaMarquee.addEventListener('click', (e) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        suppressClick = false;
+      }
+    }, true);
+
+    // Auto-scroll loop
+    let lastFrame = performance.now();
+    const tick = (now) => {
+      const elapsed = Math.min(now - lastFrame, 48);
+      lastFrame = now;
+
+      currentSpeed += (targetSpeed - currentSpeed) * (1 - Math.exp(-elapsed / 260));
+
+      if (!reducedMotion.matches && !userInteracting && !isDragging) {
+        isAutoScrolling = true;
+        villaMarquee.scrollLeft += (currentSpeed * elapsed) / 1000;
+        isAutoScrolling = false;
+      }
+
+      requestAnimationFrame(tick);
+    };
+
+    requestAnimationFrame(tick);
+
+    window.addEventListener('resize', () => {
+      updateLoopWidth();
+    });
+
+    const flightClone = image => {
+      const rect = image.getBoundingClientRect();
+      const clone = image.cloneNode();
+      clone.className = 'villa-flight';
+      Object.assign(clone.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+      villaDialog.appendChild(clone);
+      return clone;
+    };
+    const flyClone = (clone, target) => {
+      const from = clone.getBoundingClientRect();
+      const rect = target.getBoundingClientRect();
+      return clone.animate([
+        { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px` },
+        { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` },
+      ], { duration: 300, easing: 'ease-in-out' }).finished.catch(() => {}).then(() => clone.remove());
+    };
+    const openVilla = async card => {
+      if (!villaDialog || villaAnimating || villaDialog.open) return;
+      selectedVillaCard = card;
+      const cardImage = card.querySelector('img');
+      villaDialogImage.src = cardImage.currentSrc || cardImage.src;
+      villaDialogImage.alt = cardImage.alt;
+      villaDialog.querySelector('.villa-dialog-name').textContent = card.querySelector('.property-title').textContent;
+      villaDialog.querySelector('.villa-dialog-capacity').textContent = card.querySelector('.villa-capacity').textContent;
+      villaDialog.showModal();
+      document.body.classList.add('villa-dialog-open');
+      villaAnimating = true;
+      villaOpening = true;
+      villaDialogImage.style.opacity = '0';
+      try { await villaDialogImage.decode(); } catch {}
+      if (villaDialog.open) await flyClone(flightClone(cardImage), villaDialogImage);
+      villaDialogImage.style.opacity = '';
+      villaAnimating = false;
+      villaOpening = false;
+      if (pendingVillaClose) { pendingVillaClose = false; closeVilla(); }
+    };
+    const closeVilla = async () => {
+      if (!villaDialog?.open) return;
+      if (villaAnimating) { if (villaOpening) pendingVillaClose = true; return; }
+      villaAnimating = true;
+      villaOpening = false;
+      const thumbnail = selectedVillaCard?.querySelector('img');
+      if (thumbnail && villaDialogImage.complete) {
+        villaDialogImage.style.opacity = '0';
+        await flyClone(flightClone(villaDialogImage), thumbnail);
+      }
+      villaDialog.close();
+      document.body.classList.remove('villa-dialog-open');
+      villaDialogImage.style.opacity = '';
+      villaAnimating = false;
+      selectedVillaCard?.focus();
+    };
+    villaCards.forEach(card => card.addEventListener('click', () => openVilla(card)));
+    villaDialogClose?.addEventListener('click', closeVilla);
+    villaDialog?.addEventListener('click', event => { if (event.target === villaDialog) closeVilla(); });
+    villaDialog?.addEventListener('cancel', event => { event.preventDefault(); closeVilla(); });
+    villaDialog?.querySelector('.js-open-quote')?.addEventListener('click', closeVilla);
+  }
+
   // 1. Language preference persistence (try/catch protected, NO auto-redirect)
   try {
     const currentLang = document.documentElement.lang || 'fr';
@@ -26,23 +231,21 @@ document.addEventListener('DOMContentLoaded', () => {
     onScroll();
   }
 
-  // Progressive refraction is limited to a handful of small, high-value surfaces.
+  // Optional refraction is applied to the header only.
   const supportsRefraction = CSS.supports('backdrop-filter', 'url(#glass-refract) blur(2px)') ||
     CSS.supports('-webkit-backdrop-filter', 'url(#glass-refract) blur(2px)');
   const lowPowerDevice = (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
   if (supportsRefraction && window.innerWidth > 600 && !lowPowerDevice &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.nav-pill, .album-card:first-child, .album-chip:first-child, #pv-close, #pv-prev, #pv-next, .modal-card').forEach((surface) => {
-      surface.classList.add('glass-refract');
-    });
+    document.querySelector('.site-header')?.classList.add('glass-refract');
   }
 
     // 3. Accessible Desktop Dropdown Navigation (with hover delay + full keyboard/touch support)
   const dropdownContainers = document.querySelectorAll('.dropdown-container');
   dropdownContainers.forEach(container => {
     const trigger = container.querySelector('.dropdown-trigger');
-    const menu = container.querySelector('.dropdown-menu');
+    const menu = container.querySelector('.dropdown-menu, .mega-menu-panel');
     if (!trigger || !menu) return;
 
     let isExpanded = false;
@@ -52,6 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
       isExpanded = expanded;
       trigger.setAttribute('aria-expanded', String(expanded));
       if (expanded) {
+        container.classList.remove('is-escape-closed');
         container.classList.add('is-open');
       } else {
         container.classList.remove('is-open');
@@ -68,8 +272,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const scheduleClose = () => {
       cancelClose();
       closeTimeout = setTimeout(() => {
-        setExpanded(false);
-      }, 180);
+        closeTimeout = null;
+        if (!container.matches(':focus-within')) setExpanded(false);
+      }, 150);
     };
 
     // On devices with fine pointer / hover support, open on enter and close with 180ms delay
@@ -78,15 +283,28 @@ document.addEventListener('DOMContentLoaded', () => {
         cancelClose();
         setExpanded(true);
       });
+      trigger.addEventListener('mousedown', (event) => event.preventDefault());
       container.addEventListener('mouseleave', () => {
         scheduleClose();
       });
     }
 
+    container.addEventListener('focusin', () => {
+      cancelClose();
+      setExpanded(true);
+    });
+    container.addEventListener('focusout', (event) => {
+      if (!container.contains(event.relatedTarget) && !container.matches(':hover')) scheduleClose();
+    });
+
     // Toggle on trigger click / tap
     trigger.addEventListener('click', (e) => {
       e.stopPropagation();
       cancelClose();
+      if (e.detail === 0 || window.matchMedia('(hover: hover)').matches) {
+        setExpanded(true);
+        return;
+      }
       setExpanded(!isExpanded);
     });
 
@@ -94,10 +312,11 @@ document.addEventListener('DOMContentLoaded', () => {
     container.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         cancelClose();
-        setExpanded(false);
         trigger.focus();
+        container.classList.add('is-escape-closed');
+        setExpanded(false);
       } else if (e.key === 'ArrowDown') {
-        const items = Array.from(menu.querySelectorAll('.dropdown-item'));
+        const items = Array.from(menu.querySelectorAll('.dropdown-item, .mega-menu-item'));
         if (items.length === 0) return;
         if (!isExpanded) {
           setExpanded(true);
@@ -112,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         e.preventDefault();
       } else if (e.key === 'ArrowUp') {
-        const items = Array.from(menu.querySelectorAll('.dropdown-item'));
+        const items = Array.from(menu.querySelectorAll('.dropdown-item, .mega-menu-item'));
         if (items.length === 0) return;
         if (isExpanded) {
           const activeIdx = items.indexOf(document.activeElement);
@@ -130,6 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', (e) => {
       if (!container.contains(e.target)) {
         cancelClose();
+        container.classList.add('is-escape-closed');
         setExpanded(false);
       }
     });
@@ -199,36 +419,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Testimonials Carousel Controls
-  const carouselTrack = document.getElementById('testimonials-track');
-  const btnPrev = document.getElementById('carousel-prev');
-  const btnNext = document.getElementById('carousel-next');
-
-  if (carouselTrack) {
-    const scrollCard = (direction) => {
-      const card = carouselTrack.querySelector('.testimonial-card');
-      const step = card ? card.offsetWidth + 24 : 320;
-      carouselTrack.scrollBy({
-        left: direction * step,
-        behavior: 'smooth'
-      });
-    };
-
-    btnPrev?.addEventListener('click', () => scrollCard(-1));
-    btnNext?.addEventListener('click', () => scrollCard(1));
-
-    // Keyboard support when focused on carousel
-    carouselTrack.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        scrollCard(-1);
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        scrollCard(1);
-      }
-    });
-  }
-
     // 6. Events Page: Floating Glass Album Chips, Hash Routing & Masonry Filter
   const albumCards = document.querySelectorAll('.album-card');
   const albumOverview = document.getElementById('album-overview');
@@ -276,7 +466,9 @@ document.addEventListener('DOMContentLoaded', () => {
           : (photo.alt || albumTitle);
 
         const item = document.createElement('div');
-        item.className = 'masonry-item';
+      item.className = 'masonry-item in-view-item';
+      item.style.setProperty('--in-view-delay', `${idx * 0.09}s`);
+        item.dataset.photoIndex = String(idx);
         item.setAttribute('role', 'button');
         item.setAttribute('tabindex', '0');
         item.setAttribute('aria-label', `${albumTitle} photo ${idx + 1}`);
@@ -300,6 +492,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         masonryContainer.appendChild(item);
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { rootMargin: '0px 0px -250px 0px' });
+          observer.observe(item);
+        } else {
+          item.classList.add('is-visible');
+        }
       });
     };
 
@@ -433,10 +638,36 @@ document.addEventListener('DOMContentLoaded', () => {
   let triggerElement = null;
   let touchStartX = 0;
   let touchStartY = 0;
+  let viewerTransitioning = false;
+  let closeAfterOpen = false;
+
+  const createPhotoFlight = (image) => {
+    const rect = image.getBoundingClientRect();
+    const flight = image.cloneNode();
+    flight.removeAttribute('id');
+    Object.assign(flight.style, {
+      position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`,
+      width: `${rect.width}px`, height: `${rect.height}px`, margin: '0',
+      objectFit: 'cover', borderRadius: getComputedStyle(image).borderRadius,
+      pointerEvents: 'none', zIndex: '20',
+    });
+    dialog.appendChild(flight);
+    return flight;
+  };
+
+  const flyPhoto = (flight, rect) => {
+    const from = flight.getBoundingClientRect();
+    const animation = flight.animate([
+      { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px` },
+      { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` },
+    ], { duration: 300, easing: 'ease-in-out' });
+    return animation.finished.catch(() => {}).then(() => flight.remove());
+  };
 
   const updatePhoto = (idx) => {
     if (!currentGallery.length) return;
     currentIndex = (idx + currentGallery.length) % currentGallery.length;
+    triggerElement = masonryContainer?.querySelector(`[data-photo-index="${currentIndex}"]`) || triggerElement;
     const photo = currentGallery[currentIndex];
     const lang = document.documentElement.lang || 'fr';
     const photoAlt = (photo.alt && typeof photo.alt === 'object')
@@ -464,7 +695,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const openViewer = (photos, startIdx, triggerEl) => {
+  const openViewer = async (photos, startIdx, triggerEl) => {
+    if (viewerTransitioning || dialog?.open) return;
     currentGallery = photos;
     triggerElement = triggerEl;
     updatePhoto(startIdx);
@@ -474,18 +706,43 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         dialog.setAttribute('open', '');
       }
+      document.body.classList.add('photo-viewer-open');
+      viewerTransitioning = true;
+      pvImg.style.opacity = '0';
+      try { await pvImg.decode(); } catch {}
+      const thumbnail = triggerElement?.querySelector('img');
+      if (thumbnail && dialog.open) {
+        const flight = createPhotoFlight(thumbnail);
+        await flyPhoto(flight, pvImg.getBoundingClientRect());
+      }
+      pvImg.style.opacity = '';
+      viewerTransitioning = false;
       pvBtnClose?.focus();
+      if (closeAfterOpen) {
+        closeAfterOpen = false;
+        closeViewer();
+      }
     }
   };
 
-  const closeViewer = () => {
-    if (dialog) {
-      if (typeof dialog.close === 'function') {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
-      }
+  const closeViewer = async () => {
+    if (!dialog?.open) return;
+    if (viewerTransitioning) {
+      closeAfterOpen = true;
+      return;
     }
+    viewerTransitioning = true;
+    const thumbnail = triggerElement?.querySelector('img');
+    if (thumbnail && pvImg?.complete) {
+      const flight = createPhotoFlight(pvImg);
+      pvImg.style.opacity = '0';
+      await flyPhoto(flight, thumbnail.getBoundingClientRect());
+    }
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+    document.body.classList.remove('photo-viewer-open');
+    if (pvImg) pvImg.style.opacity = '';
+    viewerTransitioning = false;
     if (triggerElement && typeof triggerElement.focus === 'function') {
       triggerElement.focus();
     }
@@ -498,7 +755,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Clicking dark backdrop closes viewer
     dialog.addEventListener('click', (e) => {
-      if (e.target === dialog || e.target === pvInner) {
+      if (!pvContainer?.contains(e.target) && !e.target.closest('button')) {
         closeViewer();
       }
     });
@@ -655,5 +912,251 @@ document.addEventListener('DOMContentLoaded', () => {
         closeQuoteModal();
       });
     }
+  }
+
+  // ============================================================
+  // 9. DEVIS MORPHING POPOVER (MorphingPopoverTextarea)
+  // ============================================================
+  const devisPopover = document.getElementById('devis-popover');
+  const devisBackdrop = document.getElementById('devis-popover-backdrop');
+  const devisTrigger = document.getElementById('devis-popover-trigger');
+  const devisCloseBtn = document.getElementById('devis-popover-close');
+  const devisForm = document.getElementById('devis-quick-form');
+  const devisNote = document.getElementById('devis-quick-notes');
+  const devisLabel = document.getElementById('devis-label-text');
+
+  if (devisPopover && devisTrigger) {
+    let isDevisOpen = false;
+
+    const openDevis = () => {
+      if (isDevisOpen) return;
+      isDevisOpen = true;
+      devisPopover.classList.add('is-open');
+      devisBackdrop?.classList.add('is-open');
+      devisTrigger.setAttribute('aria-expanded', 'true');
+      setTimeout(() => devisNote?.focus(), 80);
+    };
+
+    const closeDevis = () => {
+      if (!isDevisOpen) return;
+      isDevisOpen = false;
+      devisPopover.classList.remove('is-open');
+      devisBackdrop?.classList.remove('is-open');
+      devisTrigger.setAttribute('aria-expanded', 'false');
+      devisTrigger.focus?.();
+    };
+
+    devisTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isDevisOpen) closeDevis();
+      else openDevis();
+    });
+
+    devisCloseBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeDevis();
+    });
+
+    devisBackdrop?.addEventListener('click', closeDevis);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isDevisOpen) closeDevis();
+    });
+
+    // Floating label layout opacity toggle
+    devisNote?.addEventListener('input', () => {
+      if (devisNote.value.trim().length > 0) {
+        devisLabel?.classList.add('is-hidden');
+      } else {
+        devisLabel?.classList.remove('is-hidden');
+      }
+    });
+
+    // Submit via WhatsApp
+    devisForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('devis-quick-name')?.value || '';
+      const phone = document.getElementById('devis-quick-phone')?.value || '';
+      const note = devisNote?.value || '';
+
+      const msg = `Bonjour Nadia, je souhaite un devis pour Marrakech Séminaires Maisons d'Hôtes :\n- Nom : ${name}\n- Téléphone : ${phone}\n- Précisions : ${note}`;
+      const waUrl = `https://wa.me/212619918223?text=${encodeURIComponent(msg)}`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      closeDevis();
+      devisForm.reset();
+      devisLabel?.classList.remove('is-hidden');
+    });
+  }
+
+  // ============================================================
+  // 9b. EASYUI PILL NAVIGATION (Language Switcher)
+  // Shared morphing indicator that follows hover and active item.
+  // ============================================================
+  const langSwitcher = document.querySelector('.lang-switcher');
+  const langPillIndicator = langSwitcher?.querySelector('.lang-pill-indicator');
+  const langLinks = langSwitcher ? Array.from(langSwitcher.querySelectorAll('.lang-link')) : [];
+
+  if (langSwitcher && langPillIndicator && langLinks.length) {
+    const updatePillTo = (targetLink) => {
+      if (!targetLink) return;
+      const left = targetLink.offsetLeft;
+      const width = targetLink.offsetWidth;
+      langPillIndicator.style.transform = `translateX(${left}px)`;
+      langPillIndicator.style.width = `${width}px`;
+      langPillIndicator.style.opacity = '1';
+    };
+
+    const activeLink = langLinks.find(link => link.classList.contains('is-active')) || langLinks[0];
+    updatePillTo(activeLink);
+
+    langLinks.forEach(link => {
+      link.addEventListener('mouseenter', () => updatePillTo(link));
+      link.addEventListener('focus', () => updatePillTo(link));
+    });
+
+    langSwitcher.addEventListener('mouseleave', () => updatePillTo(activeLink));
+  }
+
+  // ============================================================
+  // 10. TEXT EFFECT — per-word slide-in for the first title and section titles
+  // ============================================================
+  const applyTextEffect = (el, delay = 0) => {
+    if (!el || el.classList.contains('text-effect-words')) return;
+    const rawText = el.textContent.trim();
+    const words = rawText.split(/\s+/).filter(Boolean);
+    el.textContent = '';
+    el.classList.add('text-effect-words');
+    words.forEach((word, i) => {
+      const wrap = document.createElement('span');
+      wrap.className = 'word-wrap';
+      const inner = document.createElement('span');
+      inner.className = 'word-inner';
+      inner.textContent = word;
+      inner.style.animationDelay = `${delay + i * 0.08}s`;
+      wrap.appendChild(inner);
+      el.appendChild(wrap);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+    return el;
+  };
+
+  // 1. Immediately apply to the first title on the page (.hero-title)
+  const heroTitle = document.querySelector('.hero-title');
+  if (heroTitle) {
+    applyTextEffect(heroTitle, 0.1);
+    requestAnimationFrame(() => {
+      setTimeout(() => heroTitle.classList.add('is-revealed'), 60);
+    });
+  }
+
+  // 2. Apply to all section titles via IntersectionObserver as you scroll
+  if ('IntersectionObserver' in window) {
+    const titleObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          titleObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -80px 0px', threshold: 0.1 });
+
+    document.querySelectorAll('.sec-title:not(.hero-title)').forEach(el => {
+      applyTextEffect(el);
+      titleObserver.observe(el);
+    });
+  } else {
+    // Fallback: reveal immediately
+    document.querySelectorAll('.sec-title:not(.hero-title)').forEach(el => {
+      applyTextEffect(el);
+      el.classList.add('is-revealed');
+    });
+  }
+
+  // ============================================================
+  // 11. SERVICES MEGA MENU — replace old dropdown with mega panel
+  // The HTML was updated in build script. The JS just ensures the
+  // dropdown-container logic works for .mega-menu-wrapper too.
+  // (The existing dropdown JS handles open/close — no extra code needed)
+  // ============================================================
+
+  // ============================================================
+  // 12. GLASS REFRACT — apply to new elements
+  // ============================================================
+  if (
+    (CSS.supports('backdrop-filter', 'url(#glass-refract) blur(2px)') ||
+     CSS.supports('-webkit-backdrop-filter', 'url(#glass-refract) blur(2px)')) &&
+    window.innerWidth > 600 &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !(navigator.deviceMemory && navigator.deviceMemory <= 4)
+  ) {
+    document.querySelectorAll('.morphing-popover, .mega-menu-panel').forEach(el => {
+      el.classList.add('glass-refract');
+    });
+  }
+
+  // ============================================================
+  // 13. THEME SWITCHER (Style 1 / 2 / 3)
+  // ============================================================
+  const themeButtons = document.querySelectorAll('[data-theme-btn]');
+  const applyTheme = (themeId) => {
+    document.documentElement.setAttribute('data-theme', themeId);
+    try {
+      localStorage.setItem('site_theme', themeId);
+    } catch (e) {}
+  };
+
+  themeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const themeId = btn.getAttribute('data-theme-btn');
+      applyTheme(themeId);
+    });
+  });
+
+  // ============================================================
+  // 14. SECTION SCROLL REVEAL (IntersectionObserver, no repeat)
+  // ============================================================
+  const revealElements = document.querySelectorAll('.section, .service-page-wrap');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  } else {
+    revealElements.forEach(el => el.classList.add('is-revealed'));
+  }
+
+  // ============================================================
+  // 15. FLOATING QUOTE BUTTON OBSERVER (IntersectionObserver)
+  // ============================================================
+  const heroQuoteBtn = document.querySelector('.js-hero-quote-btn');
+  const floatingActions = document.querySelector('.floating-actions');
+  const floatingQuoteBtn = document.querySelector('.js-floating-quote');
+
+  if (heroQuoteBtn && floatingActions && floatingQuoteBtn && 'IntersectionObserver' in window) {
+    const quoteObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+          floatingActions.classList.add('has-quote');
+          floatingQuoteBtn.removeAttribute('tabindex');
+          floatingQuoteBtn.removeAttribute('aria-hidden');
+        } else {
+          floatingActions.classList.remove('has-quote');
+          floatingQuoteBtn.setAttribute('tabindex', '-1');
+          floatingQuoteBtn.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }, {
+      root: null,
+      threshold: 0
+    });
+    quoteObserver.observe(heroQuoteBtn);
   }
 });

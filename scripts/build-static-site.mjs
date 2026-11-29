@@ -5,6 +5,28 @@ import path from 'path';
 const distDir = path.resolve('dist');
 fs.mkdirSync(distDir, { recursive: true });
 
+function safeCopyFileSync(src, dest, retries = 10) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return fs.copyFileSync(src, dest);
+    } catch (err) {
+      if (i === retries - 1) throw err;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 150);
+    }
+  }
+}
+
+function safeWriteFileSync(file, data, retries = 10) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return fs.writeFileSync(file, data);
+    } catch (err) {
+      if (i === retries - 1) throw err;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 150);
+    }
+  }
+}
+
 // Copy directory recursively
 function copyDirSync(src, dest) {
   if (!fs.existsSync(src)) return;
@@ -16,13 +38,16 @@ function copyDirSync(src, dest) {
     if (entry.isDirectory()) {
       copyDirSync(srcPath, destPath);
     } else {
-      fs.copyFileSync(srcPath, destPath);
+      safeCopyFileSync(srcPath, destPath);
     }
   }
 }
 
-// 1. Copy Public Directory to Dist
+// 1. Copy Public & Images Directory to Dist
 copyDirSync('public', distDir);
+if (fs.existsSync('images')) {
+  copyDirSync('images', path.join(distDir, 'images'));
+}
 
 // 2. Prepare CSS & JS
 fs.mkdirSync(path.join(distDir, 'css'), { recursive: true });
@@ -31,17 +56,17 @@ fs.mkdirSync(path.join(distDir, 'js'), { recursive: true });
 const fontsCss = fs.existsSync('public/fonts/fonts.css') ? fs.readFileSync('public/fonts/fonts.css', 'utf8') : '';
 const themeCss = fs.existsSync('src/css/theme.css') ? fs.readFileSync('src/css/theme.css', 'utf8') : '';
 const mainCss = fs.existsSync('src/css/main.css') ? fs.readFileSync('src/css/main.css', 'utf8') : '';
-const combinedCss = `${fontsCss}\n${themeCss}\n${mainCss}`;
+const animationsCss = fs.existsSync('src/css/animations.css') ? fs.readFileSync('src/css/animations.css', 'utf8') : '';
+const combinedCss = `${fontsCss}\n${themeCss}\n${mainCss}\n${animationsCss}`;
 
-fs.writeFileSync(path.join(distDir, 'css', 'styles.min.css'), combinedCss);
+safeWriteFileSync(path.join(distDir, 'css', 'styles.min.css'), combinedCss);
 if (fs.existsSync('src/js/main.js')) {
-  fs.copyFileSync('src/js/main.js', path.join(distDir, 'js', 'main.js'));
+  safeCopyFileSync('src/js/main.js', path.join(distDir, 'js', 'main.js'));
 }
 
 // 3. Load Site Data & Translations
 const site = JSON.parse(fs.readFileSync('data/site.json', 'utf8'));
 const servicesData = JSON.parse(fs.readFileSync('data/services.json', 'utf8'));
-const testimonials = JSON.parse(fs.readFileSync('data/testimonials.json', 'utf8'));
 const manifest = fs.existsSync('public/img/images-manifest.json') 
   ? JSON.parse(fs.readFileSync('public/img/images-manifest.json', 'utf8')) 
   : [];
@@ -96,16 +121,18 @@ function renderPage({
   const canonicalUrl = `https://marrakechseminairesmaisondhotes.com${urlFor(lang, slug)}`;
   const ogImgUrl = heroImage.startsWith('http') ? heroImage : `https://marrakechseminairesmaisondhotes.com${heroImage}`;
 
-  // Preload critical hero image — 1920w version for most screens
-  const heroInfo = getImageInfo(heroImage);
-  // Build srcset for hero: derive -Nw.webp names from base path
+  const safeTitle = (title && title.length <= 60) ? title : (title ? title.slice(0, 57).replace(/\s+\S*$/, '') + '...' : "Marrakech Séminaire Maison d'Hôtes");
+  const safeDesc = (description && description.length <= 155) ? description : (description ? description.slice(0, 152).replace(/\s+\S*$/, '') + '...' : "");
+
+  // Critical hero image handling
+  const isHomePage = slug === '';
+  const isMarrakechHero = isHomePage && fs.existsSync('images/marrakech/hero-1600.webp');
   const heroBase = heroImage.replace(/\.webp$/, '').replace(/-\d+w$/, '');
   const heroSizes = [480, 800, 1200, 1920, 2560, 3840];
-  const heroSrcset = heroSizes
-    .map(w => `${heroBase}-${w}w.webp ${w}w`)
-    .join(', ');
-  // Preload the 1920w cut (best default); browsers with srcset pick the right one
-  const heroPreloadHref = `${heroBase}-1920w.webp`;
+  const heroSrcset = isMarrakechHero
+    ? '/images/marrakech/hero-800.webp 800w, /images/marrakech/hero-1600.webp 1600w'
+    : heroSizes.map(w => `${heroBase}-${w}w.webp ${w}w`).join(', ');
+  const heroPreloadHref = isMarrakechHero ? '/images/marrakech/hero-1600.webp' : `${heroBase}-1920w.webp`;
   const heroPreload = heroImage
     ? `<link rel="preload" as="image" imagesrcset="${heroSrcset}" imagesizes="100vw" fetchpriority="high" href="${heroPreloadHref}">`
     : '';
@@ -118,7 +145,7 @@ function renderPage({
     "description": dict.seo.homeDesc,
     "url": "https://marrakechseminairesmaisondhotes.com/",
     "telephone": site.business.telephones,
-    "email": site.business.emails[0],
+    "email": site.business.emails,
     "address": {
       "@type": "PostalAddress",
       "streetAddress": site.business.address,
@@ -142,9 +169,9 @@ function renderPage({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>${title}</title>
-  <meta name="description" content="${description}">
+  <meta name="robots" content="index, follow">
+  <title>${safeTitle}</title>
+  <meta name="description" content="${safeDesc}">
   <link rel="canonical" href="${canonicalUrl}">
 
   <!-- Hreflang Alternates -->
@@ -156,24 +183,37 @@ function renderPage({
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:title" content="${title}">
-  <meta property="og:description" content="${description}">
+  <meta property="og:title" content="${safeTitle}">
+  <meta property="og:description" content="${safeDesc}">
   <meta property="og:image" content="${ogImgUrl}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${title}">
-  <meta name="twitter:description" content="${description}">
+  <meta name="twitter:title" content="${safeTitle}">
+  <meta name="twitter:description" content="${safeDesc}">
   <meta name="twitter:image" content="${ogImgUrl}">
 
   <!-- Preloads -->
   ${heroPreload}
-  <link rel="preload" href="/fonts/cormorant-garamond-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jost-500-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Google Fonts: Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Theme Anti-Flash Script -->
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('site_theme') || '1';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
+  </script>
 
   <!-- Self-Hosted Critical Fonts & Styles -->
   <link rel="stylesheet" href="/fonts/fonts.css">
   <style>
     ${themeCss}
     ${mainCss}
+    ${animationsCss}
   </style>
 
   <!-- JSON-LD -->
@@ -196,11 +236,11 @@ function renderPage({
     ${dict.topBanner}
   </aside>
 
-  <!-- Sticky Luxury Header: transparent over hero, pill nav on desktop -->
+  <!-- Sticky glass header -->
   <header class="site-header" role="banner">
     <div class="header-inner">
       <a href="${urlFor(lang, '')}" class="brand" aria-label="Marrakech Séminaire Maison d'Hôtes">
-        <span class="brand-emblem" aria-hidden="true">M</span>
+        <img class="brand-logo" src="/img/logo-marrakech-seminaire.png" alt="Marrakech Séminaire" width="40" height="40" loading="lazy" decoding="async">
         <span class="brand-text">
           Marrakech Séminaire
           <small>Maison d'Hôtes</small>
@@ -209,7 +249,7 @@ function renderPage({
 
       <!-- Desktop Navigation — centered translucent pill -->
       <nav class="desktop-nav" aria-label="${dict.nav.menu}">
-        <div class="nav-pill glass glass--pill">
+        <div class="nav-pill">
           <ul class="nav-list">
             <li>
               <a href="${urlFor(lang, '')}" class="nav-link ${activeNav === 'home' ? 'active' : ''}" ${activeNav === 'home' ? 'aria-current="page"' : ''}>${dict.nav.home}</a>
@@ -217,22 +257,47 @@ function renderPage({
             <li>
               <a href="${urlFor(lang, 'about-us')}" class="nav-link ${activeNav === 'about' ? 'active' : ''}" ${activeNav === 'about' ? 'aria-current="page"' : ''}>${dict.nav.about}</a>
             </li>
-            <li class="dropdown-container">
+            <li class="dropdown-container mega-menu-wrapper">
               <button type="button" class="dropdown-trigger ${activeNav === 'services' ? 'active' : ''}" aria-expanded="false" aria-haspopup="true" ${activeNav === 'services' ? 'aria-current="true"' : ''}>
                 ${dict.nav.services}
                 <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
               </button>
-              <div class="dropdown-menu glass glass--card" role="menu">
-                ${Object.keys(servicesData).map(k => {
-                  const s = servicesData[k];
-                  const svcUrl = urlFor(lang, 'nos-services/' + s.slug);
-                  const isCurrentSvc = slug === 'nos-services/' + s.slug;
-                  return `
-                  <a href="${svcUrl}" class="dropdown-item" role="menuitem" ${isCurrentSvc ? 'aria-current="page"' : ''}>
-                    ${s.title[lang] || s.title.fr}
+              <!-- Morphing Mega Menu Panel -->
+              <div class="mega-menu-panel" role="menu">
+                <div class="mega-menu-grid">
+                  ${Object.keys(servicesData).map(k => {
+                    const s = servicesData[k];
+                    const svcUrl = urlFor(lang, 'nos-services/' + s.slug);
+                    const isCurrentSvc = slug === 'nos-services/' + s.slug;
+                    const icons = {
+                      'seminaires': '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+                      'mariages': '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+                      'anniversaires': '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+                      'team-building': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+                      'fetes-de-famille': '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+                      'lancements-de-produit': '<line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+                      'stages-de-yoga': '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
+                      'soirees-et-animations': '<polygon points="11 5 6 19 22 10 2 10 18 19 13 5"/>',
+                    };
+                    const icon = icons[s.slug] || '<circle cx="12" cy="12" r="10"/>';
+                    return `
+                    <a href="${svcUrl}" class="mega-menu-item" role="menuitem" ${isCurrentSvc ? 'aria-current="page"' : ''}>
+                      <span class="mega-menu-item__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>
+                      </span>
+                      <span class="mega-menu-item__text">
+                        <strong>${s.title[lang] || s.title.fr}</strong>
+                      </span>
+                    </a>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="mega-menu-footer">
+                  <a href="${urlFor(lang, 'nos-services')}" class="mega-menu-footer-link">
+                    ${lang === 'fr' ? 'Voir tous les services' : lang === 'es' ? 'Ver todos los servicios' : 'View all services'}
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </a>
-                  `;
-                }).join('')}
+                </div>
               </div>
             </li>
             <li>
@@ -247,19 +312,20 @@ function renderPage({
 
       <!-- Header Actions Right: lang switcher + CTA + hamburger -->
       <div class="header-actions">
-        <!-- Language Switcher FR | EN | ES -->
-        <div class="lang-switcher glass glass--pill" aria-label="${dict.nav.language}">
-          <a href="${urlFor('fr', slug)}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}" hreflang="fr" ${lang === 'fr' ? 'aria-current="page"' : ''}>FR</a>
-          <span class="lang-divider" aria-hidden="true">|</span>
-          <a href="${urlFor('en', slug)}" class="lang-link ${lang === 'en' ? 'is-active' : ''}" hreflang="en" ${lang === 'en' ? 'aria-current="page"' : ''}>EN</a>
-          <span class="lang-divider" aria-hidden="true">|</span>
-          <a href="${urlFor('es', slug)}" class="lang-link ${lang === 'es' ? 'is-active' : ''}" hreflang="es" ${lang === 'es' ? 'aria-current="page"' : ''}>ES</a>
+        <!-- Theme Switcher (3 color styles) -->
+        <div class="theme-switcher" role="group" aria-label="Style de couleur">
+          <button type="button" class="theme-swatch" data-theme-btn="1" aria-label="Style 1" title="Style 1: Deep teal"></button>
+          <button type="button" class="theme-swatch" data-theme-btn="2" aria-label="Style 2" title="Style 2: Fresh green"></button>
+          <button type="button" class="theme-swatch" data-theme-btn="3" aria-label="Style 3" title="Style 3: Terracotta"></button>
         </div>
 
-        <!-- CTA Pill Button -->
-        <button type="button" class="btn-clay js-open-quote">
-          ${dict.nav.quoteBtn}
-        </button>
+        <!-- EasyUI Pill Navigation: Language Switcher FR | EN | ES -->
+        <div class="lang-switcher" aria-label="${dict.nav.language}" style="--language-index:${lang === 'fr' ? 0 : lang === 'en' ? 1 : 2}">
+          <span class="lang-pill-indicator" aria-hidden="true"></span>
+          <a href="${urlFor('fr', slug)}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}" hreflang="fr" ${lang === 'fr' ? 'aria-current="page"' : ''}>FR</a>
+          <a href="${urlFor('en', slug)}" class="lang-link ${lang === 'en' ? 'is-active' : ''}" hreflang="en" ${lang === 'en' ? 'aria-current="page"' : ''}>EN</a>
+          <a href="${urlFor('es', slug)}" class="lang-link ${lang === 'es' ? 'is-active' : ''}" hreflang="es" ${lang === 'es' ? 'aria-current="page"' : ''}>ES</a>
+        </div>
 
         <!-- Mobile Hamburger -->
         <button type="button" class="mobile-toggle" aria-label="${dict.nav.menu}" aria-expanded="false" aria-controls="mobile-drawer">
@@ -312,11 +378,10 @@ function renderPage({
 
     <div class="mobile-drawer-footer">
       <!-- Language Switcher in Mobile Drawer -->
-      <div class="lang-switcher" style="justify-content: center; font-size: 14px;">
+      <div class="lang-switcher" style="justify-content: center; font-size: 14px; --language-index:${lang === 'fr' ? 0 : lang === 'en' ? 1 : 2}">
+        <span class="lang-pill-indicator" aria-hidden="true"></span>
         <a href="${urlFor('fr', slug)}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}">FR</a>
-        <span class="lang-divider">|</span>
         <a href="${urlFor('en', slug)}" class="lang-link ${lang === 'en' ? 'is-active' : ''}">EN</a>
-        <span class="lang-divider">|</span>
         <a href="${urlFor('es', slug)}" class="lang-link ${lang === 'es' ? 'is-active' : ''}">ES</a>
       </div>
 
@@ -329,20 +394,9 @@ function renderPage({
     </div>
   </aside>
 
-  <!-- Continuous Single Photo Background (No Seams, 100lvh Fixed) when pageBackground is full -->
-  ${pageBackground === 'full' && heroImage ? `
-  <div class="fixed-bg-layer" aria-hidden="true">
-    <picture>
-      ${heroSizes.map(w => `<source type="image/webp" media="(max-width: ${w}px)" srcset="${heroBase}-${w}w.webp">`).join('\n      ')}
-      <img src="${heroBase}-1920w.webp" alt="" class="fixed-bg-img" loading="eager" fetchpriority="high" width="1920" height="1080">
-    </picture>
-    <div class="fixed-bg-overlay" aria-hidden="true"></div>
-  </div>
-  ` : ''}
-
-  <!-- Hero Section: 100vh full-bleed, header overlaid, content bottom-left -->
+  <!-- Hero Section -->
   <section class="hero${heroImage.includes('home') || activeNav === 'home' ? '' : ' hero--inner'}${pageBackground === 'full' ? ' hero--transparent' : ''}" aria-label="${heroTitle}">
-    ${pageBackground === 'full' ? '' : (heroImage && !heroImage.includes('gradient') ? `
+    ${heroImage && !heroImage.includes('gradient') ? `
     <div class="hero-bg-wrapper">
       <picture>
         <source
@@ -353,20 +407,19 @@ function renderPage({
              alt="${heroAlt}"
              class="hero-bg-img"
              fetchpriority="high"
-             loading="eager"
-             width="1920"
-             height="1080">
+             decoding="async"
+             width="${isMarrakechHero ? 1600 : 1920}"
+             height="${isMarrakechHero ? 1064 : 1080}">
       </picture>
     </div>
     <div class="hero-gradient" aria-hidden="true"></div>
     <div class="hero-grain" aria-hidden="true"></div>
-    ` : `<div class="hero-bg-gradient-only" aria-hidden="true"></div>`)}
+    ` : `<div class="hero-bg-gradient-only" aria-hidden="true"></div>`}
     <div class="hero-content">
       ${heroTagline ? `<span class="hero-tagline">${heroTagline}</span>` : ''}
-      <h1 class="hero-title">${heroTitle}</h1>
-      <p class="hero-subtitle">${heroSubtitle}</p>
+      <h1 class="hero-title text-effect-title">${heroTitle}</h1>
       <div class="hero-actions">
-        <button type="button" class="btn-clay js-open-quote">${dict.hero.cta}</button>
+        <button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">${dict.hero.cta}</button>
         <a href="#main-content" class="btn-arrow" aria-label="${dict.hero.cta}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -378,18 +431,6 @@ function renderPage({
   <main id="main-content"${pageBackground === 'full' ? ' class="main--transparent"' : ''}>
     ${content}
   </main>
-
-  <!-- Floating WhatsApp Quick Contact -->
-  <a href="https://wa.me/212619918223" 
-     class="whatsapp-float" 
-     target="_blank" 
-     rel="noopener noreferrer" 
-     aria-label="WhatsApp (+212 619 918 223)">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12.031 2c-5.508 0-9.988 4.477-9.988 9.985 0 1.761.459 3.479 1.331 4.992l-1.414 5.166 5.291-1.387c1.458.795 3.102 1.214 4.78 1.214 5.507 0 9.987-4.477 9.987-9.985 0-5.508-4.48-9.985-9.987-9.985zm0 18.283c-1.498 0-2.964-.403-4.244-1.164l-.305-.181-3.149.826.84-3.07-.199-.316c-.839-1.336-1.282-2.884-1.282-4.478 0-4.568 3.717-8.285 8.339-8.285 4.569 0 8.286 3.717 8.286 8.285 0 4.568-3.717 8.283-8.286 8.283zm4.551-6.208c-.249-.125-1.477-.728-1.706-.811-.229-.083-.396-.125-.562.125-.166.249-.645.811-.791.977-.145.166-.291.187-.541.062s-1.054-.388-2.008-1.238c-.742-.661-1.243-1.478-1.388-1.727-.146-.249-.016-.384.109-.508.112-.112.249-.291.374-.437.125-.145.166-.249.249-.416.083-.166.042-.312-.021-.437s-.562-1.352-.77-1.852c-.203-.487-.409-.42-.562-.428l-.479-.009c-.166 0-.437.062-.666.312s-.874.853-.874 2.081.895 2.413 1.02 2.579c.125.166 1.761 2.689 4.267 3.771.596.257 1.061.411 1.424.526.598.19 1.143.163 1.573.099.479-.072 1.477-.603 1.685-1.186.208-.583.208-1.082.146-1.186-.063-.105-.229-.167-.478-.292z"/>
-    </svg>
-  </a>
-
   <!-- Accessible Quote Request Modal Dialog (Hidden scrollbar clipped by card) -->
   <div id="quote-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" inert>
     <div class="modal-card glass glass--strong">
@@ -511,6 +552,28 @@ function renderPage({
     </div>
   </footer>
 
+  <!-- Floating Action Buttons -->
+  <aside class="floating-actions" aria-label="Actions rapides">
+    <a href="https://wa.me/212619918223" target="_blank" rel="noopener noreferrer" class="btn-wa-call floating-wa" aria-label="WhatsApp">
+      <span class="btn-wa-call__accent">
+        <span class="btn-wa-call__arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+        <span class="btn-wa-call__phone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            <path class="wa-ring-1" d="M14.5 2C17.5 3 20 5.5 21 8.5"/>
+            <path class="wa-ring-2" d="M15 6C16.8 6.8 18.2 8.2 19 10"/>
+          </svg>
+        </span>
+      </span>
+      <span class="btn-wa-call__label">WhatsApp</span>
+    </a>
+    <button type="button" class="floating-quote js-floating-quote js-open-quote" aria-label="${dict.hero.cta}" aria-hidden="true" tabindex="-1">
+      ${dict.hero.cta}
+    </button>
+  </aside>
+
   <!-- Scripts -->
   <script src="/js/main.js" defer></script>
   ${extraScripts}
@@ -518,91 +581,21 @@ function renderPage({
 </html>`;
 }
 
-// --------------------------------------------------------------------------
-// Testimonials Carousel Component (Homepage & Services Page)
-// --------------------------------------------------------------------------
-function renderTestimonialsSection(lang) {
-  const dict = i18n[lang];
-  const consentedList = testimonials.filter(t => t.consent === true);
-  const itemsToRender = consentedList.length > 0 ? consentedList : [
-    {
-      firstName: dict.sections.placeholderTestimonialTitle,
-      eventType: "Séminaire d'entreprise",
-      date: "2025",
-      text: dict.sections.placeholderTestimonialText
-    },
-    {
-      firstName: dict.sections.placeholderTestimonialTitle,
-      eventType: "Mariage d'exception",
-      date: "2025",
-      text: dict.sections.placeholderTestimonialText
-    },
-    {
-      firstName: dict.sections.placeholderTestimonialTitle,
-      eventType: "Fête de famille",
-      date: "2025",
-      text: dict.sections.placeholderTestimonialText
-    }
-  ];
-
-  return `
-    <section class="section testimonials-section" aria-labelledby="sec-testimonials-title">
-      <div class="container">
-        <div class="sec-header">
-          <h2 id="sec-testimonials-title" class="sec-title">${dict.sections.testimonials}</h2>
-          <div class="sec-divider" aria-hidden="true"></div>
-          <p class="sec-intro">${dict.sections.testimonialsIntro}</p>
-        </div>
-
-        <div class="carousel-container" role="region" aria-label="${dict.sections.testimonials}">
-          <div class="carousel-track" tabindex="0" aria-label="Liste des témoignages">
-            ${itemsToRender.map(item => `
-              <article class="testimonial-card glass glass--card">
-                <div class="testimonial-header">
-                  <span class="testimonial-author">${item.firstName}</span>
-                  <span class="testimonial-date">${item.date}</span>
-                </div>
-                <div class="testimonial-event-type">${item.eventType}</div>
-                <p class="testimonial-text">« ${item.text} »</p>
-              </article>
-            `).join('')}
-          </div>
-
-          <div class="carousel-controls">
-            <button type="button" class="carousel-btn carousel-btn-prev" aria-label="${dict.eventsPage.prev}">
-              ‹
-            </button>
-            <button type="button" class="carousel-btn carousel-btn-next" aria-label="${dict.eventsPage.next}">
-              ›
-            </button>
-          </div>
-        </div>
-
-        <div class="testimonials-footer-cta">
-          <button type="button" class="btn-gold btn-sm js-open-quote">${dict.nav.quoteBtn}</button>
-          <a href="https://wa.me/212619918223?text=${encodeURIComponent(dict.sections.shareStory)}" target="_blank" rel="noopener noreferrer">
-            ${dict.sections.shareStory} →
-          </a>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-// --------------------------------------------------------------------------
 // Build All Pages for FR, EN, ES
 // --------------------------------------------------------------------------
 const languages = ['fr', 'en', 'es'];
+const sitemapSlugs = new Set();
 
 languages.forEach(lang => {
   const dict = i18n[lang];
 
   // Helper to write file into dist
   function writeHtml(slug, htmlContent) {
+    sitemapSlugs.add(slug);
     const pagePath = urlFor(lang, slug).replace(/^\//, '');
     const targetDir = pagePath ? path.join(distDir, pagePath) : distDir;
     fs.mkdirSync(targetDir, { recursive: true });
-    fs.writeFileSync(path.join(targetDir, 'index.html'), htmlContent);
+    safeWriteFileSync(path.join(targetDir, 'index.html'), htmlContent);
   }
 
   // ==========================================
@@ -687,30 +680,6 @@ languages.forEach(lang => {
       </div>
     </section>
 
-    <!-- Room-Size Categories — FOREST section -->
-    <section class="section section--forest" aria-labelledby="capacities-title">
-      <div class="container">
-        <div class="sec-header">
-          <h2 id="capacities-title" class="sec-title">${dict.sections.ourVillas}</h2>
-          <div class="sec-divider" aria-hidden="true"></div>
-        </div>
-
-        <div class="room-grid">
-          ${site.categories.map(cat => `
-          <a href="${urlFor(lang, cat.slug)}" class="room-card glass glass--card">
-              <div class="room-card-img-wrap">
-                <img src="${cat.image}" alt="${cat.title} - Marrakech Séminaire" loading="lazy" width="600" height="375">
-              </div>
-              <div class="room-card-body">
-                <h3 class="room-card-title">${cat.title}</h3>
-                <span class="btn-clay btn-sm">${dict.nav.quoteBtn}</span>
-              </div>
-            </a>
-          `).join('')}
-        </div>
-      </div>
-    </section>
-
     <!-- Establishments — SAND section -->
     <section class="section section--sand" aria-labelledby="properties-title">
       <div class="container">
@@ -718,32 +687,32 @@ languages.forEach(lang => {
           <h2 id="properties-title" class="sec-title">${dict.sections.ourProperties}</h2>
           <div class="sec-divider" aria-hidden="true"></div>
         </div>
+      </div>
 
-        <div class="properties-grid">
-          ${site.properties.map(prop => `
-            <article class="property-card">
-              <div class="property-img-wrap">
-                <img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" width="1200" height="525">
-              </div>
-              <div class="property-body">
-                <div>
-                  <h3 class="property-title">${prop.name}</h3>
-                  <p style="color: var(--text-secondary); font-size: 13.5px; margin-top: 4px;">${prop.capacity}</p>
-                </div>
-                <div class="property-actions">
-                  <a href="${urlFor(lang, 'product/' + prop.slug)}" class="btn-ghost glass glass--pill btn-sm">
-                    ${prop.name}
-                  </a>
-                  <button type="button" class="btn-gold btn-sm js-open-quote">
-                    ${dict.nav.quoteBtn}
-                  </button>
-                </div>
-              </div>
-            </article>
+      <div class="villa-marquee" data-villa-marquee>
+        <div class="villa-track" data-villa-track>
+          ${site.properties.map((prop, index) => `
+            <button type="button" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
+              <span class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525"></span>
+              <span class="property-body"><span><span class="property-title">${prop.name}</span><span class="villa-capacity">${prop.capacity}</span></span></span>
+            </button>
           `).join('')}
         </div>
       </div>
     </section>
+
+    <dialog id="villa-dialog" class="villa-dialog" aria-modal="true">
+      <div class="villa-dialog-panel">
+        <button type="button" class="villa-dialog-close" aria-label="${dict.eventsPage.close}">×</button>
+        <img class="villa-dialog-image" alt="" width="680" height="360" loading="lazy" decoding="async">
+        <div class="villa-dialog-copy">
+          <h2 class="villa-dialog-name"></h2>
+          <p class="villa-dialog-capacity"></p>
+          <p class="villa-dialog-price">${lang === 'fr' ? 'Prix sur demande' : lang === 'es' ? 'Precio bajo consulta' : 'Price on request'}</p>
+          <button type="button" class="btn-gold js-open-quote">${dict.nav.quoteBtn}</button>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Events Gallery Teaser Banner — FOREST section -->
     <section class="section section--forest" style="padding-top: 20px;">
@@ -758,9 +727,6 @@ languages.forEach(lang => {
         </div>
       </div>
     </section>
-
-    <!-- Testimonials Panel -->
-    ${renderTestimonialsSection(lang)}
   `;
 
   writeHtml('', renderPage({
@@ -831,7 +797,7 @@ languages.forEach(lang => {
             return `
               <a href="${svcUrl}" class="service-overview-card" aria-label="${svcTitle}">
                 <div class="service-overview-img-wrap">
-                  <img src="${svc.image}" alt="${svcTitle} - Marrakech Séminaire" loading="lazy" width="800" height="550">
+                  <img src="${svc.image}" alt="${svcTitle} - Marrakech Séminaire" loading="lazy" decoding="async" width="800" height="550">
                 </div>
                 <div class="service-overview-body">
                   <h3 class="service-overview-title">${svcTitle}</h3>
@@ -845,9 +811,6 @@ languages.forEach(lang => {
         </div>
       </div>
     </section>
-
-    <!-- Testimonials Section on Services Page -->
-    ${renderTestimonialsSection(lang)}
   `;
 
   writeHtml('nos-services', renderPage({
@@ -913,7 +876,7 @@ languages.forEach(lang => {
               <div class="service-photos-grid">
                 ${photosList.map((p, pIdx) => `
                   <div class="service-overview-img-wrap" style="border-radius: var(--radius-md);">
-                    <img src="${p.src}" alt="${p.alt || svcTitle}" loading="lazy" width="600" height="450">
+                    <img src="${p.src}" alt="${p.alt || svcTitle}" loading="lazy" decoding="async" width="600" height="450">
                   </div>
                 `).join('')}
               </div>
@@ -985,7 +948,7 @@ languages.forEach(lang => {
                       role="tab" 
                       aria-selected="false" 
                       title="${name}">
-                <img src="${a.cover}" alt="" class="chip-thumb" width="32" height="32" loading="lazy">
+                <img src="${a.cover}" alt="" class="chip-thumb" width="32" height="32" loading="lazy" decoding="async">
                 <span class="chip-label">${name}</span>
               </button>
               `;
@@ -1001,7 +964,7 @@ languages.forEach(lang => {
         <div id="album-overview" class="album-overview">
           ${site.albums.map(a => `
             <div class="album-card glass glass--card" role="button" tabindex="0" data-album-slug="${a.slug}" aria-label="${a.name[lang] || a.name.fr}">
-              <img src="${a.cover}" alt="${a.name[lang] || a.name.fr}" class="album-cover-img" loading="lazy" width="600" height="800">
+              <img src="${a.cover}" alt="${a.name[lang] || a.name.fr}" class="album-cover-img" loading="lazy" decoding="async" width="600" height="800">
               <div class="album-card-overlay" aria-hidden="true"></div>
               <div class="album-card-content">
                 <span class="album-count">${dict.eventsPage.photosCount.replace('{count}', a.photos.length)}</span>
@@ -1012,7 +975,7 @@ languages.forEach(lang => {
         </div>
 
         <!-- Masonry Grid for Photos -->
-        <div id="masonry-container" class="masonry-grid" style="display: none;" role="region" aria-label="Photos"></div>
+        <div id="masonry-container" class="masonry-grid columns-2 sm:columns-3 gap-4" style="display: none;" role="region" aria-label="Photos"></div>
       </div>
     </section>
 
@@ -1027,7 +990,7 @@ languages.forEach(lang => {
         </button>
         <div class="pv-img-container" id="pv-img-container">
           <div class="pv-spinner" id="pv-spinner" aria-hidden="true"></div>
-          <img id="pv-img" class="pv-img" src="" alt="" loading="eager">
+          <img id="pv-img" class="pv-img" src="" alt="" width="1200" height="800" decoding="async">
         </div>
         <button type="button" class="pv-btn-nav pv-btn-next glass glass--pill" id="pv-next" aria-label="${dict.eventsPage.next}" title="${dict.eventsPage.next}">
           <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
@@ -1166,7 +1129,7 @@ languages.forEach(lang => {
             ${matchingProps.map(prop => `
               <article class="property-card">
                 <div class="property-img-wrap">
-                  <img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" width="1200" height="525">
+                  <img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525">
                 </div>
                 <div class="property-body">
                   <div>
@@ -1213,7 +1176,7 @@ languages.forEach(lang => {
           </div>
 
           <div style="border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--line-gold); margin-bottom: 40px;">
-            <img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" style="width: 100%; max-height: 600px; object-fit: cover;">
+            <img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" width="1200" height="600" loading="lazy" decoding="async" style="width: 100%; max-height: 600px; object-fit: cover;">
           </div>
 
           <div class="container-narrow" style="text-align: center;">
@@ -1276,9 +1239,54 @@ const redirectsContent = `
 fs.writeFileSync(path.join(distDir, '_redirects'), redirectsContent.trim() + '\n');
 
 // --------------------------------------------------------------------------
-// robots.txt with Disallow: / (Demo Must NOT be Indexed)
+// Generate sitemap.xml
 // --------------------------------------------------------------------------
-const robotsTxt = `User-agent: *\nDisallow: /\n`;
-fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt);
+const baseUrl = 'https://marrakechseminairesmaisondhotes.com';
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${Array.from(sitemapSlugs).map(slug => {
+  const frUrl = `${baseUrl}${urlFor('fr', slug)}`;
+  const enUrl = `${baseUrl}${urlFor('en', slug)}`;
+  const esUrl = `${baseUrl}${urlFor('es', slug)}`;
+  return `  <url>
+    <loc>${frUrl}</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="${frUrl}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
+    <xhtml:link rel="alternate" hreflang="es" href="${esUrl}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${frUrl}"/>
+    <changefreq>weekly</changefreq>
+    <priority>${slug === '' ? '1.0' : '0.8'}</priority>
+  </url>
+  <url>
+    <loc>${enUrl}</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="${frUrl}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
+    <xhtml:link rel="alternate" hreflang="es" href="${esUrl}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${frUrl}"/>
+    <changefreq>weekly</changefreq>
+    <priority>${slug === '' ? '0.9' : '0.7'}</priority>
+  </url>
+  <url>
+    <loc>${esUrl}</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="${frUrl}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
+    <xhtml:link rel="alternate" hreflang="es" href="${esUrl}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${frUrl}"/>
+    <changefreq>weekly</changefreq>
+    <priority>${slug === '' ? '0.9' : '0.7'}</priority>
+  </url>`;
+}).join('\n')}
+</urlset>`;
+safeWriteFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml);
+
+// --------------------------------------------------------------------------
+// robots.txt with Sitemap & Allow
+// --------------------------------------------------------------------------
+const robotsTxt = `User-agent: *
+Allow: /
+
+Sitemap: ${baseUrl}/sitemap.xml
+`;
+safeWriteFileSync(path.join(distDir, 'robots.txt'), robotsTxt);
 
 console.log('Static site build complete! Output written to dist/');
