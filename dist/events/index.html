@@ -1352,6 +1352,25 @@ ul, ol {
   margin: 0;
   padding: 0;
 }
+.villa-display { position: relative; }
+.villa-carousel-island-root { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; color: var(--text-primary); }
+.villa-gallery-enhanced .villa-carousel-island-root { position: relative; height: clamp(360px, 48vw, 520px); opacity: 1; pointer-events: auto; }
+.villa-gallery-enhanced .villa-marquee { display: none; }
+.villa-carousel-island { position: relative; width: 100%; height: 100%; color: var(--text-primary); }
+.villa-carousel-island .circular-carousel { color: var(--text-primary); cursor: grab; }
+.villa-carousel-island .circular-carousel[data-dragging] { cursor: grabbing; }
+.villa-carousel-island .circular-carousel__inner { background: var(--bg-page); }
+.villa-carousel-island .circular-carousel:focus-visible { box-shadow: inset 0 0 0 2px var(--border-color-strong); }
+.villa-carousel-island .circular-carousel__caption { bottom: 42px; padding: 10px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: color-mix(in srgb, var(--bg-card) 92%, transparent); color: var(--text-primary); }
+.villa-carousel-island .circular-carousel__subtitle { color: var(--text-secondary); opacity: 1; }
+.villa-carousel-island .circular-carousel__count, .villa-carousel-island .circular-carousel__slash { color: var(--text-secondary); opacity: 1; }
+.villa-carousel-arrow { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border-color-strong); border-radius: 50%; background: color-mix(in srgb, var(--bg-card) 90%, transparent); color: var(--text-primary); transform: translateY(-50%); }
+.villa-carousel-arrow.is-previous { left: clamp(8px, 2vw, 24px); }
+.villa-carousel-arrow.is-next { right: clamp(8px, 2vw, 24px); }
+.villa-carousel-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.villa-carousel-dots { position: absolute; z-index: 2; bottom: 12px; left: 50%; display: flex; gap: 8px; transform: translateX(-50%); }
+.villa-carousel-dot { width: 10px; height: 10px; padding: 0; border: 1px solid var(--border-color-strong); border-radius: 50%; background: var(--bg-card); }
+.villa-carousel-dot[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
 .villa-card { appearance: none; flex: 0 0 clamp(260px, 34vw, 420px); padding: 0; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .villa-card .property-img-wrap, .villa-card .property-body { display: block; }
 .villa-capacity { display: block; margin-top: 6px; color: var(--text-secondary); font-size: 13.5px; }
@@ -1359,10 +1378,14 @@ ul, ol {
 .villa-dialog { width: min(92vw, 680px); max-width: 92vw; max-height: 92dvh; padding: 0; border: 1px solid var(--sage-line); border-radius: var(--radius-xl); background: var(--forest-card); color: var(--offwhite); overflow: visible; }
 .villa-dialog::backdrop { background: rgba(8,16,12,.82); backdrop-filter: blur(8px); }
 .villa-dialog-panel { position: relative; max-height: 92dvh; overflow: auto; border-radius: inherit; }
-.villa-dialog-image { display: block; width: 100%; height: min(48dvh, 360px); object-fit: cover; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.villa-dialog-image-stage { position: relative; height: min(48dvh, 360px); }
+.villa-dialog-image { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.villa-dialog-tilted { position: absolute; inset: 0; display: none; overflow: hidden; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.villa-dialog-image-stage.is-tilted-ready .villa-dialog-image { visibility: hidden; }
+.villa-dialog-image-stage.is-tilted-ready .villa-dialog-tilted { display: block; }
 .villa-dialog-copy { padding: 22px 26px 26px; }
 .villa-dialog-name { font-family: var(--font-serif); font-size: 1.65rem; }
-.villa-dialog-capacity, .villa-dialog-price { margin-top: 6px; color: var(--text-secondary); }
+.villa-dialog-capacity, .villa-dialog-description, .villa-dialog-price { margin-top: 6px; color: var(--text-secondary); }
 .villa-dialog-price { color: var(--text-secondary); }
 .villa-dialog-copy .btn-gold { margin-top: 18px; }
 .villa-dialog-close { position: absolute; z-index: 2; top: 12px; right: 12px; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(14,30,22,.75); color: var(--text-on-overlay); font-size: 28px; cursor: pointer; }
@@ -2439,8 +2462,8 @@ html:has(dialog.photo-viewer-dialog[open]) {
 }
 @media (min-width: 640px) { .masonry-grid { columns: 3; } }
 .masonry-grid .masonry-item { width: 100%; }
-html.js .in-view-item { opacity: 0; transform: scale(.8); filter: blur(10px); }
-html.js .in-view-item.is-visible {
+html.reveal-ready .in-view-item:not(.is-visible) { opacity: 0; transform: scale(.8); filter: blur(10px); }
+html.reveal-ready .in-view-item.is-visible {
   animation: photo-reveal .5s ease-out var(--in-view-delay, 0s) forwards;
 }
 @keyframes photo-reveal {
@@ -2451,6 +2474,13 @@ html.js .in-view-item.is-visible {
   .villa-marquee.villa-static::-webkit-scrollbar { display: none; }
   .villa-marquee.villa-static .villa-track { transform: none !important; will-change: auto; }
   .text-effect-title, .in-view-item.is-visible { animation: none; opacity: 1; transform: none; filter: none; }
+}
+
+/* Events ChromaGrid islands */
+.events-chroma-island {
+  display: none;
+  width: 100%;
+  min-height: 300px;
 }
 
 liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: contents; }
@@ -2504,6 +2534,13 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
 .mobile-drawer .lang-switcher > .lang-link,
 .mobile-drawer .lang-switcher > .lang-link.is-active,
 .mobile-drawer .lang-switcher > .lang-link:hover { color: var(--text-primary); }
+html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card], .in-view-item, .masonry-item, .text-effect-words .word-inner, .text-effect-word > span) {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+  filter: none !important;
+  animation: none !important;
+}
 .theme-switcher { display: flex; align-items: center; gap: 5px; }
 .theme-swatch { width: 14px; height: 14px; padding: 0; border: 1px solid var(--border-color-strong); border-radius: 50%; cursor: pointer; }
 .theme-swatch:nth-child(1) { background: var(--bg-page); }
@@ -3021,11 +3058,11 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
 }
 .text-effect-word > span {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(0.7em);
+  opacity: 1;
   animation: word-slide-in 0.55s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
   animation-play-state: paused;
 }
+html.reveal-ready .text-effect-word:not(.is-revealed) > span { opacity: 0; transform: translateY(0.7em); }
 .text-effect-word.is-revealed > span {
   animation-play-state: running;
 }
@@ -3045,12 +3082,9 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
    Already implemented — these styles enhance the reveal.
    -------------------------------------------------------------------------- */
 .masonry-item {
-  /* Enhanced: scale + blur + opacity (matches InView pattern) */
-  transform: scale(0.9);
-  filter: blur(6px);
   transition: none; /* use animation, not transition */
 }
-html.js .masonry-item { opacity: 0; }
+html.reveal-ready .masonry-item:not(.is-visible) { opacity: 0; transform: scale(.9); filter: blur(6px); }
 .masonry-item.is-visible {
   animation: photo-stagger-reveal 0.52s cubic-bezier(0.215, 0.61, 0.355, 1) var(--in-view-delay, 0s) both;
 }
@@ -3067,12 +3101,12 @@ html.js .masonry-item { opacity: 0; }
   }
 }
 /* Override existing in-view-item to use enhanced version */
-html.js .in-view-item {
+html.reveal-ready .in-view-item:not(.is-visible) {
   opacity: 0;
   transform: scale(0.88);
   filter: blur(8px);
 }
-html.js .in-view-item.is-visible {
+html.reveal-ready .in-view-item.is-visible {
   animation: photo-stagger-reveal 0.52s cubic-bezier(0.215, 0.61, 0.355, 1) var(--in-view-delay, 0s) both;
 }
 
@@ -3470,11 +3504,11 @@ html.js .in-view-item.is-visible {
 }
 .text-effect-words .word-inner {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(0.6em);
+  opacity: 1;
   animation: sec-word-in 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
   animation-play-state: paused;
 }
+html.reveal-ready .text-effect-words:not(.is-revealed) .word-inner { opacity: 0; transform: translateY(0.6em); }
 .text-effect-words.is-revealed .word-inner {
   animation-play-state: running;
 }
@@ -3508,29 +3542,38 @@ html.js .in-view-item.is-visible {
 }
 
 /* 3. Scroll reveal on every section */
-html.js .section, html.js .service-page-wrap, html.js .reveal-on-scroll {
+html.reveal-ready .section,
+html.reveal-ready .service-page-wrap,
+html.reveal-ready .reveal-on-scroll {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
   will-change: opacity, transform;
 }
-.section.is-revealed, .service-page-wrap.is-revealed, .reveal-on-scroll.is-revealed {
+html.reveal-ready .section.is-revealed,
+html.reveal-ready .service-page-wrap.is-revealed,
+html.reveal-ready .reveal-on-scroll.is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* 4. Cards: staggered reveal & hover lift (-4px) with soft glow border */
-html.js .services-grid > *, html.js .services-overview-grid > *, html.js .properties-grid > *, html.js .album-overview > * {
+html.reveal-ready .services-grid > *,
+html.reveal-ready .services-overview-grid > *,
+html.reveal-ready .properties-grid > *,
+html.reveal-ready .album-overview > *,
+html.reveal-ready .villa-track > [data-villa-card] {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.5s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.is-revealed .services-grid > *,
-.is-revealed .services-overview-grid > *,
-.is-revealed .properties-grid > *,
-.is-revealed .album-overview > * {
+html.reveal-ready .services-grid > *.is-revealed,
+html.reveal-ready .services-overview-grid > *.is-revealed,
+html.reveal-ready .properties-grid > *.is-revealed,
+html.reveal-ready .album-overview > *.is-revealed,
+html.reveal-ready .villa-track > [data-villa-card].is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 .services-grid > *:nth-child(1), .services-overview-grid > *:nth-child(1), .album-overview > *:nth-child(1) { transition-delay: 0.05s; }
 .services-grid > *:nth-child(2), .services-overview-grid > *:nth-child(2), .album-overview > *:nth-child(2) { transition-delay: 0.12s; }
@@ -3696,6 +3739,14 @@ html[data-theme="3"] .theme-swatch[data-theme-btn="3"] {
 }
 
   </style>
+  <noscript><style>
+    html .section, html .service-page-wrap, html .reveal-on-scroll,
+    html .services-grid > *, html .services-overview-grid > *, html .properties-grid > *, html .album-overview > *,
+    html .villa-track > [data-villa-card], html .in-view-item, html .masonry-item,
+    html .text-effect-words .word-inner, html .text-effect-word > span {
+      opacity: 1 !important; transform: none !important; visibility: visible !important; filter: none !important; animation: none !important;
+    }
+  </style></noscript>
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
@@ -4096,8 +4147,104 @@ html[data-theme="3"] .theme-swatch[data-theme-btn="3"] {
           
         </div>
 
-        <!-- Masonry Grid for Photos -->
-        <div id="masonry-container" class="masonry-grid columns-2 sm:columns-3 gap-4" style="display: none;" role="region" aria-label="Photos"></div>
+        <!-- ChromaGrid island root: albums overview (hidden until island mounts) -->
+        <div id="events-chroma-overview" class="events-chroma-island" style="display:none;" role="region" aria-label="GALERIE D'ÉVÉNEMENTS"></div>
+
+        <!-- Masonry Grid for Photos (Plain <img> markup for SEO / no-JS) -->
+        <div id="masonry-container" class="masonry-grid columns-2 sm:columns-3 gap-4" style="display: none;" role="region" aria-label="Photos">
+          
+                <div class="masonry-item" data-album-slug="mariages" data-photo-index="0" role="button" tabindex="0" aria-label="Mariages photo 1">
+                  <img src="/img/event-day-after.webp" alt="Brunch day-after de mariage au bord de la piscine à Marrakech" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="mariages" data-photo-index="1" role="button" tabindex="0" aria-label="Mariages photo 2">
+                  <img src="/img/les-lys-coucher-soleil.webp" alt="Coucher de soleil romantique sur les palmiers lors d'un mariage" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="mariages" data-photo-index="2" role="button" tabindex="0" aria-label="Mariages photo 3">
+                  <img src="/img/les-lys-terrasses.webp" alt="Terrasse d'honneur aménagée pour une réception de mariage" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="mariages" data-photo-index="3" role="button" tabindex="0" aria-label="Mariages photo 4">
+                  <img src="/img/riad-bleu-patio.webp" alt="Patio intimiste avec bougies pour une célébration intime" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-berbere" data-photo-index="0" role="button" tabindex="0" aria-label="Soirée berbère photo 1">
+                  <img src="/img/soiree-berbere-01.webp" alt="Table de banquet dressée avec tarbouches marocains, vaisselle dorée et herbes de la pampa" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-berbere" data-photo-index="1" role="button" tabindex="0" aria-label="Soirée berbère photo 2">
+                  <img src="/img/soiree-berbere-02.webp" alt="Centre de table floral raffiné avec roses et bougies pour dîner d'exception" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-berbere" data-photo-index="2" role="button" tabindex="0" aria-label="Soirée berbère photo 3">
+                  <img src="/img/soiree-berbere-03.webp" alt="Salle de réception sous chapiteau illuminée de lanternes en osier tressé" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-berbere" data-photo-index="3" role="button" tabindex="0" aria-label="Soirée berbère photo 4">
+                  <img src="/img/soiree-berbere-04.webp" alt="Table ronde traditionnelle avec nappe safran, coussins berbères et composition florale" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-berbere" data-photo-index="4" role="button" tabindex="0" aria-label="Soirée berbère photo 5">
+                  <img src="/img/soiree-berbere-05.webp" alt="Vase en coupe dorée avec fleurs fraîches et verres en cristal taillé" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-berbere" data-photo-index="5" role="button" tabindex="0" aria-label="Soirée berbère photo 6">
+                  <img src="/img/soiree-berbere-06.webp" alt="Enfilade de table de gala orientale avec amphores en terre cuite et tarbouches" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-berbere" data-photo-index="6" role="button" tabindex="0" aria-label="Soirée berbère photo 7">
+                  <img src="/img/soiree-berbere-07.webp" alt="Espace lounge en plein air avec tapis orientaux, poufs berbères et scène musicale" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-berbere" data-photo-index="7" role="button" tabindex="0" aria-label="Soirée berbère photo 8">
+                  <img src="/img/soiree-berbere-08.webp" alt="Amphithéâtre illuminé aux lanternes avec tables basses orientales pour dîner berbère" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-berbere" data-photo-index="8" role="button" tabindex="0" aria-label="Soirée berbère photo 9">
+                  <img src="/img/soiree-berbere-09.webp" alt="Grande table de banquet royale avec suspensions lumineuses et voilages blancs" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-berbere" data-photo-index="9" role="button" tabindex="0" aria-label="Soirée berbère photo 10">
+                  <img src="/img/soiree-berbere-10.webp" alt="Perspective de la table d'honneur le long des oliviers et bougies allumées" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-a-confirmer" data-photo-index="0" role="button" tabindex="0" aria-label="Soirée [NOM À CONFIRMER] photo 1">
+                  <img src="/img/event-soiree-dj.webp" alt="DJ et ambiance festive son et lumière pour événement privé" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-a-confirmer" data-photo-index="1" role="button" tabindex="0" aria-label="Soirée [NOM À CONFIRMER] photo 2">
+                  <img src="/img/event-fire-eater.webp" alt="Spectacle impressionnant de cracheur de feu lors d'une soirée à Marrakech" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-a-confirmer" data-photo-index="2" role="button" tabindex="0" aria-label="Soirée [NOM À CONFIRMER] photo 3">
+                  <img src="/img/event-soiree-danse.webp" alt="Performances artistiques et danses folkloriques orientales" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-a-confirmer" data-photo-index="3" role="button" tabindex="0" aria-label="Soirée [NOM À CONFIRMER] photo 4">
+                  <img src="/img/event-oriental-night-1.webp" alt="Ambiance mille et une nuits avec lanternes et décor oriental" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="soiree-a-confirmer" data-photo-index="4" role="button" tabindex="0" aria-label="Soirée [NOM À CONFIRMER] photo 5">
+                  <img src="/img/event-oriental-night-2.webp" alt="Dîner sous les étoiles aux chandelles dans le parc d'une villa" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="cuisine-marocaine" data-photo-index="0" role="button" tabindex="0" aria-label="Cuisine marocaine photo 1">
+                  <img src="/img/event-oriental-buffet.webp" alt="Buffet traiteur gastronomique marocain préparé par nos brigades cuisine" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="cuisine-marocaine" data-photo-index="1" role="button" tabindex="0" aria-label="Cuisine marocaine photo 2">
+                  <img src="/img/les-lys-buffet.webp" alt="Sélection de mets orientaux et dégustations culinaires d'exception" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+                <div class="masonry-item" data-album-slug="cuisine-marocaine" data-photo-index="2" role="button" tabindex="0" aria-label="Cuisine marocaine photo 3">
+                  <img src="/img/les-lys-restaurant.webp" alt="Espace de restauration raffiné au cœur de la propriété" loading="lazy" decoding="async" width="800" height="600">
+                </div>
+              
+        </div>
+
+        <!-- ChromaGrid island root: photos view (hidden until island mounts) -->
+        <div id="events-chroma-photos" class="events-chroma-island" style="display:none;" role="region" aria-label="Photos"></div>
       </div>
     </section>
 
@@ -4291,6 +4438,8 @@ html[data-theme="3"] .theme-swatch[data-theme-btn="3"] {
 
   <!-- Scripts -->
   <script src="/js/main.js" defer></script>
+  
+  <script type="module" src="/js/events-islands.js"></script>
   
 </body>
 </html>

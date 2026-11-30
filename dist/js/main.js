@@ -4,13 +4,41 @@
  */
 
 document.documentElement.classList.add('js');
+setTimeout(() => document.documentElement.classList.add('reveal-all'), 1500);
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.classList.add('reveal-ready');
+  const revealSelector = '.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card], .in-view-item, .masonry-item';
+  const revealTarget = element => {
+    if (element.matches('.in-view-item, .masonry-item')) element.classList.add('is-visible');
+    else element.classList.add('is-revealed');
+  };
+  const revealChildren = section => {
+    section.querySelectorAll('.services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card]').forEach(revealTarget);
+  };
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        revealTarget(entry.target);
+        if (entry.target.matches('.section, .service-page-wrap')) revealChildren(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '200px 200px', threshold: 0 });
+    document.querySelectorAll(revealSelector).forEach(element => {
+      const parent = element.closest('.section, .service-page-wrap');
+      if (element !== parent && parent?.classList.contains('is-revealed')) revealTarget(element);
+      else revealObserver.observe(element);
+    });
+  } else {
+    document.querySelectorAll(revealSelector).forEach(revealTarget);
+  }
+
   const villaMarquee = document.querySelector('[data-villa-marquee]');
   const villaTrack = villaMarquee?.querySelector('[data-villa-track]');
   const villaCards = villaTrack ? Array.from(villaTrack.querySelectorAll('[data-villa-card]')) : [];
   const villaDialog = document.getElementById('villa-dialog');
-  const villaDialogImage = villaDialog?.querySelector('.villa-dialog-image');
+  let villaDialogImage = villaDialog?.querySelector('.villa-dialog-image');
   const villaDialogClose = villaDialog?.querySelector('.villa-dialog-close');
   let selectedVillaCard = null;
   let villaAnimating = false;
@@ -174,6 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
       villaDialogImage.alt = cardImage.alt;
       villaDialog.querySelector('.villa-dialog-name').textContent = card.querySelector('.property-title').textContent;
       villaDialog.querySelector('.villa-dialog-capacity').textContent = card.querySelector('.villa-capacity').textContent;
+      villaDialog.querySelector('.villa-dialog-description').textContent = cardImage.alt;
       villaDialog.showModal();
       document.body.classList.add('villa-dialog-open');
       villaAnimating = true;
@@ -184,6 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
       villaDialogImage.style.opacity = '';
       villaAnimating = false;
       villaOpening = false;
+      document.dispatchEvent(new Event('villa-dialog-opened'));
       if (pendingVillaClose) { pendingVillaClose = false; closeVilla(); }
     };
     const closeVilla = async () => {
@@ -202,11 +232,22 @@ document.addEventListener('DOMContentLoaded', () => {
       villaAnimating = false;
       selectedVillaCard?.focus();
     };
-    villaCards.forEach(card => card.addEventListener('click', () => openVilla(card)));
+    villaMarquee.addEventListener('click', event => {
+      const card = event.target.closest('[data-villa-card]');
+      if (!card) return;
+      event.preventDefault();
+      openVilla(card);
+    });
     villaDialogClose?.addEventListener('click', closeVilla);
     villaDialog?.addEventListener('click', event => { if (event.target === villaDialog) closeVilla(); });
     villaDialog?.addEventListener('cancel', event => { event.preventDefault(); closeVilla(); });
     villaDialog?.querySelector('.js-open-quote')?.addEventListener('click', closeVilla);
+    document.addEventListener('villa-tilted-ready', event => {
+      if (event.detail?.image) villaDialogImage = event.detail.image;
+    });
+    villaDialog?.addEventListener('close', () => {
+      document.body.classList.remove('villa-dialog-open');
+    });
   }
 
   // 1. Language preference persistence (try/catch protected, NO auto-redirect)
@@ -552,6 +593,10 @@ document.addEventListener('DOMContentLoaded', () => {
         applyAlbumState(albumKey);
       }
 
+      document.dispatchEvent(new CustomEvent('album-activated', {
+        detail: { albumKey, album: albumsData[albumKey] }
+      }));
+
       // Smooth scroll to chips bar
       const barTop = chipsBar.getBoundingClientRect().top + window.scrollY - 80;
       window.scrollTo({ top: barTop, behavior: 'smooth' });
@@ -582,6 +627,8 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         applyOverviewState();
       }
+
+      document.dispatchEvent(new CustomEvent('album-overview-shown'));
     };
 
     // Big Album Cards click & keyboard
@@ -718,7 +765,8 @@ document.addEventListener('DOMContentLoaded', () => {
       pvImg.style.opacity = '0';
       try { await pvImg.decode(); } catch {}
       const thumbnail = triggerElement?.querySelector('img');
-      if (thumbnail && dialog.open) {
+      const hasVisibleThumb = thumbnail && thumbnail.offsetWidth > 0 && thumbnail.offsetHeight > 0;
+      if (hasVisibleThumb && dialog.open) {
         const flight = createPhotoFlight(thumbnail);
         await flyPhoto(flight, pvImg.getBoundingClientRect());
       }
@@ -740,7 +788,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     viewerTransitioning = true;
     const thumbnail = triggerElement?.querySelector('img');
-    if (thumbnail && pvImg?.complete) {
+    const hasVisibleThumb = thumbnail && thumbnail.offsetWidth > 0 && thumbnail.offsetHeight > 0;
+    if (hasVisibleThumb && pvImg?.complete) {
       const flight = createPhotoFlight(pvImg);
       pvImg.style.opacity = '0';
       await flyPhoto(flight, thumbnail.getBoundingClientRect());
@@ -756,6 +805,13 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (dialog) {
+    document.addEventListener('open-photo-viewer', (e) => {
+      const { photos, index, triggerEl } = e.detail || {};
+      if (photos && typeof index === 'number') {
+        openViewer(photos, index, triggerEl || null);
+      }
+    });
+
     pvBtnClose?.addEventListener('click', closeViewer);
     pvBtnPrev?.addEventListener('click', () => updatePhoto(currentIndex - 1));
     pvBtnNext?.addEventListener('click', () => updatePhoto(currentIndex + 1));
@@ -1124,22 +1180,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============================================================
   // 14. SECTION SCROLL REVEAL (IntersectionObserver, no repeat)
   // ============================================================
-  const revealElements = document.querySelectorAll('.section, .service-page-wrap');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
-
-    revealElements.forEach(el => revealObserver.observe(el));
-  } else {
-    revealElements.forEach(el => el.classList.add('is-revealed'));
-  }
-
   // ============================================================
   // 15. FLOATING QUOTE BUTTON OBSERVER (IntersectionObserver)
   // ============================================================

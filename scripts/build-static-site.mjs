@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { build as buildIslands } from 'esbuild';
 
 // Directories
 const distDir = path.resolve('dist');
@@ -52,6 +53,24 @@ if (fs.existsSync('images')) {
 // 2. Prepare CSS & JS
 fs.mkdirSync(path.join(distDir, 'css'), { recursive: true });
 fs.mkdirSync(path.join(distDir, 'js'), { recursive: true });
+
+const islandOutDir = path.join(distDir, 'js', 'villa-islands');
+await buildIslands({
+  entryPoints: ['src/islands/circular-carousel.jsx', 'src/islands/tilted-card.jsx', 'src/islands/chroma-grid.jsx'],
+  bundle: true,
+  minify: true,
+  splitting: true,
+  format: 'esm',
+  jsx: 'automatic',
+  target: ['es2020'],
+  outdir: islandOutDir,
+  entryNames: '[name]',
+  chunkNames: 'shared-[hash]',
+  assetNames: 'asset-[hash]',
+  logLevel: 'warning'
+});
+safeCopyFileSync('src/js/villa-islands.js', path.join(distDir, 'js', 'villa-islands.js'));
+safeCopyFileSync('src/js/events-islands.js', path.join(distDir, 'js', 'events-islands.js'));
 
 const fontsCss = fs.existsSync('public/fonts/fonts.css') ? fs.readFileSync('public/fonts/fonts.css', 'utf8') : '';
 const themeCss = fs.existsSync('src/css/theme.css') ? fs.readFileSync('src/css/theme.css', 'utf8') : '';
@@ -215,6 +234,14 @@ function renderPage({
     ${mainCss}
     ${animationsCss}
   </style>
+  <noscript><style>
+    html .section, html .service-page-wrap, html .reveal-on-scroll,
+    html .services-grid > *, html .services-overview-grid > *, html .properties-grid > *, html .album-overview > *,
+    html .villa-track > [data-villa-card], html .in-view-item, html .masonry-item,
+    html .text-effect-words .word-inner, html .text-effect-word > span {
+      opacity: 1 !important; transform: none !important; visibility: visible !important; filter: none !important; animation: none !important;
+    }
+  </style></noscript>
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
@@ -580,6 +607,8 @@ function renderPage({
 
   <!-- Scripts -->
   <script src="/js/main.js" defer></script>
+  ${isHomePage ? '<script type="module" src="/js/villa-islands.js"></script>' : ''}
+  ${activeNav === 'events' ? '<script type="module" src="/js/events-islands.js"></script>' : ''}
   ${extraScripts}
 </body>
 </html>`;
@@ -693,14 +722,17 @@ languages.forEach(lang => {
         </div>
       </div>
 
-      <div class="villa-marquee" data-villa-marquee>
-        <div class="villa-track" data-villa-track>
-          ${site.properties.map((prop, index) => `
-            <button type="button" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
-              <span class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525"></span>
-              <span class="property-body"><span><span class="property-title">${prop.name}</span><span class="villa-capacity">${prop.capacity}</span></span></span>
-            </button>
-          `).join('')}
+      <div class="villa-display" data-villa-display>
+        <div class="villa-carousel-island-root" data-villa-carousel-island aria-label="${dict.sections.ourProperties}"></div>
+        <div class="villa-marquee" data-villa-marquee>
+          <div class="villa-track" data-villa-track>
+            ${site.properties.map((prop, index) => `
+                    <a href="${urlFor(lang, 'product/' + prop.slug)}" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
+                <span class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525"></span>
+                <span class="property-body"><span><span class="property-title">${prop.name}</span><span class="villa-capacity">${prop.capacity}</span></span></span>
+              </a>
+            `).join('')}
+          </div>
         </div>
       </div>
     </section>
@@ -708,10 +740,14 @@ languages.forEach(lang => {
     <dialog id="villa-dialog" class="villa-dialog" aria-modal="true">
       <div class="villa-dialog-panel">
         <button type="button" class="villa-dialog-close" aria-label="${dict.eventsPage.close}">×</button>
-        <img class="villa-dialog-image" alt="" width="680" height="360" loading="lazy" decoding="async">
+        <div class="villa-dialog-image-stage">
+          <img class="villa-dialog-image" alt="" width="680" height="360" loading="lazy" decoding="async">
+          <div class="villa-dialog-tilted" data-tilted-card-island></div>
+        </div>
         <div class="villa-dialog-copy">
           <h2 class="villa-dialog-name"></h2>
-          <p class="villa-dialog-capacity"></p>
+        <p class="villa-dialog-capacity"></p>
+        <p class="villa-dialog-description"></p>
           <p class="villa-dialog-price">${lang === 'fr' ? 'Prix sur demande' : lang === 'es' ? 'Precio bajo consulta' : 'Price on request'}</p>
           <button type="button" class="btn-gold js-open-quote">${dict.nav.quoteBtn}</button>
         </div>
@@ -978,8 +1014,26 @@ languages.forEach(lang => {
           `).join('')}
         </div>
 
-        <!-- Masonry Grid for Photos -->
-        <div id="masonry-container" class="masonry-grid columns-2 sm:columns-3 gap-4" style="display: none;" role="region" aria-label="Photos"></div>
+        <!-- ChromaGrid island root: albums overview (hidden until island mounts) -->
+        <div id="events-chroma-overview" class="events-chroma-island" style="display:none;" role="region" aria-label="${dict.eventsPage.h1}"></div>
+
+        <!-- Masonry Grid for Photos (Plain <img> markup for SEO / no-JS) -->
+        <div id="masonry-container" class="masonry-grid columns-2 sm:columns-3 gap-4" style="display: none;" role="region" aria-label="Photos">
+          ${site.albums.map(a => {
+            const albumName = a.name[lang] || a.name.fr;
+            return a.photos.map((p, idx) => {
+              const photoAlt = (p.alt && (p.alt[lang] || p.alt.fr)) || albumName;
+              return `
+                <div class="masonry-item" data-album-slug="${a.slug}" data-photo-index="${idx}" role="button" tabindex="0" aria-label="${albumName} photo ${idx + 1}">
+                  <img src="${p.src}" alt="${photoAlt}" loading="lazy" decoding="async" width="${p.width || 800}" height="${p.height || 600}">
+                </div>
+              `;
+            }).join('');
+          }).join('')}
+        </div>
+
+        <!-- ChromaGrid island root: photos view (hidden until island mounts) -->
+        <div id="events-chroma-photos" class="events-chroma-island" style="display:none;" role="region" aria-label="Photos"></div>
       </div>
     </section>
 

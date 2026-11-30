@@ -1352,6 +1352,25 @@ ul, ol {
   margin: 0;
   padding: 0;
 }
+.villa-display { position: relative; }
+.villa-carousel-island-root { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; color: var(--text-primary); }
+.villa-gallery-enhanced .villa-carousel-island-root { position: relative; height: clamp(360px, 48vw, 520px); opacity: 1; pointer-events: auto; }
+.villa-gallery-enhanced .villa-marquee { display: none; }
+.villa-carousel-island { position: relative; width: 100%; height: 100%; color: var(--text-primary); }
+.villa-carousel-island .circular-carousel { color: var(--text-primary); cursor: grab; }
+.villa-carousel-island .circular-carousel[data-dragging] { cursor: grabbing; }
+.villa-carousel-island .circular-carousel__inner { background: var(--bg-page); }
+.villa-carousel-island .circular-carousel:focus-visible { box-shadow: inset 0 0 0 2px var(--border-color-strong); }
+.villa-carousel-island .circular-carousel__caption { bottom: 42px; padding: 10px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: color-mix(in srgb, var(--bg-card) 92%, transparent); color: var(--text-primary); }
+.villa-carousel-island .circular-carousel__subtitle { color: var(--text-secondary); opacity: 1; }
+.villa-carousel-island .circular-carousel__count, .villa-carousel-island .circular-carousel__slash { color: var(--text-secondary); opacity: 1; }
+.villa-carousel-arrow { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border-color-strong); border-radius: 50%; background: color-mix(in srgb, var(--bg-card) 90%, transparent); color: var(--text-primary); transform: translateY(-50%); }
+.villa-carousel-arrow.is-previous { left: clamp(8px, 2vw, 24px); }
+.villa-carousel-arrow.is-next { right: clamp(8px, 2vw, 24px); }
+.villa-carousel-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.villa-carousel-dots { position: absolute; z-index: 2; bottom: 12px; left: 50%; display: flex; gap: 8px; transform: translateX(-50%); }
+.villa-carousel-dot { width: 10px; height: 10px; padding: 0; border: 1px solid var(--border-color-strong); border-radius: 50%; background: var(--bg-card); }
+.villa-carousel-dot[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
 .villa-card { appearance: none; flex: 0 0 clamp(260px, 34vw, 420px); padding: 0; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .villa-card .property-img-wrap, .villa-card .property-body { display: block; }
 .villa-capacity { display: block; margin-top: 6px; color: var(--text-secondary); font-size: 13.5px; }
@@ -1359,10 +1378,14 @@ ul, ol {
 .villa-dialog { width: min(92vw, 680px); max-width: 92vw; max-height: 92dvh; padding: 0; border: 1px solid var(--sage-line); border-radius: var(--radius-xl); background: var(--forest-card); color: var(--offwhite); overflow: visible; }
 .villa-dialog::backdrop { background: rgba(8,16,12,.82); backdrop-filter: blur(8px); }
 .villa-dialog-panel { position: relative; max-height: 92dvh; overflow: auto; border-radius: inherit; }
-.villa-dialog-image { display: block; width: 100%; height: min(48dvh, 360px); object-fit: cover; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.villa-dialog-image-stage { position: relative; height: min(48dvh, 360px); }
+.villa-dialog-image { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.villa-dialog-tilted { position: absolute; inset: 0; display: none; overflow: hidden; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.villa-dialog-image-stage.is-tilted-ready .villa-dialog-image { visibility: hidden; }
+.villa-dialog-image-stage.is-tilted-ready .villa-dialog-tilted { display: block; }
 .villa-dialog-copy { padding: 22px 26px 26px; }
 .villa-dialog-name { font-family: var(--font-serif); font-size: 1.65rem; }
-.villa-dialog-capacity, .villa-dialog-price { margin-top: 6px; color: var(--text-secondary); }
+.villa-dialog-capacity, .villa-dialog-description, .villa-dialog-price { margin-top: 6px; color: var(--text-secondary); }
 .villa-dialog-price { color: var(--text-secondary); }
 .villa-dialog-copy .btn-gold { margin-top: 18px; }
 .villa-dialog-close { position: absolute; z-index: 2; top: 12px; right: 12px; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(14,30,22,.75); color: var(--text-on-overlay); font-size: 28px; cursor: pointer; }
@@ -2439,8 +2462,8 @@ html:has(dialog.photo-viewer-dialog[open]) {
 }
 @media (min-width: 640px) { .masonry-grid { columns: 3; } }
 .masonry-grid .masonry-item { width: 100%; }
-html.js .in-view-item { opacity: 0; transform: scale(.8); filter: blur(10px); }
-html.js .in-view-item.is-visible {
+html.reveal-ready .in-view-item:not(.is-visible) { opacity: 0; transform: scale(.8); filter: blur(10px); }
+html.reveal-ready .in-view-item.is-visible {
   animation: photo-reveal .5s ease-out var(--in-view-delay, 0s) forwards;
 }
 @keyframes photo-reveal {
@@ -2451,6 +2474,13 @@ html.js .in-view-item.is-visible {
   .villa-marquee.villa-static::-webkit-scrollbar { display: none; }
   .villa-marquee.villa-static .villa-track { transform: none !important; will-change: auto; }
   .text-effect-title, .in-view-item.is-visible { animation: none; opacity: 1; transform: none; filter: none; }
+}
+
+/* Events ChromaGrid islands */
+.events-chroma-island {
+  display: none;
+  width: 100%;
+  min-height: 300px;
 }
 
 liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: contents; }
@@ -2504,6 +2534,13 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
 .mobile-drawer .lang-switcher > .lang-link,
 .mobile-drawer .lang-switcher > .lang-link.is-active,
 .mobile-drawer .lang-switcher > .lang-link:hover { color: var(--text-primary); }
+html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card], .in-view-item, .masonry-item, .text-effect-words .word-inner, .text-effect-word > span) {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+  filter: none !important;
+  animation: none !important;
+}
 .theme-switcher { display: flex; align-items: center; gap: 5px; }
 .theme-swatch { width: 14px; height: 14px; padding: 0; border: 1px solid var(--border-color-strong); border-radius: 50%; cursor: pointer; }
 .theme-swatch:nth-child(1) { background: var(--bg-page); }
@@ -3021,11 +3058,11 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
 }
 .text-effect-word > span {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(0.7em);
+  opacity: 1;
   animation: word-slide-in 0.55s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
   animation-play-state: paused;
 }
+html.reveal-ready .text-effect-word:not(.is-revealed) > span { opacity: 0; transform: translateY(0.7em); }
 .text-effect-word.is-revealed > span {
   animation-play-state: running;
 }
@@ -3045,12 +3082,9 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
    Already implemented — these styles enhance the reveal.
    -------------------------------------------------------------------------- */
 .masonry-item {
-  /* Enhanced: scale + blur + opacity (matches InView pattern) */
-  transform: scale(0.9);
-  filter: blur(6px);
   transition: none; /* use animation, not transition */
 }
-html.js .masonry-item { opacity: 0; }
+html.reveal-ready .masonry-item:not(.is-visible) { opacity: 0; transform: scale(.9); filter: blur(6px); }
 .masonry-item.is-visible {
   animation: photo-stagger-reveal 0.52s cubic-bezier(0.215, 0.61, 0.355, 1) var(--in-view-delay, 0s) both;
 }
@@ -3067,12 +3101,12 @@ html.js .masonry-item { opacity: 0; }
   }
 }
 /* Override existing in-view-item to use enhanced version */
-html.js .in-view-item {
+html.reveal-ready .in-view-item:not(.is-visible) {
   opacity: 0;
   transform: scale(0.88);
   filter: blur(8px);
 }
-html.js .in-view-item.is-visible {
+html.reveal-ready .in-view-item.is-visible {
   animation: photo-stagger-reveal 0.52s cubic-bezier(0.215, 0.61, 0.355, 1) var(--in-view-delay, 0s) both;
 }
 
@@ -3470,11 +3504,11 @@ html.js .in-view-item.is-visible {
 }
 .text-effect-words .word-inner {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(0.6em);
+  opacity: 1;
   animation: sec-word-in 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
   animation-play-state: paused;
 }
+html.reveal-ready .text-effect-words:not(.is-revealed) .word-inner { opacity: 0; transform: translateY(0.6em); }
 .text-effect-words.is-revealed .word-inner {
   animation-play-state: running;
 }
@@ -3508,29 +3542,38 @@ html.js .in-view-item.is-visible {
 }
 
 /* 3. Scroll reveal on every section */
-html.js .section, html.js .service-page-wrap, html.js .reveal-on-scroll {
+html.reveal-ready .section,
+html.reveal-ready .service-page-wrap,
+html.reveal-ready .reveal-on-scroll {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
   will-change: opacity, transform;
 }
-.section.is-revealed, .service-page-wrap.is-revealed, .reveal-on-scroll.is-revealed {
+html.reveal-ready .section.is-revealed,
+html.reveal-ready .service-page-wrap.is-revealed,
+html.reveal-ready .reveal-on-scroll.is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* 4. Cards: staggered reveal & hover lift (-4px) with soft glow border */
-html.js .services-grid > *, html.js .services-overview-grid > *, html.js .properties-grid > *, html.js .album-overview > * {
+html.reveal-ready .services-grid > *,
+html.reveal-ready .services-overview-grid > *,
+html.reveal-ready .properties-grid > *,
+html.reveal-ready .album-overview > *,
+html.reveal-ready .villa-track > [data-villa-card] {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.5s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.is-revealed .services-grid > *,
-.is-revealed .services-overview-grid > *,
-.is-revealed .properties-grid > *,
-.is-revealed .album-overview > * {
+html.reveal-ready .services-grid > *.is-revealed,
+html.reveal-ready .services-overview-grid > *.is-revealed,
+html.reveal-ready .properties-grid > *.is-revealed,
+html.reveal-ready .album-overview > *.is-revealed,
+html.reveal-ready .villa-track > [data-villa-card].is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 .services-grid > *:nth-child(1), .services-overview-grid > *:nth-child(1), .album-overview > *:nth-child(1) { transition-delay: 0.05s; }
 .services-grid > *:nth-child(2), .services-overview-grid > *:nth-child(2), .album-overview > *:nth-child(2) { transition-delay: 0.12s; }
@@ -3696,6 +3739,14 @@ html[data-theme="3"] .theme-swatch[data-theme-btn="3"] {
 }
 
   </style>
+  <noscript><style>
+    html .section, html .service-page-wrap, html .reveal-on-scroll,
+    html .services-grid > *, html .services-overview-grid > *, html .properties-grid > *, html .album-overview > *,
+    html .villa-track > [data-villa-card], html .in-view-item, html .masonry-item,
+    html .text-effect-words .word-inner, html .text-effect-word > span {
+      opacity: 1 !important; transform: none !important; visibility: visible !important; filter: none !important; animation: none !important;
+    }
+  </style></noscript>
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
@@ -4077,39 +4128,42 @@ html[data-theme="3"] .theme-swatch[data-theme-btn="3"] {
         </div>
       </div>
 
-      <div class="villa-marquee" data-villa-marquee>
-        <div class="villa-track" data-villa-track>
-          
-            <button type="button" class="property-card villa-card" data-villa-card data-index="0" aria-label="LES LYS MAGIQUE">
-              <span class="property-img-wrap"><img src="/img/les-lys-magique-entree.webp" alt="Entrée majestueuse du domaine Les Lys Magique Marrakech" loading="lazy" decoding="async" width="1200" height="525"></span>
-              <span class="property-body"><span><span class="property-title">LES LYS MAGIQUE</span><span class="villa-capacity">Jusqu'à 60 chambres</span></span></span>
-            </button>
-          
-            <button type="button" class="property-card villa-card" data-villa-card data-index="1" aria-label="Villa Anouar Marrakech">
-              <span class="property-img-wrap"><img src="/img/villa-anouar-terrasse.webp" alt="Villa Anouar Marrakech terrasse et piscine privée" loading="lazy" decoding="async" width="1200" height="525"></span>
-              <span class="property-body"><span><span class="property-title">Villa Anouar Marrakech</span><span class="villa-capacity">De 10 à 20 chambres</span></span></span>
-            </button>
-          
-            <button type="button" class="property-card villa-card" data-villa-card data-index="2" aria-label="PALAIS PARADIS HÔTEL">
-              <span class="property-img-wrap"><img src="/img/palais-paradis-facade.webp" alt="Palais Paradis Hôtel Marrakech architecture et jardins" loading="lazy" decoding="async" width="1200" height="525"></span>
-              <span class="property-body"><span><span class="property-title">PALAIS PARADIS HÔTEL</span><span class="villa-capacity">De 20 à 40 chambres</span></span></span>
-            </button>
-          
-            <button type="button" class="property-card villa-card" data-villa-card data-index="3" aria-label="Villa D'Horizon Marrakech">
-              <span class="property-img-wrap"><img src="/img/villa-dhorizon-piscine.webp" alt="Villa D'Horizon Marrakech avec piscine et palmiers" loading="lazy" decoding="async" width="1200" height="525"></span>
-              <span class="property-body"><span><span class="property-title">Villa D'Horizon Marrakech</span><span class="villa-capacity">De 5 à 10 chambres</span></span></span>
-            </button>
-          
-            <button type="button" class="property-card villa-card" data-villa-card data-index="4" aria-label="RIAD LE BLEU DE LA MEDINA">
-              <span class="property-img-wrap"><img src="/img/riad-bleu-patio.webp" alt="Riad Le Bleu de la Médina patio traditionnel avec piscine" loading="lazy" decoding="async" width="1200" height="525"></span>
-              <span class="property-body"><span><span class="property-title">RIAD LE BLEU DE LA MEDINA</span><span class="villa-capacity">De 5 à 10 chambres</span></span></span>
-            </button>
-          
-            <button type="button" class="property-card villa-card" data-villa-card data-index="5" aria-label="Jardin Les Deux Sœurs Marrakech">
-              <span class="property-img-wrap"><img src="/img/jardin-deux-soeurs.webp" alt="Jardin Les Deux Sœurs Marrakech parc arboré et piscine" loading="lazy" decoding="async" width="1200" height="525"></span>
-              <span class="property-body"><span><span class="property-title">Jardin Les Deux Sœurs Marrakech</span><span class="villa-capacity">De 10 à 20 chambres</span></span></span>
-            </button>
-          
+      <div class="villa-display" data-villa-display>
+        <div class="villa-carousel-island-root" data-villa-carousel-island aria-label="Nos Établissements"></div>
+        <div class="villa-marquee" data-villa-marquee>
+          <div class="villa-track" data-villa-track>
+            
+                    <a href="/product/les-lys-magiques/" class="property-card villa-card" data-villa-card data-index="0" aria-label="LES LYS MAGIQUE">
+                <span class="property-img-wrap"><img src="/img/les-lys-magique-entree.webp" alt="Entrée majestueuse du domaine Les Lys Magique Marrakech" loading="lazy" decoding="async" width="1200" height="525"></span>
+                <span class="property-body"><span><span class="property-title">LES LYS MAGIQUE</span><span class="villa-capacity">Jusqu'à 60 chambres</span></span></span>
+              </a>
+            
+                    <a href="/product/villa-anouar-marrakech/" class="property-card villa-card" data-villa-card data-index="1" aria-label="Villa Anouar Marrakech">
+                <span class="property-img-wrap"><img src="/img/villa-anouar-terrasse.webp" alt="Villa Anouar Marrakech terrasse et piscine privée" loading="lazy" decoding="async" width="1200" height="525"></span>
+                <span class="property-body"><span><span class="property-title">Villa Anouar Marrakech</span><span class="villa-capacity">De 10 à 20 chambres</span></span></span>
+              </a>
+            
+                    <a href="/product/palais-paradis-hotel/" class="property-card villa-card" data-villa-card data-index="2" aria-label="PALAIS PARADIS HÔTEL">
+                <span class="property-img-wrap"><img src="/img/palais-paradis-facade.webp" alt="Palais Paradis Hôtel Marrakech architecture et jardins" loading="lazy" decoding="async" width="1200" height="525"></span>
+                <span class="property-body"><span><span class="property-title">PALAIS PARADIS HÔTEL</span><span class="villa-capacity">De 20 à 40 chambres</span></span></span>
+              </a>
+            
+                    <a href="/product/villa-dhorizon-marrakech/" class="property-card villa-card" data-villa-card data-index="3" aria-label="Villa D'Horizon Marrakech">
+                <span class="property-img-wrap"><img src="/img/villa-dhorizon-piscine.webp" alt="Villa D'Horizon Marrakech avec piscine et palmiers" loading="lazy" decoding="async" width="1200" height="525"></span>
+                <span class="property-body"><span><span class="property-title">Villa D'Horizon Marrakech</span><span class="villa-capacity">De 5 à 10 chambres</span></span></span>
+              </a>
+            
+                    <a href="/product/riad-le-bleu-de-la-medina/" class="property-card villa-card" data-villa-card data-index="4" aria-label="RIAD LE BLEU DE LA MEDINA">
+                <span class="property-img-wrap"><img src="/img/riad-bleu-patio.webp" alt="Riad Le Bleu de la Médina patio traditionnel avec piscine" loading="lazy" decoding="async" width="1200" height="525"></span>
+                <span class="property-body"><span><span class="property-title">RIAD LE BLEU DE LA MEDINA</span><span class="villa-capacity">De 5 à 10 chambres</span></span></span>
+              </a>
+            
+                    <a href="/product/jardin-les-deux-soeurs-marrakech/" class="property-card villa-card" data-villa-card data-index="5" aria-label="Jardin Les Deux Sœurs Marrakech">
+                <span class="property-img-wrap"><img src="/img/jardin-deux-soeurs.webp" alt="Jardin Les Deux Sœurs Marrakech parc arboré et piscine" loading="lazy" decoding="async" width="1200" height="525"></span>
+                <span class="property-body"><span><span class="property-title">Jardin Les Deux Sœurs Marrakech</span><span class="villa-capacity">De 10 à 20 chambres</span></span></span>
+              </a>
+            
+          </div>
         </div>
       </div>
     </section>
@@ -4117,10 +4171,14 @@ html[data-theme="3"] .theme-swatch[data-theme-btn="3"] {
     <dialog id="villa-dialog" class="villa-dialog" aria-modal="true">
       <div class="villa-dialog-panel">
         <button type="button" class="villa-dialog-close" aria-label="Fermer">×</button>
-        <img class="villa-dialog-image" alt="" width="680" height="360" loading="lazy" decoding="async">
+        <div class="villa-dialog-image-stage">
+          <img class="villa-dialog-image" alt="" width="680" height="360" loading="lazy" decoding="async">
+          <div class="villa-dialog-tilted" data-tilted-card-island></div>
+        </div>
         <div class="villa-dialog-copy">
           <h2 class="villa-dialog-name"></h2>
-          <p class="villa-dialog-capacity"></p>
+        <p class="villa-dialog-capacity"></p>
+        <p class="villa-dialog-description"></p>
           <p class="villa-dialog-price">Prix sur demande</p>
           <button type="button" class="btn-gold js-open-quote">Demander un devis</button>
         </div>
@@ -4307,6 +4365,8 @@ html[data-theme="3"] .theme-swatch[data-theme-btn="3"] {
 
   <!-- Scripts -->
   <script src="/js/main.js" defer></script>
+  <script type="module" src="/js/villa-islands.js"></script>
+  
   
 </body>
 </html>

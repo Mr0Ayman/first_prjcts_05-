@@ -1061,6 +1061,25 @@ ul, ol {
   margin: 0;
   padding: 0;
 }
+.villa-display { position: relative; }
+.villa-carousel-island-root { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; color: var(--text-primary); }
+.villa-gallery-enhanced .villa-carousel-island-root { position: relative; height: clamp(360px, 48vw, 520px); opacity: 1; pointer-events: auto; }
+.villa-gallery-enhanced .villa-marquee { display: none; }
+.villa-carousel-island { position: relative; width: 100%; height: 100%; color: var(--text-primary); }
+.villa-carousel-island .circular-carousel { color: var(--text-primary); cursor: grab; }
+.villa-carousel-island .circular-carousel[data-dragging] { cursor: grabbing; }
+.villa-carousel-island .circular-carousel__inner { background: var(--bg-page); }
+.villa-carousel-island .circular-carousel:focus-visible { box-shadow: inset 0 0 0 2px var(--border-color-strong); }
+.villa-carousel-island .circular-carousel__caption { bottom: 42px; padding: 10px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: color-mix(in srgb, var(--bg-card) 92%, transparent); color: var(--text-primary); }
+.villa-carousel-island .circular-carousel__subtitle { color: var(--text-secondary); opacity: 1; }
+.villa-carousel-island .circular-carousel__count, .villa-carousel-island .circular-carousel__slash { color: var(--text-secondary); opacity: 1; }
+.villa-carousel-arrow { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border-color-strong); border-radius: 50%; background: color-mix(in srgb, var(--bg-card) 90%, transparent); color: var(--text-primary); transform: translateY(-50%); }
+.villa-carousel-arrow.is-previous { left: clamp(8px, 2vw, 24px); }
+.villa-carousel-arrow.is-next { right: clamp(8px, 2vw, 24px); }
+.villa-carousel-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.villa-carousel-dots { position: absolute; z-index: 2; bottom: 12px; left: 50%; display: flex; gap: 8px; transform: translateX(-50%); }
+.villa-carousel-dot { width: 10px; height: 10px; padding: 0; border: 1px solid var(--border-color-strong); border-radius: 50%; background: var(--bg-card); }
+.villa-carousel-dot[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
 .villa-card { appearance: none; flex: 0 0 clamp(260px, 34vw, 420px); padding: 0; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .villa-card .property-img-wrap, .villa-card .property-body { display: block; }
 .villa-capacity { display: block; margin-top: 6px; color: var(--text-secondary); font-size: 13.5px; }
@@ -1068,10 +1087,14 @@ ul, ol {
 .villa-dialog { width: min(92vw, 680px); max-width: 92vw; max-height: 92dvh; padding: 0; border: 1px solid var(--sage-line); border-radius: var(--radius-xl); background: var(--forest-card); color: var(--offwhite); overflow: visible; }
 .villa-dialog::backdrop { background: rgba(8,16,12,.82); backdrop-filter: blur(8px); }
 .villa-dialog-panel { position: relative; max-height: 92dvh; overflow: auto; border-radius: inherit; }
-.villa-dialog-image { display: block; width: 100%; height: min(48dvh, 360px); object-fit: cover; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.villa-dialog-image-stage { position: relative; height: min(48dvh, 360px); }
+.villa-dialog-image { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.villa-dialog-tilted { position: absolute; inset: 0; display: none; overflow: hidden; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.villa-dialog-image-stage.is-tilted-ready .villa-dialog-image { visibility: hidden; }
+.villa-dialog-image-stage.is-tilted-ready .villa-dialog-tilted { display: block; }
 .villa-dialog-copy { padding: 22px 26px 26px; }
 .villa-dialog-name { font-family: var(--font-serif); font-size: 1.65rem; }
-.villa-dialog-capacity, .villa-dialog-price { margin-top: 6px; color: var(--text-secondary); }
+.villa-dialog-capacity, .villa-dialog-description, .villa-dialog-price { margin-top: 6px; color: var(--text-secondary); }
 .villa-dialog-price { color: var(--text-secondary); }
 .villa-dialog-copy .btn-gold { margin-top: 18px; }
 .villa-dialog-close { position: absolute; z-index: 2; top: 12px; right: 12px; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(14,30,22,.75); color: var(--text-on-overlay); font-size: 28px; cursor: pointer; }
@@ -2148,8 +2171,8 @@ html:has(dialog.photo-viewer-dialog[open]) {
 }
 @media (min-width: 640px) { .masonry-grid { columns: 3; } }
 .masonry-grid .masonry-item { width: 100%; }
-html.js .in-view-item { opacity: 0; transform: scale(.8); filter: blur(10px); }
-html.js .in-view-item.is-visible {
+html.reveal-ready .in-view-item:not(.is-visible) { opacity: 0; transform: scale(.8); filter: blur(10px); }
+html.reveal-ready .in-view-item.is-visible {
   animation: photo-reveal .5s ease-out var(--in-view-delay, 0s) forwards;
 }
 @keyframes photo-reveal {
@@ -2160,6 +2183,13 @@ html.js .in-view-item.is-visible {
   .villa-marquee.villa-static::-webkit-scrollbar { display: none; }
   .villa-marquee.villa-static .villa-track { transform: none !important; will-change: auto; }
   .text-effect-title, .in-view-item.is-visible { animation: none; opacity: 1; transform: none; filter: none; }
+}
+
+/* Events ChromaGrid islands */
+.events-chroma-island {
+  display: none;
+  width: 100%;
+  min-height: 300px;
 }
 
 liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: contents; }
@@ -2213,6 +2243,13 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
 .mobile-drawer .lang-switcher > .lang-link,
 .mobile-drawer .lang-switcher > .lang-link.is-active,
 .mobile-drawer .lang-switcher > .lang-link:hover { color: var(--text-primary); }
+html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card], .in-view-item, .masonry-item, .text-effect-words .word-inner, .text-effect-word > span) {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+  filter: none !important;
+  animation: none !important;
+}
 .theme-switcher { display: flex; align-items: center; gap: 5px; }
 .theme-swatch { width: 14px; height: 14px; padding: 0; border: 1px solid var(--border-color-strong); border-radius: 50%; cursor: pointer; }
 .theme-swatch:nth-child(1) { background: var(--bg-page); }
