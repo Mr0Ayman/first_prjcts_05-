@@ -1,5 +1,5 @@
 const loadStyle = name => {
-  const href = `/js/villa-islands/${name}.css`;
+  const href = `/js/villa-islands-next/${name}.css`;
   if (document.querySelector(`link[href="${href}"]`)) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const link = document.createElement('link');
@@ -28,8 +28,6 @@ try {
   const gallery = document.querySelector('[data-villa-carousel-island]');
   const display = document.querySelector('[data-villa-display]');
   const marquee = document.querySelector('[data-villa-marquee]');
-  const dialog = document.querySelector('#villa-dialog');
-  const tiltedRoot = document.querySelector('[data-tilted-card-island]');
 
   if (gallery && display && marquee) {
     void (async () => {
@@ -41,10 +39,10 @@ try {
           src: card.querySelector('img')?.currentSrc || card.querySelector('img')?.src,
           alt: card.querySelector('img')?.alt || '',
           title: card.querySelector('.property-title')?.textContent.trim() || '',
-          subtitle: card.querySelector('.villa-capacity')?.textContent.trim() || ''
+          description: card.querySelector('img')?.alt || ''
         }));
-        const { mount } = await import('./villa-islands/circular-carousel.js');
-        dispose = mount(gallery, items, index => cards[index]?.click());
+        const { mount } = await import('./villa-islands-next/circular-carousel.js');
+        dispose = mount(gallery, items);
         if (await waitForCarousel(gallery)) display.classList.add('villa-gallery-enhanced');
         else dispose?.();
       } catch (error) {
@@ -54,26 +52,6 @@ try {
     })();
   }
 
-  if (dialog && tiltedRoot && 'IntersectionObserver' in window) {
-    let tiltedLoaded = false;
-    const tiltedObserver = new IntersectionObserver(entries => {
-      if (tiltedLoaded || !entries.some(entry => entry.isIntersecting)) return;
-      tiltedLoaded = true;
-      tiltedObserver.disconnect();
-      void (async () => {
-        try {
-          await loadStyle('tilted-card');
-          const image = dialog.querySelector('.villa-dialog-image');
-          const { mount } = await import('./villa-islands/tilted-card.js');
-          mount(tiltedRoot, { src: image.currentSrc || image.src, alt: image.alt });
-        } catch (error) {
-          tiltedLoaded = false;
-          console.error('Villa dialog enhancement unavailable', error);
-        }
-      })();
-    });
-    document.addEventListener('villa-dialog-opened', () => tiltedObserver.observe(tiltedRoot));
-  }
 } catch (error) {
   console.error('Villa islands unavailable', error);
 }

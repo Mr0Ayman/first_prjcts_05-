@@ -37,14 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const villaMarquee = document.querySelector('[data-villa-marquee]');
   const villaTrack = villaMarquee?.querySelector('[data-villa-track]');
   const villaCards = villaTrack ? Array.from(villaTrack.querySelectorAll('[data-villa-card]')) : [];
-  const villaDialog = document.getElementById('villa-dialog');
-  let villaDialogImage = villaDialog?.querySelector('.villa-dialog-image');
-  const villaDialogClose = villaDialog?.querySelector('.villa-dialog-close');
-  let selectedVillaCard = null;
-  let villaAnimating = false;
-  let villaOpening = false;
-  let pendingVillaClose = false;
-
   if (villaMarquee && villaTrack && villaCards.length) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -178,76 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
       updateLoopWidth();
     });
 
-    const flightClone = image => {
-      const rect = image.getBoundingClientRect();
-      const clone = image.cloneNode();
-      clone.className = 'villa-flight';
-      Object.assign(clone.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
-      villaDialog.appendChild(clone);
-      return clone;
-    };
-    const flyClone = (clone, target) => {
-      const from = clone.getBoundingClientRect();
-      const rect = target.getBoundingClientRect();
-      return clone.animate([
-        { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px` },
-        { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` },
-      ], { duration: 300, easing: 'ease-in-out' }).finished.catch(() => {}).then(() => clone.remove());
-    };
-    const openVilla = async card => {
-      if (!villaDialog || villaAnimating || villaDialog.open) return;
-      selectedVillaCard = card;
-      const cardImage = card.querySelector('img');
-      villaDialogImage.src = cardImage.currentSrc || cardImage.src;
-      villaDialogImage.alt = cardImage.alt;
-      villaDialog.querySelector('.villa-dialog-name').textContent = card.querySelector('.property-title').textContent;
-      villaDialog.querySelector('.villa-dialog-capacity').textContent = card.querySelector('.villa-capacity').textContent;
-      villaDialog.querySelector('.villa-dialog-description').textContent = cardImage.alt;
-      villaDialog.showModal();
-      document.body.classList.add('villa-dialog-open');
-      villaAnimating = true;
-      villaOpening = true;
-      villaDialogImage.style.opacity = '0';
-      try { await villaDialogImage.decode(); } catch {}
-      if (villaDialog.open) await flyClone(flightClone(cardImage), villaDialogImage);
-      villaDialogImage.style.opacity = '';
-      villaAnimating = false;
-      villaOpening = false;
-      document.dispatchEvent(new Event('villa-dialog-opened'));
-      if (pendingVillaClose) { pendingVillaClose = false; closeVilla(); }
-    };
-    const closeVilla = async () => {
-      if (!villaDialog?.open) return;
-      if (villaAnimating) { if (villaOpening) pendingVillaClose = true; return; }
-      villaAnimating = true;
-      villaOpening = false;
-      const thumbnail = selectedVillaCard?.querySelector('img');
-      if (thumbnail && villaDialogImage.complete) {
-        villaDialogImage.style.opacity = '0';
-        await flyClone(flightClone(villaDialogImage), thumbnail);
-      }
-      villaDialog.close();
-      document.body.classList.remove('villa-dialog-open');
-      villaDialogImage.style.opacity = '';
-      villaAnimating = false;
-      selectedVillaCard?.focus();
-    };
-    villaMarquee.addEventListener('click', event => {
-      const card = event.target.closest('[data-villa-card]');
-      if (!card) return;
-      event.preventDefault();
-      openVilla(card);
-    });
-    villaDialogClose?.addEventListener('click', closeVilla);
-    villaDialog?.addEventListener('click', event => { if (event.target === villaDialog) closeVilla(); });
-    villaDialog?.addEventListener('cancel', event => { event.preventDefault(); closeVilla(); });
-    villaDialog?.querySelector('.js-open-quote')?.addEventListener('click', closeVilla);
-    document.addEventListener('villa-tilted-ready', event => {
-      if (event.detail?.image) villaDialogImage = event.detail.image;
-    });
-    villaDialog?.addEventListener('close', () => {
-      document.body.classList.remove('villa-dialog-open');
-    });
   }
 
   // 1. Language preference persistence (try/catch protected, NO auto-redirect)
@@ -1087,20 +1009,29 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============================================================
   const applyTextEffect = (el, delay = 0) => {
     if (!el || el.classList.contains('text-effect-words')) return;
-    const rawText = el.textContent.trim();
-    const words = rawText.split(/\s+/).filter(Boolean);
+    const nodes = Array.from(el.childNodes).map(node => ({
+      emphasis: node.nodeType === Node.ELEMENT_NODE && node.tagName === 'EM',
+      text: node.textContent
+    }));
     el.textContent = '';
     el.classList.add('text-effect-words');
-    words.forEach((word, i) => {
+    let wordIndex = 0;
+    const appendWords = (parent, text) => text.match(/\S+|\s+/g)?.forEach(part => {
+      if (/^\s+$/.test(part)) return parent.appendChild(document.createTextNode(part));
       const wrap = document.createElement('span');
-      wrap.className = 'word-wrap';
       const inner = document.createElement('span');
+      wrap.className = 'word-wrap';
       inner.className = 'word-inner';
-      inner.textContent = word;
-      inner.style.animationDelay = `${delay + i * 0.08}s`;
+      inner.textContent = part;
+      inner.style.animationDelay = `${delay + wordIndex++ * 0.08}s`;
       wrap.appendChild(inner);
-      el.appendChild(wrap);
-      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+      parent.appendChild(wrap);
+    });
+    nodes.forEach(node => {
+      if (!node.emphasis) return appendWords(el, node.text);
+      const emphasis = document.createElement('em');
+      appendWords(emphasis, node.text);
+      el.appendChild(emphasis);
     });
     return el;
   };
@@ -1158,24 +1089,6 @@ document.addEventListener('DOMContentLoaded', () => {
       el.classList.add('glass-refract');
     });
   }
-
-  // ============================================================
-  // 13. THEME SWITCHER (Style 1 / 2 / 3)
-  // ============================================================
-  const themeButtons = document.querySelectorAll('[data-theme-btn]');
-  const applyTheme = (themeId) => {
-    document.documentElement.setAttribute('data-theme', themeId);
-    try {
-      localStorage.setItem('site_theme', themeId);
-    } catch (e) {}
-  };
-
-  themeButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const themeId = btn.getAttribute('data-theme-btn');
-      applyTheme(themeId);
-    });
-  });
 
   // ============================================================
   // 14. SECTION SCROLL REVEAL (IntersectionObserver, no repeat)

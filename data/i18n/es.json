@@ -17,12 +17,15 @@
   "hero": {
     "title": "MARRAKECH SÉMINAIRE MAISON D'HÔTES",
     "subtitle": "Casas de hasta 60 habitaciones",
-    "cta": "Pedir presupuesto"
+    "cta": "Pedir presupuesto",
+    "tagline": "El arte de recibir en el corazón de Marruecos",
+    "villas": "Nuestras villas",
+    "scroll": "Desplazar"
   },
   "intro": {
-    "title": "NUESTRAS CASAS DE HUÉSPEDES",
-    "p1": "Marrakech Séminaire Maison D'Hôtes tiene el placer de presentarle sus diferentes propiedades. Nuestras numerosas y variadas villas le permitirán encontrar la más adecuada para su estancia en exclusividad.",
-    "p2": "Ya sea que busque una villa para su boda donde necesite 60 camas o para una fiesta familiar de unos quince invitados, tenemos la villa adaptada a cada uno de estos eventos. Además, si lo desea, nuestros equipos en el lugar supervisados por su organizadora de eventos, Nadia, estarán a su lado para acompañarle en la organización de sus seminarios, de su boda de las mil y una noches, de su cumpleaños o de un lanzamiento de producto o de un retiro de yoga. Somos capaces de gestionar para usted:",
+    "title": "Nuestras <em>Casas</em> de Huéspedes",
+    "p1": "Marrakech Séminaire Maison d'Hôtes tiene el honor de presentarle sus propiedades excepcionales. Cada una de nuestras villas es única y le ofrece el privilegio de una estancia en total exclusividad.",
+    "p2": "Ya se trate de una boda íntima que reúna a sesenta personas o de una celebración familiar para una quincena de invitados, cada villa ha sido concebida para realzar sus momentos más preciosos. Nuestra organizadora de eventos, <strong>Nadia</strong>, será su interlocutora privilegiada — desde la concepción de su seminario hasta la realización de su boda <em>Las Mil y Una Noches</em>, pasando por su cumpleaños, el lanzamiento de su producto o su retiro de yoga.",
     "s1": "la recogida en el aeropuerto con nuestros proveedores de transporte",
     "s2": "degustaciones orientales preparadas por nuestros equipos de cocina",
     "s3": "las actuaciones de nuestros DJ, tragafuegos y grupo folclórico para veladas inolvidables",
@@ -34,7 +37,12 @@
     "pPlaceholder3Title": "[SERVICIO A CONFIRMAR 3]",
     "pPlaceholder3Text": "Espacio reservado para la presentación de un servicio exclusivo adicional.",
     "pPlaceholder4Title": "[SERVICIO A CONFIRMAR 4]",
-    "pPlaceholder4Text": "Espacio reservado para la presentación de un servicio exclusivo adicional."
+    "pPlaceholder4Text": "Espacio reservado para la presentación de un servicio exclusivo adicional.",
+    "p1_original": "Marrakech Séminaire Maison D'Hôtes tiene el placer de presentarle sus diferentes propiedades. Nuestras numerosas y variadas villas le permitirán encontrar la más adecuada para su estancia en exclusividad.",
+    "p2_original": "Ya sea que busque una villa para su boda donde necesite 60 camas o para una fiesta familiar de unos quince invitados, tenemos la villa adaptada a cada uno de estos eventos. Además, si lo desea, nuestros equipos en el lugar supervisados por su organizadora de eventos, Nadia, estarán a su lado para acompañarle en la organización de sus seminarios, de su boda de las mil y una noches, de su cumpleaños o de un lanzamiento de producto o de un retiro de yoga. Somos capaces de gestionar para usted:",
+    "label": "Bienvenidos",
+    "servicesLabel": "Prestaciones",
+    "servicesTitle": "Nuestros <em>Servicios</em>"
   },
   "roomCards": {
     "c5_10": "De 5 a 10 habitaciones",

@@ -169,7 +169,7 @@
   background: var(--forest-card);
   border: 1px solid var(--sage-line-strong);
   border-radius: var(--radius-xl);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(248, 246, 240, 0.08) inset;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(245, 240, 232, 0.08) inset;
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   padding: 20px;
@@ -457,7 +457,7 @@ html.reveal-ready .in-view-item.is-visible {
   border: 1px solid var(--sage-line-strong);
   border-radius: var(--radius-xl);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55),
-              0 0 0 1px rgba(248, 246, 240, 0.07) inset;
+              0 0 0 1px rgba(245, 240, 232, 0.07) inset;
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   overflow: hidden;
@@ -507,7 +507,7 @@ html.reveal-ready .in-view-item.is-visible {
   transition: background 0.18s ease, color 0.18s ease;
 }
 .morphing-popover__close:hover {
-  background: rgba(185, 110, 79, 0.15);
+  background: rgba(201, 169, 110, 0.15);
   color: var(--offwhite);
 }
 .morphing-popover__body {
@@ -537,12 +537,12 @@ html.reveal-ready .in-view-item.is-visible {
   text-align: left;
 }
 .popover-lang-btn:hover {
-  background: rgba(185, 110, 79, 0.1);
+  background: rgba(201, 169, 110, 0.1);
   color: var(--offwhite);
-  border-color: rgba(185, 110, 79, 0.2);
+  border-color: rgba(201, 169, 110, 0.2);
 }
 .popover-lang-btn.is-active {
-  background: rgba(137, 151, 131, 0.22);
+  background: rgba(201, 169, 110, 0.22);
   color: var(--offwhite);
   font-weight: 600;
   border-color: var(--sage-line);
@@ -598,7 +598,7 @@ html.reveal-ready .in-view-item.is-visible {
   inset: 0;
   z-index: 10049;
   display: none;
-  background: rgba(10, 18, 14, 0.45);
+  background: rgba(10, 22, 40, 0.45);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
@@ -731,14 +731,14 @@ html.reveal-ready .in-view-item.is-visible {
   width: 36px;
   height: 36px;
   border-radius: var(--radius-sm);
-  background: rgba(248, 246, 240, 0.08);
+  background: rgba(245, 240, 232, 0.08);
   border: 1px solid var(--sage-line);
   color: var(--offwhite);
   cursor: pointer;
   transition: background 0.2s ease, transform 0.15s ease;
 }
 .devis-popover-back-btn:hover {
-  background: rgba(248, 246, 240, 0.16);
+  background: rgba(245, 240, 232, 0.16);
   transform: translateX(-2px);
 }
 .devis-popover-submit-btn {
@@ -935,79 +935,6 @@ html.reveal-ready .villa-track > [data-villa-card].is-revealed {
 .mobile-accordion-content > * {
   min-height: 0;
   overflow: hidden;
-}
-
-/* --------------------------------------------------------------------------
-   PART 2: THEME SWITCHER
-   -------------------------------------------------------------------------- */
-.theme-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 6px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.15);
-  border: 1px solid var(--border-color);
-  flex-shrink: 0;
-}
-.theme-swatch {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
-  cursor: pointer;
-  padding: 0;
-  outline: none;
-  position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  flex-shrink: 0;
-}
-.theme-swatch:hover {
-  transform: scale(1.15);
-}
-.theme-swatch[data-theme-btn="1"] {
-  background: linear-gradient(135deg, #0c314a 50%, #43887a 50%);
-}
-.theme-swatch[data-theme-btn="2"] {
-  background: linear-gradient(135deg, #fbffff 50%, #57bf61 50%);
-  border-color: rgba(18, 49, 42, 0.4);
-}
-.theme-swatch[data-theme-btn="3"] {
-  background: linear-gradient(135deg, #c89b6b 50%, #af5b50 50%);
-}
-
-/* Visible active ring */
-html[data-theme="1"] .theme-swatch[data-theme-btn="1"],
-html:not([data-theme]) .theme-swatch[data-theme-btn="1"] {
-  box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 4px #43887a;
-}
-html[data-theme="2"] .theme-swatch[data-theme-btn="2"] {
-  box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 4px #57bf61;
-}
-html[data-theme="3"] .theme-swatch[data-theme-btn="3"] {
-  box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 4px #af5b50;
-}
-
-@media (max-width: 960px) {
-  .theme-switcher {
-    order: 2;
-    gap: 4px;
-    padding: 2px 4px;
-  }
-  .theme-swatch {
-    width: 18px;
-    height: 18px;
-  }
-}
-@media (max-width: 480px) {
-  .theme-switcher {
-    gap: 3px;
-    padding: 2px 3px;
-  }
-  .theme-swatch {
-    width: 16px;
-    height: 16px;
-  }
 }
 
 /* --------------------------------------------------------------------------

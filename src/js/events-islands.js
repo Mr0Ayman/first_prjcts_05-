@@ -87,8 +87,8 @@ let currentAlbumKey = null;
 const loadModule = async () => {
   if (isLoaded) return mountFn;
   try {
-    await loadStyle('/js/villa-islands/chroma-grid.css');
-    const mod = await import('./villa-islands/chroma-grid.js');
+    await loadStyle('/js/villa-islands-next/chroma-grid.css');
+    const mod = await import('./villa-islands-next/chroma-grid.js');
     mountFn = mod.mount;
     isLoaded = true;
     return mountFn;

@@ -1,243 +1,82 @@
-/* ==========================================================================
-   Design Tokens & Theme Variables: Marrakech Séminaire Maison d'Hôtes
-   Theme: Earth & Architecture
-   Palette: Forest #263D32 | Sage #899783 | Sand #E8DDC9 | Clay #B96E4F | Offwhite #F8F6F0
-   Typography: Cormorant Garamond (Headings) + Jost (Body & Nav)
-
-   WCAG AA pairs verified (contrast ratio):
-   --offwhite (#F8F6F0) on --forest (#263D32)      → 10.4:1  ✅ AAA
-   --offwhite (#F8F6F0) on --forest-deep (#1A2D24) → 12.1:1  ✅ AAA
-   --offwhite (#F8F6F0) on --forest-card (#2E4A3A) → 9.4:1   ✅ AAA
-   --offwhite (#F8F6F0) on --clay-btn (#9E573C)    →  5.1:1  ✅ AA
-   --forest   (#263D32) on --sand (#E8DDC9)         → 10.4:1  ✅ AAA
-   --forest   (#263D32) on --offwhite (#F8F6F0)     → 10.4:1  ✅ AAA
-   --forest   (#263D32) on #FFFFFF                  → 10.8:1  ✅ AAA
-   --clay-btn (#9E573C) on #FFFFFF                  →  5.3:1  ✅ AA
-   --clay-btn (#9E573C) on --sand (#E8DDC9)         →  4.7:1  ✅ AA
-   --text-muted (#BDB8AD) on --forest (#263D32)     →  5.6:1  ✅ AA
-   --sage  (#899783) NEVER used as text (fails 4.5:1 on both forest and sand)
-   ========================================================================== */
-
-:root,
-html[data-theme="1"] {
-  /* ── Style 1 "Deep teal" (Default) ────────────────────────────────── */
-  --bg-page:            #0c314a;
-  --bg-surface:         #3b7772;
-  --bg-card:            #133e5b;
-  --bg-card-hover:      #1a4d6f;
-  --bg-topbar:          #082436;
-  --bg-header-sticky:   rgba(12, 49, 74, 0.95);
-  --bg-header-transparent: rgba(12, 49, 74, 0.0);
-  --bg-input:           var(--bg-card);
-  --bg-modal:           #133e5b;
-  --bg-drawer:          var(--bg-card);
-
-  --border-color:       rgba(251, 255, 255, 0.20);
-  --border-color-strong: rgba(251, 255, 255, 0.42);
-
-  --text-primary:       #ffffff;
-  --text-secondary:     #f1fbf8;
-  --text-muted:         #f1fbf8;
-  --text-on-light:      #0c314a;
-  --text-muted-on-light:#355867;
-  --text-on-topbar:     #f1fbf8;
-  --text-on-overlay:    #ffffff;
-
-  --accent:             #43887a;
-  --accent-btn:         #2d6a5f;
-  --accent-btn-hover:   #25574f;
-  --accent-text:        #ffffff;
-  --accent-glow:        rgba(67, 136, 122, 0.35);
-
-  --hero-overlay-start: rgba(12, 49, 74, 0.20);
-  --hero-overlay-mid:   rgba(12, 49, 74, 0.65);
-  --hero-overlay-end:   rgba(12, 49, 74, 0.94);
-
-  /* System compatibility mapping */
-  --forest:             var(--bg-page);
-  --forest-deep:        var(--bg-topbar);
-  --forest-card:        var(--bg-card);
-  --forest-mid:         var(--bg-card-hover);
-  --sand:               var(--bg-surface);
-  --sand-tint:          rgba(59, 119, 114, 0.22);
-  --sand-dark:          #2c5d59;
-  --clay:               var(--accent);
-  --clay-btn:           var(--accent-btn);
-  --clay-btn-hover:     var(--accent-btn-hover);
-  --clay-glow:          var(--accent-glow);
-  --offwhite:           var(--text-primary);
-  --text-white:         var(--text-primary);
-  --text-on-sand:       var(--text-primary);
-  --text-muted-on-sand: var(--text-muted);
-  --sage:               var(--accent);
-  --sage-line:          var(--border-color);
-  --sage-line-strong:   var(--border-color-strong);
-}
-
-html[data-theme="2"] {
-  /* ── Style 2 "Fresh green" ────────────────────────────────────────── */
-  --bg-page:            #fbffff;
-  --bg-surface:         #bcccc6;
-  --bg-card:            #e8f1ed;
-  --bg-card-hover:      #dce7e2;
-  --bg-topbar:          #dce7e2;
-  --bg-header-sticky:   rgba(251, 255, 255, 0.96);
-  --bg-header-transparent: rgba(251, 255, 255, 0.0);
-  --bg-input:           var(--bg-card);
-  --bg-modal:           #e8f1ed;
-  --bg-drawer:          var(--bg-card);
-
-  --border-color:       rgba(18, 49, 42, 0.18);
-  --border-color-strong: rgba(18, 49, 42, 0.38);
-
-  --text-primary:       #12312a;
-  --text-secondary:     #2c4a40;
-  --text-muted:         #2c4a40;
-  --text-on-light:      #12312a;
-  --text-muted-on-light:#2c4a40;
-  --text-on-topbar:     #2c4a40;
-  --text-on-overlay:    #ffffff;
-
-  --accent:             #57bf61;
-  --accent-btn:         #57bf61;
-  --accent-btn-hover:   #46a850;
-  --accent-text:        #0b2a1a;
-  --accent-glow:        rgba(87, 191, 97, 0.35);
-
-  --hero-overlay-start: rgba(251, 255, 255, 0.15);
-  --hero-overlay-mid:   rgba(251, 255, 255, 0.65);
-  --hero-overlay-end:   rgba(251, 255, 255, 0.95);
-
-  /* System compatibility mapping */
-  --forest:             var(--bg-page);
-  --forest-deep:        var(--bg-topbar);
-  --forest-card:        var(--bg-card);
-  --forest-mid:         var(--bg-card-hover);
-  --sand:               var(--bg-surface);
-  --sand-tint:          rgba(188, 204, 198, 0.32);
-  --sand-dark:          #a4b7b0;
-  --clay:               var(--accent);
-  --clay-btn:           var(--accent-btn);
-  --clay-btn-hover:     var(--accent-btn-hover);
-  --clay-glow:          var(--accent-glow);
-  --offwhite:           var(--text-primary);
-  --text-white:         var(--text-primary);
-  --text-on-sand:       var(--text-primary);
-  --text-muted-on-sand: var(--text-muted);
-  --sage:               #367e5e;
-  --sage-line:          var(--border-color);
-  --sage-line-strong:   var(--border-color-strong);
-}
-
-html[data-theme="3"] {
-  /* ── Style 3 "Terracotta" ─────────────────────────────────────────── */
-  --bg-page:            #c89b6b;
-  --bg-surface:         #eba78b;
-  --bg-card:            #d8a879;
-  --bg-card-hover:      #cda072;
-  --bg-topbar:          #af7f51;
-  --bg-header-sticky:   rgba(200, 155, 107, 0.95);
-  --bg-header-transparent: rgba(200, 155, 107, 0.0);
-  --bg-input:           var(--bg-card);
-  --bg-modal:           #d8a879;
-  --bg-drawer:          var(--bg-card);
-
-  --border-color:       rgba(58, 31, 26, 0.20);
-  --border-color-strong: rgba(58, 31, 26, 0.40);
-
-  --text-primary:       #1f0d0a;
-  --text-secondary:     #4a2820;
-  --text-muted:         #4a2820;
-  --text-on-light:      #1f0d0a;
-  --text-muted-on-light:#4a2820;
-  --text-on-topbar:     #1f0d0a;
-  --text-on-overlay:    #ffffff;
-
-  --accent:             #af5b50;
-  --accent-btn:         #8f3f36;
-  --accent-btn-hover:   #77352e;
-  --accent-text:        #ffffff;
-  --accent-glow:        rgba(175, 91, 80, 0.35);
-
-  --hero-overlay-start: rgba(200, 155, 107, 0.20);
-  --hero-overlay-mid:   rgba(200, 155, 107, 0.65);
-  --hero-overlay-end:   rgba(200, 155, 107, 0.95);
-
-  /* System compatibility mapping */
-  --forest:             var(--bg-page);
-  --forest-deep:        var(--bg-topbar);
-  --forest-card:        var(--bg-card);
-  --forest-mid:         var(--bg-card-hover);
-  --sand:               var(--bg-surface);
-  --sand-tint:          rgba(235, 167, 139, 0.32);
-  --sand-dark:          #df9779;
-  --clay:               var(--accent);
-  --clay-btn:           var(--accent-btn);
-  --clay-btn-hover:     var(--accent-btn-hover);
-  --clay-glow:          var(--accent-glow);
-  --offwhite:           var(--text-primary);
-  --text-white:         var(--text-primary);
-  --text-on-sand:       var(--text-primary);
-  --text-muted-on-sand: var(--text-muted);
-  --sage:               var(--accent);
-  --sage-line:          var(--border-color);
-  --sage-line-strong:   var(--border-color-strong);
-}
-
 :root {
-  --header-glass-bg: rgba(15, 10, 8, .45);
-  --header-language-highlight: color-mix(in srgb, var(--accent) 30%, transparent);
-  --bg-card-glass:      rgba(248, 246, 240, 0.07);
-
-  /* ── Typography Families ───────────────────────────────────────────── */
-  --font-serif: "Cormorant Garamond", Garamond, Georgia, "Times New Roman", serif;
-  --font-sans:  "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-  /* ── Spacing ───────────────────────────────────────────────────────── */
-  --container-max:    1240px;
+  --gold: #c9a96e;
+  --gold-light: #dfc08a;
+  --gold-text: #7a5c24;
+  --bg-page: #0a1628;
+  --bg-surface: #f5f0e8;
+  --bg-card: #132238;
+  --bg-card-hover: #2d6a6a;
+  --bg-topbar: #0a1628;
+  --bg-header-sticky: rgba(10, 22, 40, .55);
+  --bg-header-transparent: transparent;
+  --bg-input: #132238;
+  --bg-modal: #132238;
+  --bg-drawer: rgba(10, 22, 40, .94);
+  --border-color: rgba(201, 169, 110, .25);
+  --border-color-strong: rgba(201, 169, 110, .5);
+  --text-primary: #f5f0e8;
+  --text-secondary: #f5f0e8;
+  --text-muted: rgba(245, 240, 232, .82);
+  --text-on-light: #1a1a1a;
+  --text-muted-on-light: #4f4f4f;
+  --text-on-topbar: #f5f0e8;
+  --text-on-overlay: #f5f0e8;
+  --accent: #c9a96e;
+  --accent-btn: #c9a96e;
+  --accent-btn-hover: #dfc08a;
+  --accent-text: #0a1628;
+  --accent-glow: rgba(201, 169, 110, .25);
+  --hero-overlay-start: rgba(10, 22, 40, .48);
+  --hero-overlay-mid: rgba(10, 22, 40, .68);
+  --hero-overlay-end: rgba(10, 22, 40, .94);
+  --forest: var(--bg-page);
+  --forest-deep: #0a1628;
+  --forest-card: var(--bg-card);
+  --forest-mid: var(--bg-card-hover);
+  --sand: var(--bg-surface);
+  --sand-tint: rgba(201, 169, 110, .12);
+  --sand-dark: #e8dfd2;
+  --clay: #c9a96e;
+  --clay-text: #7a5c24;
+  --clay-btn: var(--accent-btn);
+  --clay-btn-hover: var(--accent-btn-hover);
+  --clay-glow: var(--accent-glow);
+  --offwhite: #f5f0e8;
+  --text-white: #f5f0e8;
+  --text-on-sand: #1a1a1a;
+  --text-muted-on-sand: #4f4f4f;
+  --sage: #c9a96e;
+  --sage-line: var(--border-color);
+  --sage-line-strong: var(--border-color-strong);
+  --header-glass-bg: rgba(10, 22, 40, .55);
+  --header-language-highlight: #c9a96e;
+  --bg-card-glass: rgba(19, 34, 56, .84);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-body: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --font-sans: 'Montserrat', Arial, sans-serif;
+  --container-max: 1240px;
   --container-narrow: 920px;
-  --section-pad-y:    clamp(70px, 9vw, 130px);
-  --section-pad-x:    clamp(20px, 4vw, 48px);
-
-  /* ── Shape ─────────────────────────────────────────────────────────── */
-  --radius-sm:   8px;
-  --radius-md:   14px;
-  --radius-lg:   22px;
-  --radius-xl:   32px;
+  --section-pad-y: clamp(70px, 9vw, 130px);
+  --section-pad-x: clamp(20px, 4vw, 48px);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
   --radius-full: 9999px;
-
-  /* ── Elevation ─────────────────────────────────────────────────────── */
-  --shadow-card:  0 16px 40px -12px rgba(0, 0, 0, 0.55);
-  --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(248, 246, 240, 0.12);
-  --shadow-clay:  0 10px 30px rgba(158, 87, 60, 0.30);
-
-  /* Reusable refracted glass tokens */
-  --glass-tint: rgba(248, 246, 240, 0.14);
+  --shadow-card: 0 16px 40px -12px rgba(0, 0, 0, .4);
+  --shadow-glass: 0 20px 50px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(245, 240, 232, .12);
+  --shadow-clay: 0 10px 30px rgba(201, 169, 110, .2);
+  --glass-tint: rgba(245, 240, 232, .14);
   --glass-blur: 18px;
   --glass-saturation: 165%;
-  --glass-border: rgba(248, 246, 240, 0.42);
-  --glass-shadow: 0 18px 44px rgba(10, 18, 14, 0.34), 0 4px 16px rgba(137, 151, 131, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(10, 18, 14, 0.22);
+  --glass-border: rgba(201, 169, 110, .35);
+  --glass-shadow: var(--shadow-glass);
   --glass-radius: var(--radius-lg);
-
-  /* ── Motion ─────────────────────────────────────────────────────────── */
-  --ease-out-cubic:   cubic-bezier(0.215, 0.61, 0.355, 1);
-  --transition-fast:  0.2s var(--ease-out-cubic);
-  --transition-smooth:0.35s var(--ease-out-cubic);
-}
-
-/* Smooth theme color switching */
-html, body, header, nav, section, article, aside, footer,
-.service-card, .property-card, .album-card, .modal-card, .villa-dialog,
-.btn-clay, .btn-gold, .btn-ghost, .btn-arrow, .top-bar, .site-header,
-.dropdown-menu, .mega-menu-panel, .mobile-drawer {
-  transition: background-color .4s ease, color .4s ease, border-color .4s ease;
+  --ease-out-cubic: cubic-bezier(.215, .61, .355, 1);
+  --transition-fast: .2s var(--ease-out-cubic);
+  --transition-smooth: .35s var(--ease-out-cubic);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

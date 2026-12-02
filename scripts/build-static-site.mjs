@@ -54,9 +54,9 @@ if (fs.existsSync('images')) {
 fs.mkdirSync(path.join(distDir, 'css'), { recursive: true });
 fs.mkdirSync(path.join(distDir, 'js'), { recursive: true });
 
-const islandOutDir = path.join(distDir, 'js', 'villa-islands');
+const islandOutDir = path.join(distDir, 'js', 'villa-islands-next');
 await buildIslands({
-  entryPoints: ['src/islands/circular-carousel.jsx', 'src/islands/tilted-card.jsx', 'src/islands/chroma-grid.jsx'],
+  entryPoints: ['src/islands/circular-carousel.jsx', 'src/islands/chroma-grid.jsx'],
   bundle: true,
   minify: true,
   splitting: true,
@@ -145,13 +145,13 @@ function renderPage({
 
   // Critical hero image handling
   const isHomePage = slug === '';
-  const isMarrakechHero = isHomePage && fs.existsSync('images/marrakech/hero-1600.webp');
+  const isMarrakechHero = isHomePage && fs.existsSync('images/marrakech/hero-960.webp') && fs.existsSync('images/marrakech/hero-1920.webp');
   const heroBase = heroImage.replace(/\.webp$/, '').replace(/-\d+w$/, '');
   const heroSizes = [480, 800, 1200, 1920, 2560, 3840];
   const heroSrcset = isMarrakechHero
-    ? '/images/marrakech/hero-800.webp 800w, /images/marrakech/hero-1600.webp 1600w'
+    ? '/images/marrakech/hero-960.webp 960w, /images/marrakech/hero-1920.webp 1920w'
     : heroSizes.map(w => `${heroBase}-${w}w.webp ${w}w`).join(', ');
-  const heroPreloadHref = isMarrakechHero ? '/images/marrakech/hero-1600.webp' : `${heroBase}-1920w.webp`;
+  const heroPreloadHref = isMarrakechHero ? '/images/marrakech/hero-1920.webp' : `${heroBase}-1920w.webp`;
   const heroPreload = heroImage
     ? `<link rel="preload" as="image" imagesrcset="${heroSrcset}" imagesizes="100vw" fetchpriority="high" href="${heroPreloadHref}">`
     : '';
@@ -212,20 +212,8 @@ function renderPage({
 
   <!-- Preloads -->
   ${heroPreload}
-  <link rel="preload" href="/fonts/jost-500-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-
-  <!-- Google Fonts: Cinzel -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Theme Anti-Flash Script -->
-  <script>
-    try {
-      var savedTheme = localStorage.getItem('site_theme') || '1';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    } catch (e) {}
-  </script>
+  <link rel="preload" href="/fonts/playfair-display-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cormorant-garamond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Self-Hosted Critical Fonts & Styles -->
   <link rel="stylesheet" href="/fonts/fonts.css">
@@ -339,13 +327,6 @@ function renderPage({
 
       <!-- Header Actions Right: lang switcher + CTA + hamburger -->
       <div class="header-actions">
-        <!-- Theme Switcher (3 color styles) -->
-        <div class="theme-switcher" role="group" aria-label="Style de couleur">
-          <button type="button" class="theme-swatch" data-theme-btn="1" aria-label="Style 1" title="Style 1: Deep teal"></button>
-          <button type="button" class="theme-swatch" data-theme-btn="2" aria-label="Style 2" title="Style 2: Fresh green"></button>
-          <button type="button" class="theme-swatch" data-theme-btn="3" aria-label="Style 3" title="Style 3: Terracotta"></button>
-        </div>
-
         <!-- EasyUI Pill Navigation: Language Switcher FR | EN | ES -->
         <div class="lang-switcher" aria-label="${dict.nav.language}" style="--language-index:${lang === 'fr' ? 0 : lang === 'en' ? 1 : 2}">
           <span class="lang-pill-indicator" aria-hidden="true"></span>
@@ -439,7 +420,7 @@ function renderPage({
              class="hero-bg-img"
              fetchpriority="high"
              decoding="async"
-             width="${isMarrakechHero ? 1600 : 1920}"
+             width="1920"
              height="${isMarrakechHero ? 1064 : 1080}">
       </picture>
     </div>
@@ -447,14 +428,13 @@ function renderPage({
     <div class="hero-grain" aria-hidden="true"></div>
     ` : `<div class="hero-bg-gradient-only" aria-hidden="true"></div>`}
     <div class="hero-content">
+      <h1 class="hero-title text-effect-title">${isHomePage ? `Marrakech Séminaire <em>Maison d'Hôtes</em>` : heroTitle}</h1>
       ${heroTagline ? `<span class="hero-tagline">${heroTagline}</span>` : ''}
-      <h1 class="hero-title text-effect-title">${heroTitle}</h1>
       <div class="hero-actions">
         <button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">${dict.hero.cta}</button>
-        <a href="#main-content" class="btn-arrow" aria-label="${dict.hero.cta}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+        ${isHomePage ? `<a href="#nos-villas" class="hero-btn-villas">${dict.hero.villas}</a>` : ''}
       </div>
+      ${isHomePage ? `<a class="hero-scroll-indicator" href="#main-content"><span>${dict.hero.scroll}</span><i aria-hidden="true"></i></a>` : ''}
     </div>
   </section>
 
@@ -635,86 +615,49 @@ languages.forEach(lang => {
   // 1. HOMEPAGE
   // ==========================================
   const homeContent = `
-    <!-- Intro & Verbatim Service Cards — SAND section -->
-    <section class="section section--sand" aria-labelledby="intro-title">
+    <section class="section section--sand home-intro" aria-labelledby="intro-title">
       <div class="container">
-        <div class="sec-header">
+        <div class="sec-header" data-label="${dict.intro.label}">
           <h2 id="intro-title" class="sec-title">${dict.intro.title}</h2>
           <div class="sec-divider" aria-hidden="true"></div>
         </div>
-
         <div class="intro-lead">
           <p>${dict.intro.p1}</p>
           <p>${dict.intro.p2}</p>
         </div>
+      </div>
+    </section>
 
-        <!-- 4 Verbatim Cards + 4 Placeholder Cards -->
+    <section class="section section--forest home-services" aria-labelledby="home-services-title">
+      <div class="container">
+        <div class="sec-header" data-label="${dict.intro.servicesLabel}">
+          <h2 id="home-services-title" class="sec-title">${dict.intro.servicesTitle}</h2>
+          <div class="sec-divider" aria-hidden="true"></div>
+        </div>
         <div class="services-grid">
-          <!-- Verbatim 1: Airport transfer -->
           <div class="service-card glass glass--card">
-            <div class="service-icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 3v-9a8 8 0 0 1 8-8h2a8 8 0 0 1 8 6z"/></svg>
-            </div>
+            <div class="service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 3v-9a8 8 0 0 1 8-8h2a8 8 0 0 1 8 6z"/></svg></div>
             <p class="service-card-text">${dict.intro.s1}</p>
           </div>
-
-          <!-- Verbatim 2: Oriental tastings -->
           <div class="service-card glass glass--card">
-            <div class="service-icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M17 8h1a3 3 0 0 1 0 6h-1M3 8h14v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8zM7 2v3M11 2v3M15 2v3"/></svg>
-            </div>
+            <div class="service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 8h1a3 3 0 0 1 0 6h-1M3 8h14v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8zM7 2v3M11 2v3M15 2v3"/></svg></div>
             <p class="service-card-text">${dict.intro.s2}</p>
           </div>
-
-          <!-- Verbatim 3: DJ, Fire eater, Folk group -->
           <div class="service-card glass glass--card">
-            <div class="service-icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
-            </div>
+            <div class="service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></div>
             <p class="service-card-text">${dict.intro.s3}</p>
           </div>
-
-          <!-- Verbatim 4: Nadia as relay -->
           <div class="service-card glass glass--card">
-            <div class="service-icon-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14 10v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
-            </div>
+            <div class="service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14 10v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
             <p class="service-card-text">${dict.intro.s4}</p>
           </div>
-
-          <!-- Placeholder 1 -->
-          <!-- TODO: client to confirm -->
-          <div class="service-card is-placeholder">
-            <div class="service-placeholder-title">${dict.intro.pPlaceholder1Title}</div>
-            <p class="service-card-text">${dict.intro.pPlaceholder1Text}</p>
-          </div>
-
-          <!-- Placeholder 2 -->
-          <!-- TODO: client to confirm -->
-          <div class="service-card is-placeholder">
-            <div class="service-placeholder-title">${dict.intro.pPlaceholder2Title}</div>
-            <p class="service-card-text">${dict.intro.pPlaceholder2Text}</p>
-          </div>
-
-          <!-- Placeholder 3 -->
-          <!-- TODO: client to confirm -->
-          <div class="service-card is-placeholder">
-            <div class="service-placeholder-title">${dict.intro.pPlaceholder3Title}</div>
-            <p class="service-card-text">${dict.intro.pPlaceholder3Text}</p>
-          </div>
-
-          <!-- Placeholder 4 -->
-          <!-- TODO: client to confirm -->
-          <div class="service-card is-placeholder">
-            <div class="service-placeholder-title">${dict.intro.pPlaceholder4Title}</div>
-            <p class="service-card-text">${dict.intro.pPlaceholder4Text}</p>
-          </div>
+          ${[1, 2, 3, 4].map(index => `<div class="service-card is-placeholder"><div class="service-placeholder-title">${dict.intro[`pPlaceholder${index}Title`]}</div><p class="service-card-text">${dict.intro[`pPlaceholder${index}Text`]}</p></div>`).join('')}
         </div>
       </div>
     </section>
 
     <!-- Establishments — SAND section -->
-    <section class="section section--sand" aria-labelledby="properties-title">
+    <section id="nos-villas" class="section section--sand" aria-labelledby="properties-title">
       <div class="container">
         <div class="sec-header">
           <h2 id="properties-title" class="sec-title">${dict.sections.ourProperties}</h2>
@@ -736,23 +679,6 @@ languages.forEach(lang => {
         </div>
       </div>
     </section>
-
-    <dialog id="villa-dialog" class="villa-dialog" aria-modal="true">
-      <div class="villa-dialog-panel">
-        <button type="button" class="villa-dialog-close" aria-label="${dict.eventsPage.close}">×</button>
-        <div class="villa-dialog-image-stage">
-          <img class="villa-dialog-image" alt="" width="680" height="360" loading="lazy" decoding="async">
-          <div class="villa-dialog-tilted" data-tilted-card-island></div>
-        </div>
-        <div class="villa-dialog-copy">
-          <h2 class="villa-dialog-name"></h2>
-        <p class="villa-dialog-capacity"></p>
-        <p class="villa-dialog-description"></p>
-          <p class="villa-dialog-price">${lang === 'fr' ? 'Prix sur demande' : lang === 'es' ? 'Precio bajo consulta' : 'Price on request'}</p>
-          <button type="button" class="btn-gold js-open-quote">${dict.nav.quoteBtn}</button>
-        </div>
-      </div>
-    </dialog>
 
     <!-- Events Gallery Teaser Banner — FOREST section -->
     <section class="section section--forest" style="padding-top: 20px;">
@@ -777,7 +703,7 @@ languages.forEach(lang => {
     heroImage: site.pages.home.hero,
     heroAlt: site.pages.home.heroAlt[lang] || site.pages.home.heroAlt.fr,
     heroTitle: dict.hero.title,
-    heroSubtitle: dict.hero.subtitle,
+    heroSubtitle: dict.hero.tagline,
     activeNav: 'home',
     content: homeContent
   }));
