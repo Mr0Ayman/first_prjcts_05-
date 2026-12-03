@@ -149,6 +149,16 @@
   .btn-wa-call__label { display: none; }
   .btn-wa-call { min-width: 44px; padding: 0; }
   .btn-wa-call__accent { width: 44px; }
+  .btn-wa-call.floating-wa { width: 148px; min-width: 148px; }
+  .btn-wa-call.floating-wa .btn-wa-call__label { display: block; opacity: 1; transform: none; }
+  .btn-wa-call.floating-wa:hover .btn-wa-call__accent,
+  .btn-wa-call.floating-wa:focus-visible .btn-wa-call__accent { width: 44px; }
+  .btn-wa-call.floating-wa:hover .btn-wa-call__arrow,
+  .btn-wa-call.floating-wa:focus-visible .btn-wa-call__arrow { opacity: 1; }
+  .btn-wa-call.floating-wa:hover .btn-wa-call__phone,
+  .btn-wa-call.floating-wa:focus-visible .btn-wa-call__phone { opacity: 0; }
+  .btn-wa-call.floating-wa:hover .btn-wa-call__label,
+  .btn-wa-call.floating-wa:focus-visible .btn-wa-call__label { opacity: 1; transform: none; }
 }
 
 /* --------------------------------------------------------------------------
