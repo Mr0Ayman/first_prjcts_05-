@@ -30,19 +30,24 @@
     "s2": "des dégustations orientales préparées par nos équipes cuisines",
     "s3": "les performances de nos DJ, cracheur de feu et groupe folklorique pour des soirées endiablées",
     "s4": "Nadia sera votre relais dans l'organisation de votre séjour afin que vous puissiez profiter au maximum de votre famille, collègues et amis.",
-    "pPlaceholder1Title": "[SERVICE À CONFIRMER 1]",
+    "pPlaceholder1Title": "Service Exclusif I",
     "pPlaceholder1Text": "Espace réservé pour la présentation d'un service exclusif supplémentaire.",
-    "pPlaceholder2Title": "[SERVICE À CONFIRMER 2]",
+    "pPlaceholder2Title": "Service Exclusif II",
     "pPlaceholder2Text": "Espace réservé pour la présentation d'un service exclusif supplémentaire.",
-    "pPlaceholder3Title": "[SERVICE À CONFIRMER 3]",
+    "pPlaceholder3Title": "Service Exclusif III",
     "pPlaceholder3Text": "Espace réservé pour la présentation d'un service exclusif supplémentaire.",
-    "pPlaceholder4Title": "[SERVICE À CONFIRMER 4]",
+    "pPlaceholder4Title": "Service Exclusif IV",
     "pPlaceholder4Text": "Espace réservé pour la présentation d'un service exclusif supplémentaire.",
     "p1_original": "Marrakech Séminaire Maison D'Hôtes a le plaisir de vous présenter ses différentes propriétés. Nos nombreuses et différentes villas vous permettront de trouver celle adaptée à votre séjour en exclusivité.",
     "p2_original": "Que vous cherchiez une villa pour votre mariage où il vous faut 60 couchages ou pour une fête de famille d'une quinzaine d'invités, nous avons la villa adaptée à chacun de ces événements. De plus, si vous le désirez, nos équipes sur place supervisées par votre organisatrice d'événements, Nadia, sera là pour vous accompagner dans l'organisation de vos séminaires, de votre mariage mille et une nuit, de votre anniversaire ou d'un lancement de produit ou d'un stage de yoga. Nous sommes capables de gérer pour vous :",
     "label": "Bienvenue",
     "servicesLabel": "Prestations",
-    "servicesTitle": "Nos <em>Services</em>"
+    "servicesTitle": "Nos <em>Services</em>",
+    "s1Title": "Transfert Privé",
+    "s2Title": "Gastronomie",
+    "s3Title": "Divertissement",
+    "s4Title": "Conciergerie",
+    "pPlaceholderText": "Espace réservé à la présentation d'un service sur mesure supplémentaire."
   },
   "roomCards": {
     "c5_10": "De 5 à 10 chambres",
@@ -52,16 +57,18 @@
   },
   "sections": {
     "ourVillas": "Nos maisons d'hôtes",
-    "ourProperties": "Nos Établissements",
+    "ourProperties": "Nos <em>Établissements</em>",
     "ourServices": "Nos Services",
-    "eventsTeaser": "Nos Événements",
+    "eventsTeaser": "Nos <em>Événements</em>",
     "eventsTeaserText": "Découvrez en images nos réceptions de prestige, mariages et soirées privées au cœur de Marrakech.",
-    "eventsTeaserBtn": "Découvrir la galerie",
+    "eventsTeaserBtn": "Découvrir la Galerie",
     "testimonials": "Témoignages",
     "testimonialsIntro": "Retours d'expérience et récits de nos clients pour leurs séjours exclusifs à Marrakech.",
     "shareStory": "Vous avez organisé un événement chez nous ? Partagez votre récit via WhatsApp",
     "placeholderTestimonialTitle": "[TÉMOIGNAGE À CONFIRMER]",
-    "placeholderTestimonialText": "Cet espace accueillera un témoignage client vérifié dès réception de son consentement écrit."
+    "placeholderTestimonialText": "Cet espace accueillera un témoignage client vérifié dès réception de son consentement écrit.",
+    "propertiesLabel": "Propriétés",
+    "eventsLabel": "Galerie"
   },
   "about": {
     "h1": "À PROPOS DE NOUS",
@@ -149,5 +156,11 @@
     "photoPlaceholderNotice": "Cet espace est réservé aux photos de nos événements, elles seront ajoutées prochainement.",
     "closingCta": "Parlez-nous de votre projet et recevez une proposition adaptée à votre événement.",
     "datesPlaceholder": "ex. Printemps"
+  },
+  "villaPage": {
+    "property": "Établissement",
+    "highlights": "Atouts",
+    "idealFor": "Idéal pour",
+    "otherProperties": "Autres établissements"
   }
 }

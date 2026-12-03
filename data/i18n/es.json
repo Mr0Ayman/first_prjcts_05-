@@ -30,19 +30,24 @@
     "s2": "degustaciones orientales preparadas por nuestros equipos de cocina",
     "s3": "las actuaciones de nuestros DJ, tragafuegos y grupo folclórico para veladas inolvidables",
     "s4": "Nadia será su enlace en la organización de su estancia para que pueda disfrutar al máximo de su familia, colegas y amigos.",
-    "pPlaceholder1Title": "[SERVICIO A CONFIRMAR 1]",
+    "pPlaceholder1Title": "Servicio Exclusivo I",
     "pPlaceholder1Text": "Espacio reservado para la presentación de un servicio exclusivo adicional.",
-    "pPlaceholder2Title": "[SERVICIO A CONFIRMAR 2]",
+    "pPlaceholder2Title": "Servicio Exclusivo II",
     "pPlaceholder2Text": "Espacio reservado para la presentación de un servicio exclusivo adicional.",
-    "pPlaceholder3Title": "[SERVICIO A CONFIRMAR 3]",
+    "pPlaceholder3Title": "Servicio Exclusivo III",
     "pPlaceholder3Text": "Espacio reservado para la presentación de un servicio exclusivo adicional.",
-    "pPlaceholder4Title": "[SERVICIO A CONFIRMAR 4]",
+    "pPlaceholder4Title": "Servicio Exclusivo IV",
     "pPlaceholder4Text": "Espacio reservado para la presentación de un servicio exclusivo adicional.",
     "p1_original": "Marrakech Séminaire Maison D'Hôtes tiene el placer de presentarle sus diferentes propiedades. Nuestras numerosas y variadas villas le permitirán encontrar la más adecuada para su estancia en exclusividad.",
     "p2_original": "Ya sea que busque una villa para su boda donde necesite 60 camas o para una fiesta familiar de unos quince invitados, tenemos la villa adaptada a cada uno de estos eventos. Además, si lo desea, nuestros equipos en el lugar supervisados por su organizadora de eventos, Nadia, estarán a su lado para acompañarle en la organización de sus seminarios, de su boda de las mil y una noches, de su cumpleaños o de un lanzamiento de producto o de un retiro de yoga. Somos capaces de gestionar para usted:",
     "label": "Bienvenidos",
     "servicesLabel": "Prestaciones",
-    "servicesTitle": "Nuestros <em>Servicios</em>"
+    "servicesTitle": "Nuestros <em>Servicios</em>",
+    "s1Title": "Traslado Privado",
+    "s2Title": "Gastronomía",
+    "s3Title": "Entretenimiento",
+    "s4Title": "Conserjería",
+    "pPlaceholderText": "Espacio reservado para presentar un servicio adicional a medida."
   },
   "roomCards": {
     "c5_10": "De 5 a 10 habitaciones",
@@ -52,16 +57,18 @@
   },
   "sections": {
     "ourVillas": "Nuestras casas de huéspedes",
-    "ourProperties": "Nuestros Establecimientos",
+    "ourProperties": "Nuestros <em>Establecimientos</em>",
     "ourServices": "Nuestros Servicios",
-    "eventsTeaser": "Nuestros Eventos",
-    "eventsTeaserText": "Descubra en imágenes nuestras recepciones de prestigio, bodas y fiestas privadas en el corazón de Marrakech.",
-    "eventsTeaserBtn": "Descubrir la galería",
+    "eventsTeaser": "Nuestros <em>Eventos</em>",
+    "eventsTeaserText": "Descubra nuestras recepciones, bodas y veladas privadas en el corazón de Marrakech.",
+    "eventsTeaserBtn": "Descubrir la Galería",
     "testimonials": "Testimonios",
     "testimonialsIntro": "Experiencias y relatos de nuestros clientes durante sus estancias exclusivas en Marrakech.",
     "shareStory": "¿Organizó un evento con nosotros? Comparta su historia por WhatsApp",
     "placeholderTestimonialTitle": "[TESTIMONIO A CONFIRMAR]",
-    "placeholderTestimonialText": "Este espacio acogerá un testimonio de cliente verificado tras la recepción de su consentimiento escrito."
+    "placeholderTestimonialText": "Este espacio acogerá un testimonio de cliente verificado tras la recepción de su consentimiento escrito.",
+    "propertiesLabel": "Propiedades",
+    "eventsLabel": "Galería"
   },
   "about": {
     "h1": "ACERCA DE NOSOTROS",
@@ -149,5 +156,11 @@
     "photoPlaceholderNotice": "Este espacio está reservado para fotografías reales de nuestros eventos, que se publicarán en breve.",
     "closingCta": "Cuéntenos su proyecto y reciba una propuesta a medida adaptada a su evento.",
     "datesPlaceholder": "ej. Primavera"
+  },
+  "villaPage": {
+    "property": "Establecimiento",
+    "highlights": "Lo más destacado",
+    "idealFor": "Ideal para",
+    "otherProperties": "Otros establecimientos"
   }
 }

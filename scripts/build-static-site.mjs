@@ -85,6 +85,7 @@ if (fs.existsSync('src/js/main.js')) {
 
 // 3. Load Site Data & Translations
 const site = JSON.parse(fs.readFileSync('data/site.json', 'utf8'));
+const villas = JSON.parse(fs.readFileSync('data/villas.json', 'utf8'));
 const servicesData = JSON.parse(fs.readFileSync('data/services.json', 'utf8'));
 const manifest = fs.existsSync('public/img/images-manifest.json') 
   ? JSON.parse(fs.readFileSync('public/img/images-manifest.json', 'utf8')) 
@@ -134,6 +135,7 @@ function renderPage({
   pageBackground = '',
   activeNav = 'home',
   content,
+  heroContentHtml = '',
   extraScripts = ''
 }) {
   const dict = i18n[lang];
@@ -146,12 +148,13 @@ function renderPage({
   // Critical hero image handling
   const isHomePage = slug === '';
   const isMarrakechHero = isHomePage && fs.existsSync('images/marrakech/hero-960.webp') && fs.existsSync('images/marrakech/hero-1920.webp');
+  const villaHeroImage = heroContentHtml ? getImageInfo(heroImage) : null;
   const heroBase = heroImage.replace(/\.webp$/, '').replace(/-\d+w$/, '');
   const heroSizes = [480, 800, 1200, 1920, 2560, 3840];
   const heroSrcset = isMarrakechHero
     ? '/images/marrakech/hero-960.webp 960w, /images/marrakech/hero-1920.webp 1920w'
-    : heroSizes.map(w => `${heroBase}-${w}w.webp ${w}w`).join(', ');
-  const heroPreloadHref = isMarrakechHero ? '/images/marrakech/hero-1920.webp' : `${heroBase}-1920w.webp`;
+    : villaHeroImage?.srcset || heroSizes.map(w => `${heroBase}-${w}w.webp ${w}w`).join(', ');
+  const heroPreloadHref = isMarrakechHero ? '/images/marrakech/hero-1920.webp' : villaHeroImage?.src || `${heroBase}-1920w.webp`;
   const heroPreload = heroImage
     ? `<link rel="preload" as="image" imagesrcset="${heroSrcset}" imagesizes="100vw" fetchpriority="high" href="${heroPreloadHref}">`
     : '';
@@ -247,10 +250,6 @@ function renderPage({
   <a href="#main-content" class="skip-link">Passer au contenu principal</a>
 
   <!-- Top Announcement Bar (Only One Instance) -->
-  <aside class="top-bar" role="note">
-    ${dict.topBanner}
-  </aside>
-
   <!-- Sticky glass header -->
   <header class="site-header" role="banner">
     <div class="header-inner">
@@ -285,20 +284,20 @@ function renderPage({
                     const svcUrl = urlFor(lang, 'nos-services/' + s.slug);
                     const isCurrentSvc = slug === 'nos-services/' + s.slug;
                     const icons = {
-                      'seminaires': '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+                      'seminaires': '<path d="M2 3h20M3 3v11m18-11v11M3 14h18M12 17v4m-4 0 4-4 4 4"/>',
                       'mariages': '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
-                      'anniversaires': '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
-                      'team-building': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
-                      'fetes-de-famille': '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
-                      'lancements-de-produit': '<line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
-                      'stages-de-yoga': '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
-                      'soirees-et-animations': '<polygon points="11 5 6 19 22 10 2 10 18 19 13 5"/>',
+                      'anniversaires': '<path d="M20 11H4a2 2 0 0 0-2 2v7h20v-7a2 2 0 0 0-2-2ZM2 16c2 0 2 2 5 2s3-2 5-2 3 2 5 2 3-2 5-2M7 11V7m5 4V5m5 6V7M7 3v1m5-1v1m5-1v1"/>',
+                      'team-building': '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+                      'fetes-de-famille': '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+                      'lancements-de-produit': '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c1.1-.9 1.3-2.5.4-3.4s-2.6-.7-3.4.4Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.8C14.4 3.4 21 2 21 2s-1.4 6.6-6.2 10a22 22 0 0 1-3.8 2Z"/><path d="M9 12H4s.6-3 3-4h4m1 7v5s3-.6 4-3v-4"/>',
+                      'stages-de-yoga': '<path d="M12 12c-1.6-2.7-1.4-5.3.7-7.5a1 1 0 0 1 1.5 0c2.1 2.2 2.3 4.8.7 7.5 2.7-1.6 5.3-1.4 7.5.7a1 1 0 0 1 0 1.5c-2.2 2.1-4.8 2.3-7.5.7 1.6 2.7 1.4 5.3-.7 7.5a1 1 0 0 1-1.5 0c-2.1-2.2-2.3-4.8-.7-7.5-2.7 1.6-5.3 1.4-7.5-.7a1 1 0 0 1 0-1.5c2.2-2.1 4.8-2.3 7.5-.7Z"/><circle cx="12" cy="13" r="2"/>',
+                      'soirees-et-animations': '<path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>',
                     };
                     const icon = icons[s.slug] || '<circle cx="12" cy="12" r="10"/>';
                     return `
                     <a href="${svcUrl}" class="mega-menu-item" role="menuitem" ${isCurrentSvc ? 'aria-current="page"' : ''}>
                       <span class="mega-menu-item__icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>
                       </span>
                       <span class="mega-menu-item__text">
                         <strong>${s.title[lang] || s.title.fr}</strong>
@@ -407,7 +406,7 @@ function renderPage({
   </aside>
 
   <!-- Hero Section -->
-  <section class="hero${heroImage.includes('home') || activeNav === 'home' ? '' : ' hero--inner'}${pageBackground === 'full' ? ' hero--transparent' : ''}" aria-label="${heroTitle}">
+  <section class="hero${heroContentHtml ? ' hero--inner hero--villa' : heroImage.includes('home') || activeNav === 'home' ? '' : ' hero--inner'}${pageBackground === 'full' ? ' hero--transparent' : ''}" aria-label="${heroTitle}">
     ${heroImage && !heroImage.includes('gradient') ? `
     <div class="hero-bg-wrapper">
       <picture>
@@ -420,14 +419,15 @@ function renderPage({
              class="hero-bg-img"
              fetchpriority="high"
              decoding="async"
-             width="1920"
-             height="${isMarrakechHero ? 1064 : 1080}">
+             width="${villaHeroImage?.width || 1920}"
+             height="${villaHeroImage?.height || 1080}">
       </picture>
     </div>
     <div class="hero-gradient" aria-hidden="true"></div>
     <div class="hero-grain" aria-hidden="true"></div>
     ` : `<div class="hero-bg-gradient-only" aria-hidden="true"></div>`}
     <div class="hero-content">
+      ${heroContentHtml || `
       <h1 class="hero-title text-effect-title">${isHomePage ? `Marrakech Séminaire <em>Maison d'Hôtes</em>` : heroTitle}</h1>
       ${heroTagline ? `<span class="hero-tagline">${heroTagline}</span>` : ''}
       <div class="hero-actions">
@@ -435,6 +435,7 @@ function renderPage({
         ${isHomePage ? `<a href="#nos-villas" class="hero-btn-villas">${dict.hero.villas}</a>` : ''}
       </div>
       ${isHomePage ? `<a class="hero-scroll-indicator" href="#main-content"><span>${dict.hero.scroll}</span><i aria-hidden="true"></i></a>` : ''}
+      `}
     </div>
   </section>
 
@@ -635,23 +636,27 @@ languages.forEach(lang => {
           <div class="sec-divider" aria-hidden="true"></div>
         </div>
         <div class="services-grid">
-          <div class="service-card glass glass--card">
-            <div class="service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 3v-9a8 8 0 0 1 8-8h2a8 8 0 0 1 8 6z"/></svg></div>
+          <div class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17.8 19.2-1.6-8.2 3.5-3.5a2.1 2.1 0 0 0-3-3L13.2 8l-8.2-1.8a1 1 0 0 0-1.1.5l-.3.5a1 1 0 0 0 .3 1.4L9 12l-2 3H4l-1 2 5 1 1 5 2-1v-3l3-2 3.8 5.5a1 1 0 0 0 1.4.3l.5-.3a1 1 0 0 0 .1-1.3Z"/></svg>
+            <h3 class="service-card-title">${dict.intro.s1Title}</h3>
             <p class="service-card-text">${dict.intro.s1}</p>
           </div>
-          <div class="service-card glass glass--card">
-            <div class="service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 8h1a3 3 0 0 1 0 6h-1M3 8h14v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8zM7 2v3M11 2v3M15 2v3"/></svg></div>
+          <div class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 2-2.3 2.3a3 3 0 0 0 4.2 4.2L20.2 6"/><path d="m15 5 4 4M2 22l9.6-9.6M5.5 8.5l4 4M2 2l8 8M14 14l8 8M3 3l5 5"/><path d="M7.5 12.5 4 16l4 4 3.5-3.5"/></svg>
+            <h3 class="service-card-title">${dict.intro.s2Title}</h3>
             <p class="service-card-text">${dict.intro.s2}</p>
           </div>
-          <div class="service-card glass glass--card">
-            <div class="service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></div>
+          <div class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+            <h3 class="service-card-title">${dict.intro.s3Title}</h3>
             <p class="service-card-text">${dict.intro.s3}</p>
           </div>
-          <div class="service-card glass glass--card">
-            <div class="service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14 10v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+          <div class="service-card">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+            <h3 class="service-card-title">${dict.intro.s4Title}</h3>
             <p class="service-card-text">${dict.intro.s4}</p>
           </div>
-          ${[1, 2, 3, 4].map(index => `<div class="service-card is-placeholder"><div class="service-placeholder-title">${dict.intro[`pPlaceholder${index}Title`]}</div><p class="service-card-text">${dict.intro[`pPlaceholder${index}Text`]}</p></div>`).join('')}
+          ${[1, 2, 3, 4].map(index => `<div class="service-card is-placeholder"><h3 class="service-placeholder-title">${dict.intro[`pPlaceholder${index}Title`]}</h3><p class="service-card-text">${dict.intro.pPlaceholderText}</p></div>`).join('')}
         </div>
       </div>
     </section>
@@ -659,7 +664,7 @@ languages.forEach(lang => {
     <!-- Establishments — SAND section -->
     <section id="nos-villas" class="section section--sand" aria-labelledby="properties-title">
       <div class="container">
-        <div class="sec-header">
+        <div class="sec-header" data-label="${dict.sections.propertiesLabel}">
           <h2 id="properties-title" class="sec-title">${dict.sections.ourProperties}</h2>
           <div class="sec-divider" aria-hidden="true"></div>
         </div>
@@ -684,8 +689,10 @@ languages.forEach(lang => {
     <section class="section section--forest" style="padding-top: 20px;">
       <div class="container">
         <div class="events-teaser-box">
-          <h2 class="sec-title">${dict.sections.eventsTeaser}</h2>
-          <div class="sec-divider" aria-hidden="true"></div>
+          <div class="sec-header" data-label="${dict.sections.eventsLabel}">
+            <h2 class="sec-title">${dict.sections.eventsTeaser}</h2>
+            <div class="sec-divider" aria-hidden="true"></div>
+          </div>
           <p>${dict.sections.eventsTeaserText}</p>
           <a href="${urlFor(lang, 'events')}" class="btn-gold">
             ${dict.sections.eventsTeaserBtn}
@@ -1150,27 +1157,83 @@ languages.forEach(lang => {
   // 7. 6 PROPERTY PAGES (/product/<slug>/)
   // ==========================================
   site.properties.forEach(prop => {
+    const villa = villas.find(item => item.slug === prop.slug);
+    const villaImage = getImageInfo(prop.image);
+    const nameParts = prop.name.split(/\s+/);
+    const emphasizedName = nameParts.pop();
+    const idealServices = villa.idealFor[lang].map(serviceSlug => site.services.find(service => service.slug === serviceSlug)).filter(Boolean);
+    const otherProperties = site.properties.filter(item => item.slug !== prop.slug);
+    const highlightIcons = [
+      '<path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="M5 3v4m-2-2h4m12 9v5m-2.5-2.5h5"/>',
+      '<path d="M11 20A8 8 0 0 1 3 12c0-5 4-8 18-9-1 14-4 17-10 17Z"/><path d="M9 15c2-2 5-5 9-8"/>',
+      '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'
+    ];
+    const villaHeroContent = `
+      <div class="villa-hero-layout">
+        <figure class="villa-hero-photo-frame">
+          <img src="${villaImage.src}"${villaImage.srcset ? ` srcset="${villaImage.srcset}" sizes="${villaImage.sizes}"` : ''} alt="${prop.name}" width="${villaImage.width}" height="${villaImage.height}" fetchpriority="high" decoding="async">
+        </figure>
+        <div class="villa-hero-copy">
+          <p class="villa-type">${villa.type[lang]}</p>
+          <h1 class="villa-hero-title">${nameParts.join(' ')} <em>${emphasizedName}</em></h1>
+          <p class="villa-tagline">${villa.tagline[lang]}</p>
+          <p class="villa-capacity">${prop.capacity}</p>
+          <div class="villa-hero-actions">
+            <button type="button" class="btn-gold js-open-quote">${dict.hero.cta}</button>
+            <a class="btn-ghost villa-whatsapp" href="https://wa.me/${site.business.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>`;
     const propContent = `
-      <section class="section">
-        <div class="container">
-          <div class="sec-header">
+      <section class="section section--sand villa-description-section">
+        <div class="container villa-content-narrow">
+          <div class="sec-header" data-label="${dict.villaPage.property}">
             <h2 class="sec-title">${prop.name}</h2>
             <div class="sec-divider" aria-hidden="true"></div>
-            <p class="sec-intro">${prop.capacity} — ${dict.intro.p1}</p>
           </div>
-
-          <div style="border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--line-gold); margin-bottom: 40px;">
-            <img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" width="1200" height="600" loading="lazy" decoding="async" style="width: 100%; max-height: 600px; object-fit: cover;">
+          <p class="villa-description">${villa.description[lang]}</p>
+        </div>
+      </section>
+      <section class="section section--forest villa-highlights-section">
+        <div class="container">
+          <div class="sec-header sec-header--plain">
+            <h2 class="sec-title">${dict.villaPage.highlights}</h2>
+            <div class="sec-divider" aria-hidden="true"></div>
           </div>
-
-          <div class="container-narrow" style="text-align: center;">
-            <p style="font-size: 1.2rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 30px;">
-              ${dict.intro.p2}
-            </p>
-            <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-              <button type="button" class="btn-gold js-open-quote">${dict.nav.quoteBtn}</button>
-              <a href="tel:+212619918223" class="btn-ghost glass glass--pill">${dict.nav.call} : +212 619 918 223</a>
-            </div>
+          <div class="villa-highlight-grid">
+            ${villa.highlights.map((highlight, index) => `<article class="villa-highlight-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${highlightIcons[index]}</svg><p>${highlight[lang]}</p></article>`).join('')}
+          </div>
+        </div>
+      </section>
+      <section class="section section--sand villa-ideal-section">
+        <div class="container">
+          <div class="sec-header sec-header--plain">
+            <h2 class="sec-title">${dict.villaPage.idealFor}</h2>
+            <div class="sec-divider" aria-hidden="true"></div>
+          </div>
+          <ul class="villa-ideal-list">
+            ${idealServices.map(service => `<li><a href="${urlFor(lang, 'nos-services/' + service.slug)}">${service.title[lang]}</a></li>`).join('')}
+          </ul>
+        </div>
+      </section>
+      <section class="section section--deep villa-cta-section">
+        <div class="container villa-cta-actions">
+          <button type="button" class="btn-gold js-open-quote">${dict.hero.cta}</button>
+          <a href="tel:${site.business.telephones[0]}" class="btn-ghost villa-phone">${dict.nav.call} : ${site.business.telephones[0]}</a>
+        </div>
+      </section>
+      <section class="section section--sand villa-other-properties">
+        <div class="container">
+          <div class="sec-header sec-header--plain">
+            <h2 class="sec-title">${dict.villaPage.otherProperties}</h2>
+            <div class="sec-divider" aria-hidden="true"></div>
+          </div>
+          <div class="villa-other-grid">
+            ${otherProperties.map(item => {
+              const details = villas.find(v => v.slug === item.slug);
+              const image = getImageInfo(item.image);
+              return `<a class="villa-other-card" href="${urlFor(lang, 'product/' + item.slug)}"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="${image.sizes}"` : ''} alt="${item.name}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"><span class="villa-other-copy"><strong>${item.name}</strong><small>${details.type[lang]}</small></span></a>`;
+            }).join('')}
           </div>
         </div>
       </section>
@@ -1179,13 +1242,14 @@ languages.forEach(lang => {
     writeHtml(`product/${prop.slug}`, renderPage({
       lang,
       slug: `product/${prop.slug}`,
-      title: `${prop.name} | Marrakech Séminaire Maison d'Hôtes`,
-      description: `Découvrez la villa ${prop.name} à Marrakech pour votre séminaire d'entreprise, mariage ou séjour en exclusivité.`,
+      title: `${prop.name} | ${villa.type[lang]}`,
+      description: villa.description[lang],
       heroImage: prop.image,
-      heroAlt: prop.alt[lang] || prop.alt.fr,
+      heroAlt: prop.name,
       heroTitle: prop.name,
       heroSubtitle: prop.capacity,
       activeNav: 'home',
+      heroContentHtml: villaHeroContent,
       content: propContent
     }));
   });

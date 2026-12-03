@@ -30,19 +30,24 @@
     "s2": "oriental tastings prepared by our kitchen brigades",
     "s3": "performances by our DJs, fire-eaters and folklore troupes for unforgettable evenings",
     "s4": "Nadia will be your dedicated contact throughout your stay so you can fully enjoy your family, colleagues and friends.",
-    "pPlaceholder1Title": "[SERVICE TO BE CONFIRMED 1]",
+    "pPlaceholder1Title": "Exclusive Service I",
     "pPlaceholder1Text": "Space reserved for the presentation of an additional exclusive service.",
-    "pPlaceholder2Title": "[SERVICE TO BE CONFIRMED 2]",
+    "pPlaceholder2Title": "Exclusive Service II",
     "pPlaceholder2Text": "Space reserved for the presentation of an additional exclusive service.",
-    "pPlaceholder3Title": "[SERVICE TO BE CONFIRMED 3]",
+    "pPlaceholder3Title": "Exclusive Service III",
     "pPlaceholder3Text": "Space reserved for the presentation of an additional exclusive service.",
-    "pPlaceholder4Title": "[SERVICE TO BE CONFIRMED 4]",
+    "pPlaceholder4Title": "Exclusive Service IV",
     "pPlaceholder4Text": "Space reserved for the presentation of an additional exclusive service.",
     "p1_original": "Marrakech Séminaire Maison D'Hôtes is pleased to present its various properties. Our numerous and diverse villas will allow you to find the one suited to your exclusive stay.",
     "p2_original": "Whether you are looking for a villa for your wedding requiring 60 beds or for a family gathering of about fifteen guests, we have the villa suited to each of these events. Furthermore, if you wish, our on-site teams supervised by your event organizer, Nadia, will be there to assist you in organizing your seminars, your Arabian Nights wedding, your birthday or a product launch or a yoga retreat. We are capable of managing for you:",
     "label": "Welcome",
     "servicesLabel": "Services",
-    "servicesTitle": "Our <em>Services</em>"
+    "servicesTitle": "Our <em>Services</em>",
+    "s1Title": "Private Transfer",
+    "s2Title": "Gastronomy",
+    "s3Title": "Entertainment",
+    "s4Title": "Concierge",
+    "pPlaceholderText": "Space reserved for presenting an additional tailored service."
   },
   "roomCards": {
     "c5_10": "From 5 to 10 bedrooms",
@@ -52,16 +57,18 @@
   },
   "sections": {
     "ourVillas": "Our Guesthouses",
-    "ourProperties": "Our Establishments",
+    "ourProperties": "Our <em>Establishments</em>",
     "ourServices": "Our Services",
-    "eventsTeaser": "Our Events",
-    "eventsTeaserText": "Discover our prestige receptions, weddings and private evenings in the heart of Marrakech.",
-    "eventsTeaserBtn": "Explore Gallery",
+    "eventsTeaser": "Our <em>Events</em>",
+    "eventsTeaserText": "Discover our receptions, weddings and private evenings in the heart of Marrakech.",
+    "eventsTeaserBtn": "Discover the Gallery",
     "testimonials": "Testimonials",
     "testimonialsIntro": "Stories and feedback from our clients for their exclusive stays in Marrakech.",
     "shareStory": "Did you host an event with us? Share your story via WhatsApp",
     "placeholderTestimonialTitle": "[TESTIMONIAL TO BE CONFIRMED]",
-    "placeholderTestimonialText": "This space will feature a verified client testimonial upon receipt of their written consent."
+    "placeholderTestimonialText": "This space will feature a verified client testimonial upon receipt of their written consent.",
+    "propertiesLabel": "Properties",
+    "eventsLabel": "Gallery"
   },
   "about": {
     "h1": "ABOUT US",
@@ -149,5 +156,11 @@
     "photoPlaceholderNotice": "This gallery space is reserved for authentic event photography, to be updated shortly.",
     "closingCta": "Share your vision with us and receive a tailored proposal crafted specifically for your event.",
     "datesPlaceholder": "e.g. Spring"
+  },
+  "villaPage": {
+    "property": "Property",
+    "highlights": "Highlights",
+    "idealFor": "Ideal for",
+    "otherProperties": "Other properties"
   }
 }

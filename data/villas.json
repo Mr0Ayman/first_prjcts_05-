@@ -1,0 +1,320 @@
+[
+  {
+    "slug": "les-lys-magiques",
+    "type": {
+      "fr": "Domaine",
+      "en": "Estate",
+      "es": "Finca"
+    },
+    "tagline": {
+      "fr": "Un domaine illuminé au cœur des oliviers",
+      "en": "An illuminated estate among the olive trees",
+      "es": "Una finca iluminada en el corazón de los olivares"
+    },
+    "description": {
+      "fr": "Au crépuscule, les jardins d'oliviers et les façades ocre se parent de lumière dorée. Un domaine pensé pour les grandes réceptions, les mariages et les séminaires d'envergure.",
+      "en": "At dusk, the olive gardens and ochre façades glow with golden light. An estate designed for large receptions, weddings and major seminars.",
+      "es": "Al anochecer, los jardines de olivos y las fachadas ocres se llenan de luz dorada. Una finca pensada para grandes recepciones, bodas y seminarios de gran formato."
+    },
+    "highlights": [
+      {
+        "fr": "Jardin d'oliviers illuminé",
+        "en": "Illuminated olive garden",
+        "es": "Jardín de olivos iluminado"
+      },
+      {
+        "fr": "Grands espaces de réception",
+        "en": "Spacious reception areas",
+        "es": "Amplios espacios de recepción"
+      },
+      {
+        "fr": "Pour les grands groupes",
+        "en": "For large groups",
+        "es": "Para grupos grandes"
+      }
+    ],
+    "idealFor": {
+      "fr": [
+        "mariages",
+        "seminaires",
+        "soirees-et-animations"
+      ],
+      "en": [
+        "mariages",
+        "seminaires",
+        "soirees-et-animations"
+      ],
+      "es": [
+        "mariages",
+        "seminaires",
+        "soirees-et-animations"
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "villa-anouar-marrakech",
+    "type": {
+      "fr": "Villa",
+      "en": "Villa",
+      "es": "Villa"
+    },
+    "tagline": {
+      "fr": "Terre rosée, pelouse et piscine",
+      "en": "Rose façades, lawn and pool",
+      "es": "Fachadas rosadas, césped y piscina"
+    },
+    "description": {
+      "fr": "Des façades rosées, une pelouse soignée et une piscine face à la villa : un cadre lumineux pour des séjours en toute exclusivité.",
+      "en": "Rose façades, a manicured lawn and a pool facing the villa create a bright setting for an exclusive stay.",
+      "es": "Fachadas rosadas, césped cuidado y una piscina frente a la villa crean un entorno luminoso para una estancia exclusiva."
+    },
+    "highlights": [
+      {
+        "fr": "Piscine et pelouse",
+        "en": "Pool and lawn",
+        "es": "Piscina y césped"
+      },
+      {
+        "fr": "Jardin arboré",
+        "en": "Tree-lined garden",
+        "es": "Jardín arbolado"
+      },
+      {
+        "fr": "Terrasses ensoleillées",
+        "en": "Sunny terraces",
+        "es": "Terrazas soleadas"
+      }
+    ],
+    "idealFor": {
+      "fr": [
+        "anniversaires",
+        "fetes-de-famille",
+        "team-building"
+      ],
+      "en": [
+        "anniversaires",
+        "fetes-de-famille",
+        "team-building"
+      ],
+      "es": [
+        "anniversaires",
+        "fetes-de-famille",
+        "team-building"
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "palais-paradis-hotel",
+    "type": {
+      "fr": "Palais",
+      "en": "Palace",
+      "es": "Palacio"
+    },
+    "tagline": {
+      "fr": "Une entrée majestueuse, un accueil mémorable",
+      "en": "A grand entrance and a memorable welcome",
+      "es": "Una entrada majestuosa y una bienvenida memorable"
+    },
+    "description": {
+      "fr": "Entrée monumentale, drapeaux et lanternes : le Palais Paradis Hôtel soigne l'accueil de vos invités dès le premier regard.",
+      "en": "A monumental entrance, flags and lanterns make every welcome at Palais Paradis Hôtel memorable from the very first glance.",
+      "es": "Una entrada monumental, banderas y faroles: el Palais Paradis Hôtel cuida la bienvenida de sus invitados desde el primer momento."
+    },
+    "highlights": [
+      {
+        "fr": "Entrée monumentale",
+        "en": "Monumental entrance",
+        "es": "Entrada monumental"
+      },
+      {
+        "fr": "Accueil de groupes",
+        "en": "Group welcome",
+        "es": "Recepción de grupos"
+      },
+      {
+        "fr": "Cadre pour séminaires",
+        "en": "Setting for seminars",
+        "es": "Entorno para seminarios"
+      }
+    ],
+    "idealFor": {
+      "fr": [
+        "seminaires",
+        "lancements-de-produit",
+        "mariages"
+      ],
+      "en": [
+        "seminaires",
+        "lancements-de-produit",
+        "mariages"
+      ],
+      "es": [
+        "seminaires",
+        "lancements-de-produit",
+        "mariages"
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "villa-dhorizon-marrakech",
+    "type": {
+      "fr": "Villa",
+      "en": "Villa",
+      "es": "Villa"
+    },
+    "tagline": {
+      "fr": "Architecture contemporaine face à la piscine",
+      "en": "Contemporary architecture facing the pool",
+      "es": "Arquitectura contemporánea frente a la piscina"
+    },
+    "description": {
+      "fr": "Lignes épurées, grande piscine et transats : une villa moderne pour des séjours en petit comité et des événements intimes.",
+      "en": "Clean lines, a large pool and sun loungers make this modern villa suited to small stays and intimate events.",
+      "es": "Líneas depuradas, una gran piscina y tumbonas: una villa moderna para estancias en grupos reducidos y eventos íntimos."
+    },
+    "highlights": [
+      {
+        "fr": "Architecture contemporaine",
+        "en": "Contemporary architecture",
+        "es": "Arquitectura contemporánea"
+      },
+      {
+        "fr": "Piscine et transats",
+        "en": "Pool and sun loungers",
+        "es": "Piscina y tumbonas"
+      },
+      {
+        "fr": "Salon extérieur",
+        "en": "Outdoor lounge",
+        "es": "Salón exterior"
+      }
+    ],
+    "idealFor": {
+      "fr": [
+        "anniversaires",
+        "stages-de-yoga",
+        "team-building"
+      ],
+      "en": [
+        "anniversaires",
+        "stages-de-yoga",
+        "team-building"
+      ],
+      "es": [
+        "anniversaires",
+        "stages-de-yoga",
+        "team-building"
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "riad-le-bleu-de-la-medina",
+    "type": {
+      "fr": "Riad",
+      "en": "Riad",
+      "es": "Riad"
+    },
+    "tagline": {
+      "fr": "Un patio arboré aux touches de bleu",
+      "en": "A leafy patio with touches of blue",
+      "es": "Un patio arbolado con toques azules"
+    },
+    "description": {
+      "fr": "Palmiers, zelliges et salons d'extérieur : l'art de vivre du riad, à l'abri de l'agitation de la ville.",
+      "en": "Palm trees, zellige tiles and outdoor lounges offer the riad way of life, sheltered from the bustle of the city.",
+      "es": "Palmeras, zelliges y salones al aire libre: el arte de vivir del riad, resguardado del bullicio de la ciudad."
+    },
+    "highlights": [
+      {
+        "fr": "Patio arboré",
+        "en": "Leafy patio",
+        "es": "Patio arbolado"
+      },
+      {
+        "fr": "Décor bleu et zelliges",
+        "en": "Blue decor and zellige tiles",
+        "es": "Decoración azul y zelliges"
+      },
+      {
+        "fr": "Ambiance intime",
+        "en": "Intimate atmosphere",
+        "es": "Ambiente íntimo"
+      }
+    ],
+    "idealFor": {
+      "fr": [
+        "fetes-de-famille",
+        "anniversaires",
+        "stages-de-yoga"
+      ],
+      "en": [
+        "fetes-de-famille",
+        "anniversaires",
+        "stages-de-yoga"
+      ],
+      "es": [
+        "fetes-de-famille",
+        "anniversaires",
+        "stages-de-yoga"
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "jardin-les-deux-soeurs-marrakech",
+    "type": {
+      "fr": "Jardin",
+      "en": "Garden",
+      "es": "Jardín"
+    },
+    "tagline": {
+      "fr": "Un jardin de palmiers autour d'un bassin turquoise",
+      "en": "A palm garden around a turquoise pool",
+      "es": "Un jardín de palmeras alrededor de una piscina turquesa"
+    },
+    "description": {
+      "fr": "Palmiers, transats et parasols de paille autour de la piscine : un jardin pensé pour la détente et les fêtes en plein air.",
+      "en": "Palm trees, sun loungers and straw parasols surround the pool in a garden made for relaxation and outdoor celebrations.",
+      "es": "Palmeras, tumbonas y sombrillas de paja rodean la piscina en un jardín pensado para el descanso y las celebraciones al aire libre."
+    },
+    "highlights": [
+      {
+        "fr": "Jardin de palmiers",
+        "en": "Palm garden",
+        "es": "Jardín de palmeras"
+      },
+      {
+        "fr": "Piscine turquoise",
+        "en": "Turquoise pool",
+        "es": "Piscina turquesa"
+      },
+      {
+        "fr": "Espaces de détente",
+        "en": "Relaxation areas",
+        "es": "Zonas de descanso"
+      }
+    ],
+    "idealFor": {
+      "fr": [
+        "soirees-et-animations",
+        "anniversaires",
+        "fetes-de-famille"
+      ],
+      "en": [
+        "soirees-et-animations",
+        "anniversaires",
+        "fetes-de-famille"
+      ],
+      "es": [
+        "soirees-et-animations",
+        "anniversaires",
+        "fetes-de-famille"
+      ]
+    },
+    "demo": true
+  }
+]
