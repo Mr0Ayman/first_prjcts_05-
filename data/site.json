@@ -548,5 +548,7 @@
       "image": "/img/event-fire-eater.webp"
     }
   ],
-  "showPhotoPlaceholders": true
+  "showPhotoPlaceholders": true,
+  "showDemoContent": true,
+  "showDemoNotice": true
 }

@@ -1,0 +1,130 @@
+{
+  "demo": true,
+  "notice": {
+    "demo": true,
+    "fr": "Version de démonstration : textes et informations provisoires.",
+    "en": "Demo version: text and information are provisional.",
+    "es": "Versión de demostración: textos e información provisionales."
+  },
+  "villaPage": {
+    "demo": true,
+    "spaces": { "fr": "Espaces et capacités", "en": "Spaces and capacities", "es": "Espacios y capacidades" },
+    "seated": { "fr": "En places assises", "en": "Seated", "es": "Sentados" },
+    "cocktail": { "fr": "En cocktail", "en": "Cóctel", "es": "Cóctel" },
+    "practical": { "fr": "Informations pratiques", "en": "Practical information", "es": "Información práctica" },
+    "airport": { "fr": "Aéroport", "en": "Airport", "es": "Aeropuerto" },
+    "minutes": { "fr": "minutes", "en": "minutes", "es": "minutos" },
+    "checkIn": { "fr": "Arrivée", "en": "Check-in", "es": "Entrada" },
+    "checkOut": { "fr": "Départ", "en": "Check-out", "es": "Salida" },
+    "parking": { "fr": "Stationnement", "en": "Parking", "es": "Aparcamiento" },
+    "wifi": { "fr": "Wi-Fi", "en": "Wi-Fi", "es": "Wi-Fi" },
+    "gallery": { "fr": "Galerie", "en": "Gallery", "es": "Galería" },
+    "video": { "fr": "Visite vidéo", "en": "Video tour", "es": "Visita en vídeo" },
+    "videoCaption": { "fr": "Vidéo de présentation à venir", "en": "Presentation video coming soon", "es": "Vídeo de presentación próximamente" },
+    "access": { "fr": "Accès", "en": "Getting here", "es": "Cómo llegar" },
+    "map": { "fr": "Voir sur Google Maps", "en": "View on Google Maps", "es": "Ver en Google Maps" },
+    "downloadBrochure": { "fr": "Télécharger la brochure", "en": "Download the brochure", "es": "Descargar el folleto" }
+  },
+  "brochure": {
+    "demo": true,
+    "title": { "fr": "Brochure", "en": "Brochure", "es": "Folleto" },
+    "print": { "fr": "Imprimer / Enregistrer en PDF", "en": "Print / Save as PDF", "es": "Imprimir / Guardar como PDF" },
+    "services": { "fr": "Services", "en": "Services", "es": "Servicios" },
+    "contact": { "fr": "Contact", "en": "Contact", "es": "Contacto" },
+    "spacesSummary": { "fr": "Espaces", "en": "Spaces", "es": "Espacios" }
+  },
+  "homeExtras": {
+    "demo": true,
+    "why": { "fr": "Pourquoi nous choisir", "en": "Why choose us", "es": "Por qué elegirnos" },
+    "experiencesTitle": { "fr": "Expériences sur mesure", "en": "Bespoke experiences", "es": "Experiencias a medida" },
+    "testimonialsTitle": { "fr": "Ils nous ont fait confiance", "en": "Guests who trusted us", "es": "Quienes confiaron en nosotros" },
+    "eventsTitle": { "fr": "Nos événements en images", "en": "Our events in pictures", "es": "Nuestros eventos en imágenes" },
+    "request": { "fr": "Sur demande", "en": "On request", "es": "A petición" },
+    "whyCards": [
+      { "icon": "key-round", "title": { "fr": "Privatisation exclusive", "en": "Exclusive use", "es": "Uso exclusivo" }, "text": { "fr": "Un lieu réservé à votre événement.", "en": "A venue reserved for your event.", "es": "Un espacio reservado para su evento." } },
+      { "icon": "user-round", "title": { "fr": "Organisatrice dédiée", "en": "Dedicated event planner", "es": "Organizadora dedicada" }, "text": { "fr": "Un interlocuteur pour préparer chaque étape.", "en": "One point of contact to plan every step.", "es": "Una persona de contacto para planificar cada etapa." } },
+      { "icon": "plane", "title": { "fr": "Accueil à l'aéroport", "en": "Airport welcome", "es": "Recepción en el aeropuerto" }, "text": { "fr": "Une arrivée coordonnée depuis l'aéroport.", "en": "A coordinated welcome from the airport.", "es": "Una llegada coordinada desde el aeropuerto." } },
+      { "icon": "utensils", "title": { "fr": "Cuisine orientale", "en": "Oriental cuisine", "es": "Cocina oriental" }, "text": { "fr": "Des saveurs à composer selon vos envies.", "en": "Flavours arranged to suit your preferences.", "es": "Sabores que se adaptan a sus preferencias." } }
+    ],
+    "experiences": [
+      { "icon": "map", "image": "jemaa-el-fna.webp", "title": { "fr": "Visite de la médina", "en": "Medina visit", "es": "Visita de la medina" }, "text": { "fr": "Parcourez les ruelles et les places animées de la médina.", "en": "Explore the medina's lanes and lively squares.", "es": "Recorra las callejuelas y plazas animadas de la medina." } },
+      { "icon": "mountain", "image": "atlas-villa.webp", "title": { "fr": "Escapade dans l'Atlas", "en": "Atlas getaway", "es": "Escapada al Atlas" }, "text": { "fr": "Changez de décor le temps d'une escapade vers l'Atlas.", "en": "Change the scenery with a trip toward the Atlas.", "es": "Cambie de paisaje con una escapada hacia el Atlas." } },
+      { "icon": "flower-2", "image": "majorelle.webp", "title": { "fr": "Jardins et art de vivre", "en": "Gardens and lifestyle", "es": "Jardines y estilo de vida" }, "text": { "fr": "Découvrez jardins, couleurs et inspirations locales.", "en": "Discover gardens, colours and local inspiration.", "es": "Descubra jardines, colores e inspiración local." } },
+      { "icon": "lamp", "image": "riad.webp", "title": { "fr": "Dîner dans un riad", "en": "Dinner in a riad", "es": "Cena en un riad" }, "text": { "fr": "Partagez un dîner dans un cadre traditionnel.", "en": "Share dinner in a traditional setting.", "es": "Comparta una cena en un entorno tradicional." } },
+      { "icon": "sparkles", "title": { "fr": "Parenthèse au hammam", "en": "Hammam retreat", "es": "Pausa en el hammam" }, "text": { "fr": "Accordez-vous un moment de détente et de soin.", "en": "Take time for relaxation and care.", "es": "Regálese un momento de descanso y cuidado." } },
+      { "icon": "chef-hat", "title": { "fr": "Cours de cuisine", "en": "Cooking class", "es": "Clase de cocina" }, "text": { "fr": "Explorez les gestes et les saveurs de la cuisine locale.", "en": "Explore the techniques and flavours of local cooking.", "es": "Explore las técnicas y sabores de la cocina local." } },
+      { "icon": "landmark", "title": { "fr": "Balade à cheval", "en": "Horse ride", "es": "Paseo a caballo" }, "text": { "fr": "Profitez d'une balade à cheval au rythme de votre groupe.", "en": "Enjoy a horse ride at your group's pace.", "es": "Disfrute de un paseo a caballo al ritmo de su grupo." } },
+      { "icon": "moon-star", "title": { "fr": "Soirée sous les étoiles", "en": "Evening under the stars", "es": "Noche bajo las estrellas" }, "text": { "fr": "Prolongez la soirée autour d'un moment convivial en plein air.", "en": "Extend the evening with a relaxed moment outdoors.", "es": "Alargue la velada con un momento agradable al aire libre." } }
+    ],
+    "testimonials": [
+      { "name": "Lina", "role": { "fr": "responsable RH, séminaire", "en": "HR manager, seminar", "es": "responsable de RR. HH., seminario" }, "quote": { "fr": "L'équipe a facilité l'organisation de notre rencontre. Nous avons apprécié l'accueil et le cadre.", "en": "The team made planning our gathering easier. We appreciated the welcome and the setting.", "es": "El equipo facilitó la organización de nuestro encuentro. Agradecimos la bienvenida y el entorno." } },
+      { "name": "Samir", "role": { "fr": "organisateur, fête de famille", "en": "organizer, family celebration", "es": "organizador, celebración familiar" }, "quote": { "fr": "Les échanges en amont nous ont aidés à préparer la journée. Nos invités ont profité d'un moment agréable.", "en": "The conversations beforehand helped us prepare the day. Our guests enjoyed a lovely time.", "es": "Las conversaciones previas nos ayudaron a preparar el día. Nuestros invitados disfrutaron de un momento agradable." } },
+      { "name": "Nora", "role": { "fr": "coordinatrice, anniversaire", "en": "coordinator, birthday", "es": "coordinadora, cumpleaños" }, "quote": { "fr": "Nous avons pu imaginer une célébration qui nous ressemble. L'accueil était attentionné du début à la fin.", "en": "We were able to shape a celebration that felt like us. The welcome was thoughtful from start to finish.", "es": "Pudimos imaginar una celebración a nuestra medida. La atención fue esmerada de principio a fin." } }
+    ]
+  },
+  "seminar": {
+    "demo": true,
+    "title": { "fr": "Séminaires à Marrakech", "en": "Seminars in Marrakech", "es": "Seminarios en Marrakech" },
+    "description": { "fr": "Découvrez les espaces et services proposés pour organiser un séminaire à Marrakech.", "en": "Explore the spaces and services available for hosting a seminar in Marrakech.", "es": "Descubra los espacios y servicios disponibles para organizar un seminario en Marrakech." },
+    "packagesTitle": { "fr": "Deux formules", "en": "Two formats", "es": "Dos formatos" },
+    "packages": [
+      { "title": { "fr": "Journée d'étude", "en": "Study day", "es": "Jornada de estudio" }, "text": { "fr": "Une journée rythmée par les temps de travail et les pauses.", "en": "A day balanced between working sessions and breaks.", "es": "Una jornada que alterna sesiones de trabajo y pausas." } },
+      { "title": { "fr": "Séminaire résidentiel", "en": "Residential seminar", "es": "Seminario residencial" }, "text": { "fr": "Un format avec hébergement pour prolonger les échanges.", "en": "An accommodation option to extend the conversation.", "es": "Una opción con alojamiento para prolongar los intercambios." } }
+    ],
+    "equipmentTitle": { "fr": "Équipements", "en": "Equipment", "es": "Equipamiento" },
+    "equipment": { "fr": ["Wi-Fi", "Vidéoprojecteur", "Sonorisation", "Paperboard", "Salles modulables"], "en": ["Wi-Fi", "Projector", "Sound system", "Flip chart", "Flexible rooms"], "es": ["Wi-Fi", "Proyector", "Sonido", "Rotafolio", "Salas modulares"] },
+    "cateringTitle": { "fr": "Restauration", "en": "Dining", "es": "Restauración" },
+    "catering": { "fr": ["Pauses café", "Déjeuner", "Dîner de gala", "Cuisine orientale"], "en": ["Coffee breaks", "Lunch", "Gala dinner", "Oriental cuisine"], "es": ["Pausas de café", "Almuerzo", "Cena de gala", "Cocina oriental"] },
+    "onRequest": { "fr": "Sur devis", "en": "By quotation", "es": "Bajo presupuesto" },
+    "ideasTitle": { "fr": "Idées de team building", "en": "Team-building ideas", "es": "Ideas de team building" },
+    "ideas": { "fr": ["Défi photo dans la médina", "Atelier cuisine en équipe", "Jeu de piste", "Initiation aux percussions", "Olympiades dans le jardin", "Atelier créatif"], "en": ["Photo challenge in the medina", "Team cooking workshop", "Scavenger hunt", "Intro to percussion", "Garden team games", "Creative workshop"], "es": ["Reto fotográfico en la medina", "Taller de cocina en equipo", "Búsqueda del tesoro", "Iniciación a la percusión", "Juegos de equipo en el jardín", "Taller creativo"] },
+    "dayTitle": { "fr": "Une journée type", "en": "A typical day", "es": "Un día tipo" },
+    "timeline": [
+      { "time": "08:30", "text": { "fr": "Accueil et café", "en": "Welcome and coffee", "es": "Bienvenida y café" } },
+      { "time": "09:00", "text": { "fr": "Première session de travail", "en": "First working session", "es": "Primera sesión de trabajo" } },
+      { "time": "10:30", "text": { "fr": "Pause café", "en": "Coffee break", "es": "Pausa de café" } },
+      { "time": "11:00", "text": { "fr": "Ateliers et échanges", "en": "Workshops and discussion", "es": "Talleres e intercambio" } },
+      { "time": "12:30", "text": { "fr": "Déjeuner", "en": "Lunch", "es": "Almuerzo" } },
+      { "time": "14:00", "text": { "fr": "Reprise des sessions", "en": "Afternoon sessions", "es": "Reanudación de las sesiones" } },
+      { "time": "16:00", "text": { "fr": "Pause et activité d'équipe", "en": "Break and team activity", "es": "Pausa y actividad de equipo" } },
+      { "time": "19:30", "text": { "fr": "Dîner", "en": "Dinner", "es": "Cena" } },
+      { "time": "22:00", "text": { "fr": "Fin de journée", "en": "End of day", "es": "Fin de la jornada" } }
+    ]
+  },
+  "faq": {
+    "demo": true,
+    "title": { "fr": "Questions fréquentes", "en": "Frequently asked questions", "es": "Preguntas frecuentes" },
+    "items": [
+      { "q": { "fr": "Peut-on privatiser un établissement ?", "en": "Can a property be booked exclusively?", "es": "¿Se puede reservar un establecimiento en exclusiva?" }, "a": { "fr": "Les possibilités de privatisation sont à confirmer selon l'établissement et vos dates.", "en": "Exclusive-use options depend on the property and dates; please confirm with us.", "es": "Las opciones de uso exclusivo dependen del establecimiento y las fechas; consúltelo con nosotros." } },
+      { "q": { "fr": "Un acompte est-il demandé ?", "en": "Is a deposit required?", "es": "¿Se requiere un anticipo?" }, "a": { "fr": "Les conditions d'acompte sont précisées sur devis.", "en": "Deposit terms are provided in the quotation.", "es": "Las condiciones del anticipo se indican en el presupuesto." } },
+      { "q": { "fr": "La restauration peut-elle être organisée ?", "en": "Can catering be arranged?", "es": "¿Se puede organizar la restauración?" }, "a": { "fr": "Les options de restauration sont à définir selon votre événement et à confirmer avec l'équipe.", "en": "Dining options can be discussed for your event and confirmed with the team.", "es": "Las opciones de restauración se pueden acordar para su evento y confirmar con el equipo." } },
+      { "q": { "fr": "Quelles sont les règles concernant l'alcool et la musique ?", "en": "What are the rules for alcohol and music?", "es": "¿Cuáles son las normas sobre alcohol y música?" }, "a": { "fr": "Les modalités concernant l'alcool et la musique sont à confirmer ; horaires à confirmer selon le lieu.", "en": "Alcohol and music arrangements depend on the venue; hours are to be confirmed.", "es": "Las condiciones sobre alcohol y música dependen del lugar; horarios por confirmar." } },
+      { "q": { "fr": "Y a-t-il un parking ?", "en": "Is parking available?", "es": "¿Hay aparcamiento?" }, "a": { "fr": "La disponibilité du stationnement varie selon l'établissement. Contactez-nous pour vérifier.", "en": "Parking availability varies by property. Contact us to check.", "es": "La disponibilidad de aparcamiento varía según el establecimiento. Contáctenos para confirmarlo." } },
+      { "q": { "fr": "Les lieux sont-ils accessibles aux personnes à mobilité réduite ?", "en": "Are the venues accessible to people with reduced mobility?", "es": "¿Son accesibles los espacios para personas con movilidad reducida?" }, "a": { "fr": "L'accessibilité dépend du lieu et des espaces concernés. Nous vous invitons à préciser vos besoins.", "en": "Accessibility depends on the property and spaces. Please tell us what you need.", "es": "La accesibilidad depende del establecimiento y sus espacios. Indíquenos sus necesidades." } },
+      { "q": { "fr": "Comment organiser le transport depuis l'aéroport ?", "en": "How can airport transport be arranged?", "es": "¿Cómo organizar el transporte desde el aeropuerto?" }, "a": { "fr": "Indiquez vos horaires et le nombre de participants afin que l'équipe puisse étudier les options.", "en": "Share your arrival times and group size so the team can discuss options.", "es": "Comparta los horarios de llegada y el tamaño del grupo para estudiar las opciones." } },
+      { "q": { "fr": "Quelles sont les conditions d'annulation ?", "en": "What are the cancellation terms?", "es": "¿Cuáles son las condiciones de cancelación?" }, "a": { "fr": "Les conditions d'annulation sont communiquées avec votre proposition et votre réservation.", "en": "Cancellation terms are provided with your proposal and booking.", "es": "Las condiciones de cancelación se indican con la propuesta y la reserva." } },
+      { "q": { "fr": "Quelles langues sont parlées ?", "en": "Which languages are spoken?", "es": "¿Qué idiomas se hablan?" }, "a": { "fr": "Contactez l'équipe pour confirmer les langues disponibles pour votre demande.", "en": "Contact the team to confirm which languages are available for your request.", "es": "Contacte con el equipo para confirmar los idiomas disponibles para su solicitud." } },
+      { "q": { "fr": "Sous quel délai recevrai-je une réponse ?", "en": "How soon will I receive a reply?", "es": "¿Cuándo recibiré una respuesta?" }, "a": { "fr": "Le délai peut varier selon votre demande. Partagez les détails de votre projet pour faciliter le suivi.", "en": "Response time can vary by request. Share your project details to help the team follow up.", "es": "El tiempo de respuesta puede variar según la solicitud. Comparta los detalles para facilitar el seguimiento." } }
+    ]
+  },
+  "homeMetrics": {
+    "demo": true,
+    "items": [
+      { "value": "10+", "label": { "fr": "ans d'expérience", "en": "years of experience", "es": "años de experiencia" }, "demo": true },
+      { "value": "500+", "label": { "fr": "événements organisés", "en": "events organized", "es": "eventos organizados" }, "demo": true }
+    ]
+  },
+  "weddingWeekend": {
+    "demo": true,
+    "title": { "fr": "Un week-end type", "en": "A typical weekend", "es": "Un fin de semana tipo" },
+    "days": [
+      { "title": { "fr": "Vendredi", "en": "Friday", "es": "Viernes" }, "items": { "fr": ["Accueil des invités", "Installation et temps libre", "Dîner de bienvenue"], "en": ["Guest welcome", "Check-in and free time", "Welcome dinner"], "es": ["Bienvenida a los invitados", "Llegada y tiempo libre", "Cena de bienvenida"] }, "demo": true },
+      { "title": { "fr": "Samedi", "en": "Saturday", "es": "Sábado" }, "items": { "fr": ["Préparatifs et cérémonie", "Cocktail", "Dîner", "Soirée"], "en": ["Preparation and ceremony", "Cocktail reception", "Dinner", "Evening celebration"], "es": ["Preparativos y ceremonia", "Cóctel", "Cena", "Velada"] }, "demo": true },
+      { "title": { "fr": "Dimanche", "en": "Sunday", "es": "Domingo" }, "items": { "fr": ["Brunch", "Derniers moments partagés", "Départs des invités"], "en": ["Brunch", "Final moments together", "Guest departures"], "es": ["Brunch", "Últimos momentos juntos", "Salidas de los invitados"] }, "demo": true }
+    ]
+  },
+  "responseNotice": {
+    "demo": true,
+    "text": { "fr": "Réponse sous 24 h (à confirmer)", "en": "Reply within 24 hours (to be confirmed)", "es": "Respuesta en 24 h (por confirmar)" }
+  }
+}

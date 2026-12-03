@@ -8,6 +8,17 @@ setTimeout(() => document.documentElement.classList.add('reveal-all'), 1500);
 
 document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.add('reveal-ready');
+  document.querySelectorAll('.villa-gallery-grid').forEach(grid => {
+    const dialog = grid.parentElement?.querySelector('.villa-gallery-dialog');
+    const viewer = dialog?.querySelector('img');
+    grid.querySelectorAll('[data-gallery-open]').forEach(button => button.addEventListener('click', () => {
+      if (!dialog || !viewer) return;
+      viewer.src = button.dataset.src || '';
+      viewer.alt = button.dataset.alt || '';
+      dialog.showModal();
+    }));
+    dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  });
   const revealSelector = '.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card], .in-view-item, .masonry-item';
   const revealTarget = element => {
     if (element.matches('.in-view-item, .masonry-item')) element.classList.add('is-visible');

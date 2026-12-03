@@ -50,7 +50,103 @@
         "soirees-et-animations"
       ]
     },
-    "demo": true
+    "demo": true,
+    "spaces": [
+      {
+        "name": {
+          "fr": "Salon de réception",
+          "en": "Reception lounge",
+          "es": "Salón de recepción"
+        },
+        "seated": 100,
+        "cocktail": 160,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Jardin des oliviers",
+          "en": "Olive garden",
+          "es": "Jardín de olivos"
+        },
+        "seated": 140,
+        "cocktail": 210,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Piscine",
+          "en": "Pool",
+          "es": "Piscina"
+        },
+        "seated": 50,
+        "cocktail": 85,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Terrasse",
+          "en": "Terrace",
+          "es": "Terraza"
+        },
+        "seated": 65,
+        "cocktail": 100,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Salle de réunion",
+          "en": "Meeting room",
+          "es": "Sala de reuniones"
+        },
+        "seated": 48,
+        "cocktail": 72,
+        "demo": true
+      }
+    ],
+    "practical": {
+      "airportMinutes": 25,
+      "checkIn": "15:00",
+      "checkOut": "11:00",
+      "parking": {
+        "fr": "Parking privé",
+        "en": "Private parking",
+        "es": "Aparcamiento privado"
+      },
+      "wifi": {
+        "fr": "Wi-Fi disponible",
+        "en": "Wi-Fi available",
+        "es": "Wi-Fi disponible"
+      },
+      "demo": true
+    },
+    "gallery": {
+      "demo": true,
+      "tiles": [
+        {
+          "position": "left",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "center",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "right",
+          "scale": 1.6,
+          "demo": true
+        }
+      ]
+    },
+    "video": {
+      "demo": true
+    },
+    "spaceSummary": {
+      "fr": "Salon de réception, Jardin des oliviers, Piscine",
+      "en": "Reception lounge, Olive garden, Pool",
+      "es": "Salón de recepción, Jardín de olivos, Piscina"
+    }
   },
   {
     "slug": "villa-anouar-marrakech",
@@ -103,7 +199,103 @@
         "team-building"
       ]
     },
-    "demo": true
+    "demo": true,
+    "spaces": [
+      {
+        "name": {
+          "fr": "Salon",
+          "en": "Lounge",
+          "es": "Salón"
+        },
+        "seated": 38,
+        "cocktail": 58,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Jardin",
+          "en": "Garden",
+          "es": "Jardín"
+        },
+        "seated": 48,
+        "cocktail": 72,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Piscine",
+          "en": "Pool",
+          "es": "Piscina"
+        },
+        "seated": 28,
+        "cocktail": 45,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Terrasse",
+          "en": "Terrace",
+          "es": "Terraza"
+        },
+        "seated": 32,
+        "cocktail": 48,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Salle de réunion",
+          "en": "Meeting room",
+          "es": "Sala de reuniones"
+        },
+        "seated": 24,
+        "cocktail": 36,
+        "demo": true
+      }
+    ],
+    "practical": {
+      "airportMinutes": 20,
+      "checkIn": "15:00",
+      "checkOut": "11:00",
+      "parking": {
+        "fr": "Parking privé",
+        "en": "Private parking",
+        "es": "Aparcamiento privado"
+      },
+      "wifi": {
+        "fr": "Wi-Fi disponible",
+        "en": "Wi-Fi available",
+        "es": "Wi-Fi disponible"
+      },
+      "demo": true
+    },
+    "gallery": {
+      "demo": true,
+      "tiles": [
+        {
+          "position": "left",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "center",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "right",
+          "scale": 1.6,
+          "demo": true
+        }
+      ]
+    },
+    "video": {
+      "demo": true
+    },
+    "spaceSummary": {
+      "fr": "Salon, Jardin, Piscine",
+      "en": "Lounge, Garden, Pool",
+      "es": "Salón, Jardín, Piscina"
+    }
   },
   {
     "slug": "palais-paradis-hotel",
@@ -156,7 +348,103 @@
         "mariages"
       ]
     },
-    "demo": true
+    "demo": true,
+    "spaces": [
+      {
+        "name": {
+          "fr": "Salon de réception",
+          "en": "Reception lounge",
+          "es": "Salón de recepción"
+        },
+        "seated": 75,
+        "cocktail": 115,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Jardin",
+          "en": "Garden",
+          "es": "Jardín"
+        },
+        "seated": 95,
+        "cocktail": 145,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Piscine",
+          "en": "Pool",
+          "es": "Piscina"
+        },
+        "seated": 42,
+        "cocktail": 68,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Terrasse",
+          "en": "Terrace",
+          "es": "Terraza"
+        },
+        "seated": 48,
+        "cocktail": 72,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Salle de réunion",
+          "en": "Meeting room",
+          "es": "Sala de reuniones"
+        },
+        "seated": 56,
+        "cocktail": 84,
+        "demo": true
+      }
+    ],
+    "practical": {
+      "airportMinutes": 18,
+      "checkIn": "15:00",
+      "checkOut": "11:00",
+      "parking": {
+        "fr": "Parking privé",
+        "en": "Private parking",
+        "es": "Aparcamiento privado"
+      },
+      "wifi": {
+        "fr": "Wi-Fi disponible",
+        "en": "Wi-Fi available",
+        "es": "Wi-Fi disponible"
+      },
+      "demo": true
+    },
+    "gallery": {
+      "demo": true,
+      "tiles": [
+        {
+          "position": "left",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "center",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "right",
+          "scale": 1.6,
+          "demo": true
+        }
+      ]
+    },
+    "video": {
+      "demo": true
+    },
+    "spaceSummary": {
+      "fr": "Salon de réception, Jardin, Piscine",
+      "en": "Reception lounge, Garden, Pool",
+      "es": "Salón de recepción, Jardín, Piscina"
+    }
   },
   {
     "slug": "villa-dhorizon-marrakech",
@@ -209,7 +497,93 @@
         "team-building"
       ]
     },
-    "demo": true
+    "demo": true,
+    "spaces": [
+      {
+        "name": {
+          "fr": "Salon",
+          "en": "Lounge",
+          "es": "Salón"
+        },
+        "seated": 22,
+        "cocktail": 34,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Jardin",
+          "en": "Garden",
+          "es": "Jardín"
+        },
+        "seated": 28,
+        "cocktail": 42,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Piscine",
+          "en": "Pool",
+          "es": "Piscina"
+        },
+        "seated": 18,
+        "cocktail": 30,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Terrasse",
+          "en": "Terrace",
+          "es": "Terraza"
+        },
+        "seated": 22,
+        "cocktail": 34,
+        "demo": true
+      }
+    ],
+    "practical": {
+      "airportMinutes": 15,
+      "checkIn": "15:00",
+      "checkOut": "11:00",
+      "parking": {
+        "fr": "Parking privé",
+        "en": "Private parking",
+        "es": "Aparcamiento privado"
+      },
+      "wifi": {
+        "fr": "Wi-Fi disponible",
+        "en": "Wi-Fi available",
+        "es": "Wi-Fi disponible"
+      },
+      "demo": true
+    },
+    "gallery": {
+      "demo": true,
+      "tiles": [
+        {
+          "position": "left",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "center",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "right",
+          "scale": 1.6,
+          "demo": true
+        }
+      ]
+    },
+    "video": {
+      "demo": true
+    },
+    "spaceSummary": {
+      "fr": "Salon, Jardin, Piscine",
+      "en": "Lounge, Garden, Pool",
+      "es": "Salón, Jardín, Piscina"
+    }
   },
   {
     "slug": "riad-le-bleu-de-la-medina",
@@ -262,7 +636,93 @@
         "stages-de-yoga"
       ]
     },
-    "demo": true
+    "demo": true,
+    "spaces": [
+      {
+        "name": {
+          "fr": "Salon",
+          "en": "Lounge",
+          "es": "Salón"
+        },
+        "seated": 18,
+        "cocktail": 28,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Patio",
+          "en": "Patio",
+          "es": "Patio"
+        },
+        "seated": 22,
+        "cocktail": 34,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Piscine",
+          "en": "Pool",
+          "es": "Piscina"
+        },
+        "seated": 12,
+        "cocktail": 18,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Terrasse",
+          "en": "Terrace",
+          "es": "Terraza"
+        },
+        "seated": 15,
+        "cocktail": 23,
+        "demo": true
+      }
+    ],
+    "practical": {
+      "airportMinutes": 12,
+      "checkIn": "15:00",
+      "checkOut": "11:00",
+      "parking": {
+        "fr": "Parking privé",
+        "en": "Private parking",
+        "es": "Aparcamiento privado"
+      },
+      "wifi": {
+        "fr": "Wi-Fi disponible",
+        "en": "Wi-Fi available",
+        "es": "Wi-Fi disponible"
+      },
+      "demo": true
+    },
+    "gallery": {
+      "demo": true,
+      "tiles": [
+        {
+          "position": "left",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "center",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "right",
+          "scale": 1.6,
+          "demo": true
+        }
+      ]
+    },
+    "video": {
+      "demo": true
+    },
+    "spaceSummary": {
+      "fr": "Salon, Patio, Piscine",
+      "en": "Lounge, Patio, Pool",
+      "es": "Salón, Patio, Piscina"
+    }
   },
   {
     "slug": "jardin-les-deux-soeurs-marrakech",
@@ -315,6 +775,102 @@
         "fetes-de-famille"
       ]
     },
-    "demo": true
+    "demo": true,
+    "spaces": [
+      {
+        "name": {
+          "fr": "Salon",
+          "en": "Lounge",
+          "es": "Salón"
+        },
+        "seated": 38,
+        "cocktail": 58,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Jardin de palmiers",
+          "en": "Palm garden",
+          "es": "Jardín de palmeras"
+        },
+        "seated": 58,
+        "cocktail": 88,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Piscine",
+          "en": "Pool",
+          "es": "Piscina"
+        },
+        "seated": 32,
+        "cocktail": 50,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Terrasse",
+          "en": "Terrace",
+          "es": "Terraza"
+        },
+        "seated": 42,
+        "cocktail": 64,
+        "demo": true
+      },
+      {
+        "name": {
+          "fr": "Salle de réunion",
+          "en": "Meeting room",
+          "es": "Sala de reuniones"
+        },
+        "seated": 28,
+        "cocktail": 42,
+        "demo": true
+      }
+    ],
+    "practical": {
+      "airportMinutes": 20,
+      "checkIn": "15:00",
+      "checkOut": "11:00",
+      "parking": {
+        "fr": "Parking privé",
+        "en": "Private parking",
+        "es": "Aparcamiento privado"
+      },
+      "wifi": {
+        "fr": "Wi-Fi disponible",
+        "en": "Wi-Fi available",
+        "es": "Wi-Fi disponible"
+      },
+      "demo": true
+    },
+    "gallery": {
+      "demo": true,
+      "tiles": [
+        {
+          "position": "left",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "center",
+          "scale": 1.6,
+          "demo": true
+        },
+        {
+          "position": "right",
+          "scale": 1.6,
+          "demo": true
+        }
+      ]
+    },
+    "video": {
+      "demo": true
+    },
+    "spaceSummary": {
+      "fr": "Salon, Jardin de palmiers, Piscine",
+      "en": "Lounge, Palm garden, Pool",
+      "es": "Salón, Jardín de palmeras, Piscina"
+    }
   }
 ]
