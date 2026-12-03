@@ -8,6 +8,15 @@ const shortest = (delta, count) => {
   return wrapped > count / 2 ? wrapped - count : wrapped;
 };
 
+const villaType = title => {
+  const name = title.trim().toLocaleLowerCase();
+  if (name.startsWith('villa')) return 'Villa';
+  if (name.startsWith('riad')) return 'Riad';
+  if (name.startsWith('palais')) return 'Palais';
+  if (name.startsWith('jardin')) return 'Jardin';
+  return 'Domaine';
+};
+
 function VillaCarousel({ villas }) {
   const islandRef = useRef(null);
   const activeRef = useRef(0);
@@ -40,11 +49,11 @@ function VillaCarousel({ villas }) {
 
   useEffect(() => {
     islandRef.current?.querySelectorAll('.circular-carousel__card').forEach((card, index) => {
-      card.querySelectorAll('.circular-carousel__frame').forEach(frame => {
-        frame.setAttribute('data-villa-title', items[index]?.title || '');
-      });
+      card.classList.toggle('villa-card-active', index === active);
+      card.setAttribute('data-villa-title', items[index]?.title || '');
+      card.setAttribute('data-villa-type', villaType(items[index]?.title || ''));
     });
-  }, [items]);
+  }, [active, items]);
 
   useEffect(() => {
     const carousel = islandRef.current?.querySelector('.circular-carousel');
@@ -141,7 +150,7 @@ function VillaCarousel({ villas }) {
     '--villa-start-width': `${opened.rect.width}px`,
     '--villa-start-height': `${opened.rect.height}px`,
     '--villa-card-width': `${cardWidth}px`,
-    '--villa-card-height': `${cardWidth * 7 / 5}px`,
+    '--villa-card-height': `${cardWidth * 3 / 2}px`,
     '--villa-tilt-x': `${tilt.x}deg`,
     '--villa-tilt-y': `${tilt.y}deg`
   } : undefined;
@@ -154,7 +163,7 @@ function VillaCarousel({ villas }) {
         curve={0}
         intro="rise"
         cardWidth={cardWidth}
-        aspectRatio={5 / 7}
+        aspectRatio={2 / 3}
         gap={28}
         perspective={1600}
         autoplay={opened || pending || hovered ? 'off' : 'drift'}
@@ -165,12 +174,12 @@ function VillaCarousel({ villas }) {
         pauseOnHover
         focusOnClick={false}
         depthFade={0}
-        cornerRadius={16}
+        cornerRadius={12}
         captions={false}
         fadeColor="transparent"
         onChange={changeActive}
         onItemClick={openCard}
-        style={{ color: 'var(--text-primary)', '--cc-card-width': `${cardWidth}px` }}
+        style={{ color: 'var(--text-primary)', '--cc-card-width': `${cardWidth}px`, '--cc-card-height': `${cardWidth * 3 / 2}px` }}
       />
       <button className="villa-carousel-arrow is-previous" type="button" aria-label={labels.previous} onClick={() => rotate(-1)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
@@ -188,7 +197,7 @@ function VillaCarousel({ villas }) {
           <div className={`villa-flip-position${expanded ? ' is-expanded' : ''}`} style={openedStyle}>
             <div className="villa-tilt-wrap" onPointerMove={handleTilt}>
               <div className={`villa-flip-card${flipped ? ' is-flipped' : ''}${touchOnly ? ' is-touch' : ''}`}>
-                <div className="villa-flip-face villa-flip-front" data-villa-title={opened.item.title}><img src={opened.item.src} alt={opened.item.alt} /></div>
+                <div className="villa-flip-face villa-flip-front" data-villa-title={opened.item.title} data-villa-type={villaType(opened.item.title)}><img src={opened.item.src} alt={opened.item.alt} /></div>
                 <div className="villa-flip-face villa-flip-back">
                   <button className="villa-flip-close" type="button" aria-label={labels.close} onClick={closeCard}>×</button>
                   <h3>{opened.item.title}</h3>
