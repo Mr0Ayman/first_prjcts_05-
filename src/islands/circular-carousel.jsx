@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import CircularCarousel from '../../docs/reactbits/CircularCarousel/CircularCarousel.jsx';
+import CircularCarousel from '../vendor/reactbits/CircularCarousel/CircularCarousel.jsx';
 
 const shortest = (delta, count) => {
   const wrapped = ((delta % count) + count) % count;

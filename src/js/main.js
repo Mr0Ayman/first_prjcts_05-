@@ -262,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-    // 6. Events Page: Floating Glass Album Chips, Hash Routing & Masonry Filter
+    // 5. Events Page: Floating Glass Album Chips, Hash Routing & Masonry Filter
   const albumCards = document.querySelectorAll('.album-card');
   const albumOverview = document.getElementById('album-overview');
   const chipsBar = document.getElementById('album-chips-bar') || document.getElementById('album-sticky-bar');
@@ -473,7 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 7. Native HTML5 Dialog Photo Viewer (Edge Image Viewer inspired)
+  // 6. Native HTML5 Dialog Photo Viewer (Edge Image Viewer inspired)
   const dialog = document.getElementById('photo-viewer-dialog');
   const pvInner = document.getElementById('pv-inner');
   const pvImg = document.getElementById('pv-img');
@@ -662,7 +662,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  // 8. Quote Request Modal Dialog
+  // 7. Quote Request Modal Dialog
   const quoteModal = document.getElementById('quote-modal');
   const quoteTriggers = document.querySelectorAll('.js-open-quote');
   const quoteCloseBtns = document.querySelectorAll('.js-close-quote');
@@ -773,83 +773,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ============================================================
-  // 9. DEVIS MORPHING POPOVER (MorphingPopoverTextarea)
-  // ============================================================
-  const devisPopover = document.getElementById('devis-popover');
-  const devisBackdrop = document.getElementById('devis-popover-backdrop');
-  const devisTrigger = document.getElementById('devis-popover-trigger');
-  const devisCloseBtn = document.getElementById('devis-popover-close');
-  const devisForm = document.getElementById('devis-quick-form');
-  const devisNote = document.getElementById('devis-quick-notes');
-  const devisLabel = document.getElementById('devis-label-text');
-
-  if (devisPopover && devisTrigger) {
-    let isDevisOpen = false;
-
-    const openDevis = () => {
-      if (isDevisOpen) return;
-      isDevisOpen = true;
-      devisPopover.classList.add('is-open');
-      devisBackdrop?.classList.add('is-open');
-      devisTrigger.setAttribute('aria-expanded', 'true');
-      setTimeout(() => devisNote?.focus(), 80);
-    };
-
-    const closeDevis = () => {
-      if (!isDevisOpen) return;
-      isDevisOpen = false;
-      devisPopover.classList.remove('is-open');
-      devisBackdrop?.classList.remove('is-open');
-      devisTrigger.setAttribute('aria-expanded', 'false');
-      devisTrigger.focus?.();
-    };
-
-    devisTrigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (isDevisOpen) closeDevis();
-      else openDevis();
-    });
-
-    devisCloseBtn?.addEventListener('click', (e) => {
-      e.preventDefault();
-      closeDevis();
-    });
-
-    devisBackdrop?.addEventListener('click', closeDevis);
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isDevisOpen) closeDevis();
-    });
-
-    // Floating label layout opacity toggle
-    devisNote?.addEventListener('input', () => {
-      if (devisNote.value.trim().length > 0) {
-        devisLabel?.classList.add('is-hidden');
-      } else {
-        devisLabel?.classList.remove('is-hidden');
-      }
-    });
-
-    // Submit via WhatsApp
-    devisForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('devis-quick-name')?.value || '';
-      const phone = document.getElementById('devis-quick-phone')?.value || '';
-      const note = devisNote?.value || '';
-
-      const msg = `Bonjour Nadia, je souhaite un devis pour Marrakech Séminaires Maisons d'Hôtes :\n- Nom : ${name}\n- Téléphone : ${phone}\n- Précisions : ${note}`;
-      const waUrl = `https://wa.me/212619918223?text=${encodeURIComponent(msg)}`;
-
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-      closeDevis();
-      devisForm.reset();
-      devisLabel?.classList.remove('is-hidden');
-    });
-  }
-
-  // ============================================================
-  // 9b. EASYUI PILL NAVIGATION (Language Switcher)
+  // 8. EASYUI PILL NAVIGATION (Language Switcher)
   // Shared morphing indicator that follows hover and active item.
   // ============================================================
   const langSwitcher = document.querySelector('.lang-switcher');
@@ -878,7 +802,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ============================================================
-  // 10. TEXT EFFECT — per-word slide-in for the first title and section titles
+  // 9. TEXT EFFECT — per-word slide-in for the first title and section titles
   // ============================================================
   const applyTextEffect = (el, delay = 0) => {
     if (!el || el.classList.contains('text-effect-words')) return;
@@ -942,14 +866,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ============================================================
-  // 11. SERVICES MEGA MENU — replace old dropdown with mega panel
-  // The HTML was updated in build script. The JS just ensures the
-  // dropdown-container logic works for .mega-menu-wrapper too.
-  // (The existing dropdown JS handles open/close — no extra code needed)
-  // ============================================================
-
-  // ============================================================
-  // 12. GLASS REFRACT — apply to new elements
+  // 10. GLASS REFRACT — apply to new elements
   // ============================================================
   if (
     (CSS.supports('backdrop-filter', 'url(#glass-refract) blur(2px)') ||
@@ -958,16 +875,13 @@ document.addEventListener('DOMContentLoaded', () => {
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
     !(navigator.deviceMemory && navigator.deviceMemory <= 4)
   ) {
-    document.querySelectorAll('.morphing-popover, .mega-menu-panel').forEach(el => {
+    document.querySelectorAll('.mega-menu-panel').forEach(el => {
       el.classList.add('glass-refract');
     });
   }
 
   // ============================================================
-  // 14. SECTION SCROLL REVEAL (IntersectionObserver, no repeat)
-  // ============================================================
-  // ============================================================
-  // 15. FLOATING QUOTE BUTTON OBSERVER (IntersectionObserver)
+  // 11. FLOATING QUOTE BUTTON OBSERVER (IntersectionObserver)
   // ============================================================
   const heroQuoteBtn = document.querySelector('.js-hero-quote-btn');
   const floatingActions = document.querySelector('.floating-actions');
