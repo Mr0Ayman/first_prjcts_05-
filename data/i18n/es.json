@@ -49,6 +49,14 @@
     "s4Title": "Conserjería",
     "pPlaceholderText": "Espacio reservado para presentar un servicio adicional a medida."
   },
+  "servicesLanding": {
+    "heroTitle": "Nuestros servicios",
+    "heroLine": "Ocho maneras de vivir Marrakech, siempre en exclusiva.",
+    "title": "Un lugar, <em>mil</em> formas de celebrar",
+    "paragraph1": "Seminarios de empresa, bodas, cumpleaños o fines de semana de bienestar: cada evento merece un entorno a su medida. Nuestras villas en Marrakech le reciben en exclusiva, con un equipo atento a cada detalle, desde la primera conversación hasta la última copa.",
+    "paragraph2": "Elija una de nuestras propuestas o cree la suya. Recepción en el aeropuerto, degustaciones orientales y animación nocturna: <strong>Nadia</strong>, su organizadora dedicada, coordina cada detalle para que disfrute plenamente del momento.",
+    "closing": "¿Tiene un proyecto en mente? Cuéntenos qué imagina y le responderemos con una propuesta a medida."
+  },
   "roomCards": {
     "c5_10": "De 5 a 10 habitaciones",
     "c10_20": "De 10 a 20 habitaciones",

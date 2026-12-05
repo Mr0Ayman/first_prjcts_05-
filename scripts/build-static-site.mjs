@@ -82,6 +82,9 @@ safeWriteFileSync(path.join(distDir, 'css', 'styles.min.css'), combinedCss);
 if (fs.existsSync('src/js/main.js')) {
   safeCopyFileSync('src/js/main.js', path.join(distDir, 'js', 'main.js'));
 }
+if (fs.existsSync('src/js/home-intro.js')) {
+  await buildIslands({ entryPoints: ['src/js/home-intro.js'], bundle: true, minify: true, format: 'iife', target: ['es2020'], outfile: path.join(distDir, 'js', 'home-intro.js'), logLevel: 'warning' });
+}
 
 // 3. Load Site Data & Translations
 const site = JSON.parse(fs.readFileSync('data/site.json', 'utf8'));
@@ -136,6 +139,16 @@ function inlineIcon(name) {
   return `<svg class="demo-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.sparkles}</svg>`;
 }
 
+function escapeAttribute(value) {
+  return String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+}
+
+function shortServiceIntro(value) {
+  const text = String(value).trim();
+  if (text.length <= 220) return text;
+  return `${text.slice(0, 220).replace(/\s+\S*$/, '').trim()}…`;
+}
+
 // URL Helper
 function urlFor(lang, slug = '') {
   const cleanSlug = slug.replace(/^\/+|\/+$/g, '');
@@ -158,6 +171,8 @@ function renderPage({
   heroSubtitle,
   pageBackground = '',
   activeNav = 'home',
+  heroClass = '',
+  hideHeroImage = false,
   content,
   heroContentHtml = '',
   noindex = false,
@@ -173,6 +188,7 @@ function renderPage({
 
   // Critical hero image handling
   const isHomePage = slug === '';
+  const homeLogoPath = fs.existsSync('images/logo-mark.png') ? '/images/logo-mark.png' : '/img/logo-marrakech-seminaire.png';
   const isMarrakechHero = isHomePage && fs.existsSync('images/marrakech/hero-960.webp') && fs.existsSync('images/marrakech/hero-1920.webp');
   const villaHeroImage = heroContentHtml ? getImageInfo(heroImage) : null;
   const heroBase = heroImage.replace(/\.webp$/, '').replace(/-\d+w$/, '');
@@ -181,7 +197,7 @@ function renderPage({
     ? '/images/marrakech/hero-960.webp 960w, /images/marrakech/hero-1920.webp 1920w'
     : villaHeroImage?.srcset || heroSizes.map(w => `${heroBase}-${w}w.webp ${w}w`).join(', ');
   const heroPreloadHref = isMarrakechHero ? '/images/marrakech/hero-1920.webp' : villaHeroImage?.src || `${heroBase}-1920w.webp`;
-  const heroPreload = heroImage
+  const heroPreload = heroImage && !hideHeroImage
     ? `<link rel="preload" as="image" imagesrcset="${heroSrcset}" imagesizes="100vw" fetchpriority="high" href="${heroPreloadHref}">`
     : '';
 
@@ -217,6 +233,7 @@ function renderPage({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  ${isHomePage ? `<script>try{if(!sessionStorage.getItem('intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!new URLSearchParams(location.search).has('nointro')){document.documentElement.classList.add('intro-active');setTimeout(()=>{document.documentElement.classList.remove('intro-active');const h=document.querySelector('.hero');h?.getAnimations({subtree:true}).forEach(a=>a.cancel());h?.querySelectorAll('.home-hero-intro,.home-hero-reveal-frame,.home-intro-skip').forEach(e=>e.remove());h?.querySelectorAll('[class*="home-"]').forEach(e=>e.className=e.className.replace(/(?:^|\\s)home-[\\w-]+/g,'').trim());h?.classList.remove('hero--home-reveal');try{sessionStorage.setItem('intro_seen','1')}catch{}},7000)}}catch{}</script>` : ''}
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow'}">
   <title>${safeTitle}</title>
   <meta name="description" content="${safeDesc}">
@@ -432,8 +449,8 @@ function renderPage({
   </aside>
 
   <!-- Hero Section -->
-  <section class="hero${heroContentHtml ? ' hero--inner hero--villa' : heroImage.includes('home') || activeNav === 'home' ? '' : ' hero--inner'}${pageBackground === 'full' ? ' hero--transparent' : ''}" aria-label="${heroTitle}">
-    ${heroImage && !heroImage.includes('gradient') ? `
+  <section class="hero${heroContentHtml ? ' hero--inner hero--villa' : heroImage.includes('home') || activeNav === 'home' ? '' : ' hero--inner'}${pageBackground === 'full' ? ' hero--transparent' : ''}${isHomePage ? ' hero--home-reveal' : ''}${heroClass ? ` ${heroClass}` : ''}" aria-label="${heroTitle}">
+    ${heroImage && !hideHeroImage && !heroImage.includes('gradient') ? `
     <div class="hero-bg-wrapper">
       <picture>
         <source
@@ -452,16 +469,19 @@ function renderPage({
     <div class="hero-gradient" aria-hidden="true"></div>
     <div class="hero-grain" aria-hidden="true"></div>
     ` : `<div class="hero-bg-gradient-only" aria-hidden="true"></div>`}
+    ${isHomePage ? `<div class="home-hero-intro" aria-hidden="true"><div class="home-hero-intro__brand"><img src="${homeLogoPath}" alt="" width="72" height="72"><strong>Marrakech Séminaire</strong></div><div class="home-hero-intro__cadre"><span>Maison d'Hôtes</span></div></div><div class="home-hero-reveal-frame" aria-hidden="true"></div><span class="home-intro-skip">${({ fr: 'Touchez pour passer', en: 'Tap to skip', es: 'Toca para saltar' })[lang]}</span>` : ''}
     <div class="hero-content">
+      ${isHomePage ? '<div class="home-hero-copy">' : ''}
       ${heroContentHtml || `
-      <h1 class="hero-title text-effect-title">${isHomePage ? `Marrakech Séminaire <em>Maison d'Hôtes</em>` : heroTitle}</h1>
-      ${heroTagline ? `<span class="hero-tagline">${heroTagline}</span>` : ''}
-      <div class="hero-actions">
+      ${isHomePage ? `<h1 class="hero-title home-intro-title"><span class="home-hero-mask"><span class="home-hero-line">Marrakech Séminaire</span></span> <span class="home-hero-mask"><em class="home-hero-line">Maison d'Hôtes</em></span></h1>` : `<h1 class="hero-title text-effect-title">${heroTitle}</h1>`}
+      ${heroTagline ? `<span class="hero-tagline${isHomePage ? ' home-intro-tagline' : ''}">${heroTagline}</span>` : ''}
+      <div class="hero-actions${isHomePage ? ' home-intro-actions' : ''}">
         <button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">${dict.hero.cta}</button>
         ${isHomePage ? `<a href="#nos-villas" class="hero-btn-villas">${dict.hero.villas}</a>` : ''}
       </div>
-      ${isHomePage ? `<a class="hero-scroll-indicator" href="#main-content"><span>${dict.hero.scroll}</span><i aria-hidden="true"></i></a>` : ''}
+      ${isHomePage ? `<a class="hero-scroll-indicator home-intro-scroll" href="#main-content"><span>${dict.hero.scroll}</span><i aria-hidden="true"></i></a>` : ''}
       `}
+      ${isHomePage ? '</div>' : ''}
     </div>
   </section>
 
@@ -617,6 +637,7 @@ function renderPage({
 
   <!-- Scripts -->
   <script src="/js/main.js" defer></script>
+  ${isHomePage ? '<script src="/js/home-intro.js" defer></script>' : ''}
   ${isHomePage ? '<script type="module" src="/js/villa-islands.js"></script>' : ''}
   ${activeNav === 'events' ? '<script type="module" src="/js/events-islands.js"></script>' : ''}
   ${extraScripts}
@@ -833,37 +854,56 @@ languages.forEach(lang => {
   // ==========================================
   // 3. NOS SERVICES OVERVIEW PAGE (/nos-services/)
   // ==========================================
-  const servicesOverviewContent = `
-    <section class="section section--forest">
-      <div class="container">
-        <div class="sec-header">
-          <h2 class="sec-title">${dict.sections.ourServices}</h2>
-          <div class="sec-divider" aria-hidden="true"></div>
+  const overviewServices = Object.values(servicesData);
+  const moreServicesLabel = lang === 'fr' ? 'En savoir plus' : lang === 'es' ? 'Más información' : 'Learn more';
+  const activeService = overviewServices[0];
+  const landing = dict.servicesLanding;
+  const wallOrders = [[0, 1, 2, 3, 4, 5, 6, 7], [3, 4, 5, 6, 7, 0, 1, 2], [6, 7, 0, 1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6, 7, 0]];
+  const serviceWallHtml = wallOrders.map((order, row) => `<div class="services-photo-wall-row"><div class="services-photo-wall-track services-photo-wall-track--${row + 1}">${[0, 1].map(copy => `<div class="services-photo-wall-set"${copy ? ' aria-hidden="true" inert' : ''}>${order.map((index, tile) => {
+    const svc = overviewServices[index];
+    const requestedImage = `/images/services/${svc.slug}-640.webp`;
+    const hasImage = fs.existsSync(path.join('images', 'services', `${svc.slug}-640.webp`));
+    const img = getImageInfo(hasImage ? requestedImage : svc.image);
+    const name = svc.title[lang] || svc.title.fr;
+    const eager = row === 0 && tile < 4 && copy === 0;
+    return `<a class="services-photo-wall-tile services-photo-wall-tile--${tile % 3}" href="${urlFor(lang, `nos-services/${svc.slug}`)}" aria-label="${escapeAttribute(name)}"><img src="${img.src}"${img.srcset ? ` srcset="${img.srcset}" sizes="(max-width: 799px) 58vw, 28vw"` : ''} alt="${escapeAttribute(name)}" width="${img.width}" height="${img.height}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></a>`;
+  }).join('')}</div>`).join('')}</div></div>`).join('');
+  const movingCards = `<div class="services-moving-section" data-moving-services data-axis="vertical">
+      <div class="services-moving-layout">
+        <div class="services-moving-copy" aria-live="polite" aria-atomic="true">
+          <h3 class="services-moving-title">${activeService.title[lang] || activeService.title.fr}</h3>
+          <p class="services-moving-intro">${shortServiceIntro(activeService.intro[lang] || activeService.intro.fr)}</p>
+          <a class="btn-gold services-moving-link" href="${urlFor(lang, 'nos-services/' + activeService.slug)}">${moreServicesLabel}</a>
         </div>
-
-        <div class="services-overview-grid">
-          ${Object.keys(servicesData).map(k => {
-            const svc = servicesData[k];
+        <div class="services-moving-viewport" data-services-viewport tabindex="0" aria-label="${dict.sections.ourServices}">
+          <div class="services-moving-track" data-services-track>
+            ${Array.from({ length: overviewServices.length * 3 }, (_, position) => {
+            const svc = overviewServices[position % overviewServices.length];
+            const copy = Math.floor(position / overviewServices.length);
             const svcUrl = urlFor(lang, 'nos-services/' + svc.slug);
             const svcTitle = svc.title[lang] || svc.title.fr;
-            return `
-              <a href="${svcUrl}" class="service-overview-card" aria-label="${svcTitle}">
-                <div class="service-overview-img-wrap">
-                  <img src="${svc.image}" alt="${svcTitle} - Marrakech Séminaire" loading="lazy" decoding="async" width="800" height="550">
-                </div>
-                <div class="service-overview-body">
-                  <h3 class="service-overview-title">${svcTitle}</h3>
-                  <span class="service-overview-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </div>
-              </a>
-            `;
+            const requestedImage = `/images/services/${svc.slug}-1200.webp`;
+            const img = getImageInfo(fs.existsSync(path.join('images', 'services', `${svc.slug}-1200.webp`)) ? requestedImage : svc.image);
+            const index = position % overviewServices.length;
+            const tilt = [-3, 2.5, -2, 3, -2.5, 2, -3.5, 2.5][index];
+            return `<button type="button" class="services-moving-card" data-service-index="${index}" data-copy="${copy}" data-title="${escapeAttribute(svcTitle)}" data-intro="${escapeAttribute(shortServiceIntro(svc.intro[lang] || svc.intro.fr))}" data-href="${svcUrl}" style="--service-tilt:${tilt}deg" aria-label="${escapeAttribute(svcTitle)}" aria-current="${copy === 1 && index === 0 ? 'true' : 'false'}" tabindex="${copy === 1 && index === 0 ? '0' : '-1'}"${copy !== 1 ? ' aria-hidden="true"' : ''}><img src="${img.src}"${img.srcset ? ` srcset="${img.srcset}" sizes="(max-width: 799px) 78vw, 24vw"` : ''} alt="" width="${img.width}" height="${img.height}" loading="lazy" decoding="async"><span class="services-moving-card-title">${svcTitle}</span></button>`;
           }).join('')}
+          </div>
         </div>
       </div>
-    </section>
-  `;
+    </div>`;
+  const servicesOverviewContent = `<section class="section section--sand services-landing-section">
+    <div class="container services-landing-intro">
+      <div class="sec-header" data-label="${dict.sections.ourServices}"><h2 class="sec-title">${landing.title}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+      <div class="services-landing-copy"><p>${landing.paragraph1}</p><p>${landing.paragraph2}</p></div>
+    </div>
+    <div class="container">${movingCards}</div>
+    <div class="container services-landing-close"><p>${landing.closing}</p><button type="button" class="btn-gold js-open-quote">${dict.hero.cta}</button></div>
+  </section>`;
+  const serviceWallHero = `<div class="services-photo-wall-layout">
+    <div class="services-photo-wall" data-service-photo-wall role="group" aria-label="${landing.heroTitle}">${serviceWallHtml}</div>
+    <div class="services-photo-wall-copy"><h1>${landing.heroTitle}</h1><p>${landing.heroLine}</p><button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">${dict.hero.cta}</button></div>
+  </div>`;
 
   writeHtml('nos-services', renderPage({
     lang,
@@ -872,8 +912,11 @@ languages.forEach(lang => {
     description: dict.seo.servicesDesc,
     heroImage: site.pages.services.hero,
     heroAlt: site.pages.services.heroAlt[lang] || site.pages.services.heroAlt.fr,
-    heroTitle: dict.sections.ourServices,
+    heroTitle: landing.heroTitle,
     heroSubtitle: dict.hero.subtitle,
+    heroContentHtml: serviceWallHero,
+    heroClass: 'services-photo-wall-hero',
+    hideHeroImage: true,
     activeNav: 'services',
     content: servicesOverviewContent
   }));

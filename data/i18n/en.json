@@ -49,6 +49,14 @@
     "s4Title": "Concierge",
     "pPlaceholderText": "Space reserved for presenting an additional tailored service."
   },
+  "servicesLanding": {
+    "heroTitle": "Our services",
+    "heroLine": "Eight ways to experience Marrakech, always exclusively.",
+    "title": "One place, <em>a thousand</em> ways to celebrate",
+    "paragraph1": "Corporate seminars, weddings, birthdays or wellness weekends: every event deserves a setting of its own. Our villas in Marrakech welcome you exclusively, with a team looking after every detail, from the first conversation to the last toast.",
+    "paragraph2": "Choose one of our packages or create your own. Airport welcome, Moroccan tastings and evening entertainment: <strong>Nadia</strong>, your dedicated event planner, coordinates it all so you can enjoy every moment.",
+    "closing": "Have a project in mind? Tell us what you imagine and we will reply with a tailored proposal."
+  },
   "roomCards": {
     "c5_10": "From 5 to 10 bedrooms",
     "c10_20": "From 10 to 20 bedrooms",

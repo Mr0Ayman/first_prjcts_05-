@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
   <meta name="robots" content="index, follow">
   <title>Servicios para Eventos en Marrakech | Casas de Huéspedes</title>
   <meta name="description" content="Seminarios, bodas, aniversarios, celebraciones familiares y espectáculos exclusivos en villas privatizadas en Marrakech.">
@@ -26,7 +27,7 @@
   <meta name="twitter:image" content="https://marrakechseminairesmaisondhotes.com/img/event-oriental-night-1.webp">
 
   <!-- Preloads -->
-  <link rel="preload" as="image" imagesrcset="/img/event-oriental-night-1-480w.webp 480w, /img/event-oriental-night-1-800w.webp 800w, /img/event-oriental-night-1-1200w.webp 1200w, /img/event-oriental-night-1-1920w.webp 1920w, /img/event-oriental-night-1-2560w.webp 2560w, /img/event-oriental-night-1-3840w.webp 3840w" imagesizes="100vw" fetchpriority="high" href="/img/event-oriental-night-1-1920w.webp">
+  
   <link rel="preload" href="/fonts/playfair-display-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/cormorant-garamond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -1183,7 +1184,7 @@ ul, ol {
 }
 .villa-display { position: relative; }
 .villa-carousel-island-root { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; color: var(--text-primary); }
-.villa-gallery-enhanced .villa-carousel-island-root { position: relative; width: 100vw; height: clamp(480px, 48vw, 520px); margin-left: calc(50% - 50vw); opacity: 1; pointer-events: auto; }
+.villa-gallery-enhanced .villa-carousel-island-root { position: relative; width: 100vw; height: clamp(420px, 48vw, 600px); margin-left: calc(50% - 50vw); opacity: 1; pointer-events: auto; }
 .villa-gallery-enhanced .villa-marquee { display: none; }
 .villa-carousel-island { position: relative; width: 100%; height: 100%; color: var(--text-primary); }
 .villa-carousel-island .circular-carousel { width: 100%; height: 100%; color: var(--text-primary); cursor: grab; }
@@ -1191,10 +1192,10 @@ ul, ol {
 .villa-carousel-island .circular-carousel__inner { background: var(--bg-card); opacity: 1; }
 .villa-carousel-island .circular-carousel:focus-visible { box-shadow: inset 0 0 0 2px var(--border-color-strong); }
 .villa-carousel-island .circular-carousel__shade { opacity: 0 !important; }
-.villa-carousel-island .circular-carousel__frame { box-sizing: border-box; padding: 0; overflow: hidden; border: 1px solid rgba(201,169,110,.6); border-radius: 12px; background: #0a1628; box-shadow: 0 15px 35px rgba(0,0,0,.3); }
+.villa-carousel-island .circular-carousel__frame { box-sizing: border-box; padding: 0; overflow: hidden; border: 1px solid rgba(201,169,110,.6); border-radius: 28px; background: #f5f0e8; box-shadow: 0 15px 35px rgba(0,0,0,.3); }
 .villa-carousel-island .circular-carousel__photo { border: 0; border-radius: 0; filter: none; object-fit: cover; transition: transform .8s ease; }
-.villa-carousel-island .circular-carousel__card::before { position: absolute; z-index: 4; top: 0; left: calc(var(--cc-card-width) / -2); display: flex; width: var(--cc-card-width); height: calc(var(--cc-card-height) / 2); align-items: flex-end; justify-content: center; padding: 40px 20px 30px; background: linear-gradient(rgba(201,169,110,.7), rgba(201,169,110,.7)) center calc(100% - 65px) / 40px 1px no-repeat, linear-gradient(to top, #0a1628 40%, rgba(10,22,40,.9) 80%, transparent 100%); color: #c9a96e; content: attr(data-villa-type); font-family: var(--font-sans), sans-serif; font-size: 12px; letter-spacing: 3px; text-align: center; text-transform: uppercase; pointer-events: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.villa-carousel-island .circular-carousel__card::after { position: absolute; z-index: 4; top: calc(var(--cc-card-height) / 2 - 112px); left: calc(var(--cc-card-width) / -2); width: var(--cc-card-width); padding: 0 20px; color: #fff; content: attr(data-villa-title); font-family: var(--font-serif), serif; font-size: 1.4rem; letter-spacing: 1px; line-height: 1.2; text-align: center; text-transform: uppercase; pointer-events: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.villa-carousel-island .circular-carousel__card::before { position: absolute; z-index: 4; top: 0; left: calc(var(--cc-card-width) / -2); display: flex; width: var(--cc-card-width); height: calc(var(--cc-card-height) / 2); align-items: flex-end; justify-content: center; padding: 0 18px 20px; border-radius: 0 0 27px 27px; background: linear-gradient(var(--gold),var(--gold)) center 24px / 42px 1px no-repeat, #f5f0e8; color: #7a5c24; content: attr(data-villa-type); font-family: var(--font-sans), sans-serif; font-size: 10px; letter-spacing: 1.5px; text-align: center; text-transform: uppercase; pointer-events: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.villa-carousel-island .circular-carousel__card::after { position: absolute; z-index: 4; top: 46px; left: calc(var(--cc-card-width) / -2); width: var(--cc-card-width); padding: 0 20px; color: #0a1628; content: attr(data-villa-title); font-family: var(--font-serif), serif; font-size: clamp(1rem, 2vw, 1.45rem); font-weight: 600; letter-spacing: .4px; line-height: 1.2; text-align: center; text-transform: uppercase; pointer-events: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .villa-carousel-island .circular-carousel__frame > .circular-carousel__inner { display: none; }
 .villa-carousel-island .circular-carousel__card { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .villa-carousel-island .circular-carousel__card.villa-card-active .circular-carousel__frame { border-color: #c9a96e; box-shadow: 0 0 0 4px rgba(201,169,110,.1), 0 25px 50px rgba(0,0,0,.5); }
@@ -1209,18 +1210,18 @@ ul, ol {
 .villa-carousel-dots { position: absolute; z-index: 2; bottom: 12px; left: 50%; display: flex; gap: 8px; transform: translateX(-50%); }
 .villa-carousel-dot { width: 10px; height: 10px; padding: 0; border: 1px solid var(--border-color-strong); border-radius: 50%; background: var(--bg-card); }
 .villa-carousel-dot[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
-.villa-card { appearance: none; flex: 0 0 clamp(260px, 34vw, 420px); padding: 0; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.villa-card { appearance: none; flex: 0 0 clamp(280px, 40vw, 520px); padding: 0; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .villa-card .property-img-wrap, .villa-card .property-body { display: block; }
 .villa-capacity { display: block; margin-top: 6px; color: var(--text-secondary); font-size: 13.5px; }
 .villa-flip-layer { position: fixed; z-index: 120; inset: 0; pointer-events: auto; }
 .villa-flip-position { position: fixed; left: var(--villa-start-left); top: var(--villa-start-top); width: var(--villa-start-width); height: var(--villa-start-height); perspective: 1200px; transition: left .3s ease-in-out, top .3s ease-in-out, width .3s ease-in-out, height .3s ease-in-out; }
-.villa-flip-position.is-expanded { left: 50%; top: 50%; width: min(var(--villa-card-width), calc(100vw - 32px)); height: min(var(--villa-card-height), calc(100dvh - 96px)); transform: translate(-50%, -50%) scale(1.28); }
+.villa-flip-position.is-expanded { left: 50%; top: 50%; width: min(var(--villa-card-width), calc(100vw - 32px)); height: min(var(--villa-card-height), calc(100dvh - 96px)); transform: translate(-50%, -50%) scale(1.12); }
 .villa-tilt-wrap { width: 100%; height: 100%; transform: rotateX(var(--villa-tilt-y, 0deg)) rotateY(var(--villa-tilt-x, 0deg)); transition: transform .18s ease-out; }
 .villa-flip-card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s ease; }
 .villa-flip-card.is-flipped { transform: rotateY(180deg); }
-.villa-flip-face { position: absolute; inset: 0; overflow: hidden; padding: 0; border: 1px solid rgba(201,169,110,.6); border-radius: 12px; background: #0a1628; box-shadow: 0 15px 35px rgba(0,0,0,.3); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.villa-flip-front::before { position: absolute; z-index: 1; inset: 50% 0 0; display: flex; align-items: flex-end; justify-content: center; padding: 40px 20px 30px; background: linear-gradient(rgba(201,169,110,.7), rgba(201,169,110,.7)) center calc(100% - 65px) / 40px 1px no-repeat, linear-gradient(to top, #0a1628 40%, rgba(10,22,40,.9) 80%, transparent 100%); color: #c9a96e; content: attr(data-villa-type); font-family: var(--font-sans), sans-serif; font-size: 12px; letter-spacing: 3px; text-align: center; text-transform: uppercase; pointer-events: none; }
-.villa-flip-front::after { position: absolute; z-index: 1; right: 0; bottom: 96px; left: 0; padding: 0 20px; color: #fff; content: attr(data-villa-title); font-family: var(--font-serif), serif; font-size: 1.4rem; letter-spacing: 1px; line-height: 1.2; text-align: center; text-transform: uppercase; pointer-events: none; }
+.villa-flip-face { position: absolute; inset: 0; overflow: hidden; padding: 0; border: 1px solid rgba(201,169,110,.6); border-radius: 28px; background: #f5f0e8; box-shadow: 0 15px 35px rgba(0,0,0,.3); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.villa-flip-front::before { position: absolute; z-index: 1; inset: 50% 0 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 18px 20px; border-radius: 0 0 27px 27px; background: linear-gradient(var(--gold),var(--gold)) center 24px / 42px 1px no-repeat, #f5f0e8; color: #7a5c24; content: attr(data-villa-type); font-family: var(--font-sans), sans-serif; font-size: 10px; letter-spacing: 1.5px; text-align: center; text-transform: uppercase; pointer-events: none; }
+.villa-flip-front::after { position: absolute; z-index: 1; top: calc(50% + 46px); right: 0; left: 0; padding: 0 20px; color: #0a1628; content: attr(data-villa-title); font-family: var(--font-serif), serif; font-size: clamp(1rem, 2vw, 1.45rem); font-weight: 600; letter-spacing: .4px; line-height: 1.2; text-align: center; text-transform: uppercase; pointer-events: none; }
 .villa-flip-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; }
 .villa-flip-back { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: clamp(20px, 4vw, 42px); background: #0a1628; color: var(--text-primary); text-align: center; transform: rotateY(180deg); }
 .villa-flip-back h3, .villa-flip-back p { margin: 0; color: var(--text-primary); }
@@ -2837,6 +2838,107 @@ body { font-family: var(--font-body); color: var(--text-primary); }
 .demo-response-notice { margin: 8px 0 12px; color: var(--gold-light); font-family: var(--font-sans); font-size: 11px; text-align: center; }
 @media (min-width: 700px) { .home-metrics-grid { grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); } }
 
+html.intro-active { overflow: hidden; }
+html.intro-active .hero--home-reveal { background: #0a1628; }
+html.intro-active .hero--home-reveal .hero-bg-wrapper { clip-path: inset(50%); }
+.home-hero-intro { position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; background: #0a1628; opacity: 0; visibility: hidden; pointer-events: none; }
+html.intro-active .home-hero-intro { opacity: 1; visibility: visible; }
+.home-hero-intro__brand { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.home-hero-intro__brand img { width: 72px; height: 72px; object-fit: contain; }
+.home-hero-intro__brand strong { color: #fff; font-family: var(--font-serif); font-size: clamp(18px,3vw,30px); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.home-hero-intro__cadre { display: grid; min-width: min(340px,84vw); min-height: 62px; place-items: center; padding: .85em 2.3em; border: 1px solid var(--gold); color: var(--gold-light); }
+.home-hero-intro__cadre span { color: var(--gold-light); font-family: var(--font-sans); font-size: clamp(11px,1.2vw,15px); font-weight: 500; letter-spacing: .5em; text-align: center; text-transform: uppercase; }
+html.intro-active :is(.home-hero-intro__brand img,.home-hero-intro__brand strong,.home-hero-intro__cadre span) { opacity: 0; }
+html.intro-active .home-hero-intro__cadre { clip-path: inset(0 100% 0 0); }
+.home-hero-reveal-frame { position: absolute; z-index: 6; border: 1px solid var(--gold); opacity: 0; pointer-events: none; }
+.home-intro-skip { display: none; position: absolute; z-index: 8; bottom: 22px; left: 50%; color: var(--gold-light); font-family: var(--font-sans); font-size: 11px; letter-spacing: .08em; transform: translateX(-50%); }
+html.intro-active .home-intro-skip { display: block; }
+.home-hero-copy { width: 100%; }
+.home-hero-mask, .home-hero-line { display: contents; }
+.hero--home-reveal .hero-content::before { opacity: 1; }
+html.intro-active .home-hero-line, html.intro-active .home-intro-tagline, html.intro-active .home-intro-actions, html.intro-active .home-intro-scroll { opacity: 0; }
+html.intro-active .home-hero-mask { display: block; overflow: hidden; }
+html.intro-active .home-hero-line { display: inline-block; transform: translateY(120%); }
+html.intro-active .home-intro-tagline, html.intro-active .home-intro-actions { transform: translateY(16px); }
+html.intro-active :is(.home-intro-tagline,.home-intro-actions,.home-intro-scroll) { will-change: transform, opacity; }
+html.intro-active .site-header, html.intro-active .top-bar { opacity: 0; }
+@media (max-width: 700px) {
+  .home-hero-intro__brand { flex-direction: column; gap: 12px; text-align: center; }
+  .home-hero-intro__brand strong { font-size: clamp(16px,5vw,22px); letter-spacing: .14em; }
+  .home-hero-intro__cadre { min-width: min(300px,84vw); }
+}
+@media (prefers-reduced-motion: reduce) { .home-intro-skip { display: none; } }
+
+.hero.services-photo-wall-hero { min-height: 78vh; align-items: stretch; background: #0a1628; }
+.hero.services-photo-wall-hero .hero-bg-gradient-only { background: #0a1628; }
+.hero.services-photo-wall-hero .hero-content { display: flex; width: 100%; max-width: none; align-items: center; padding: 34px clamp(20px,3vw,56px); }
+.services-photo-wall-layout { display: grid; width: min(1680px,100%); grid-template-columns: minmax(0,1.55fr) minmax(300px,.8fr); align-items: center; gap: clamp(28px,5vw,80px); margin-inline: auto; }
+.services-photo-wall { display: grid; min-width: 0; gap: 18px; perspective: 1200px; }
+.services-photo-wall-row { height: clamp(130px,15vw,205px); overflow: hidden; mask-image: linear-gradient(to right,#000 72%,transparent 100%); -webkit-mask-image: linear-gradient(to right,#000 72%,transparent 100%); }
+.services-photo-wall-track { display: flex; width: max-content; height: 100%; animation: services-wall-left 140s linear infinite; animation-play-state: paused; }
+.services-photo-wall-track--2 { animation-name: services-wall-right; animation-duration: 165s; }
+.services-photo-wall-track--3 { animation-duration: 190s; }
+.services-photo-wall-track--4 { animation-name: services-wall-right; animation-duration: 210s; }
+.services-photo-wall.is-visible .services-photo-wall-track { animation-play-state: running; }
+.services-photo-wall:hover .services-photo-wall-track, .services-photo-wall:focus-within .services-photo-wall-track { animation-play-state: paused; }
+.services-photo-wall-set { display: flex; height: 100%; align-items: center; gap: 18px; padding-right: 18px; transform: rotateY(10deg); transform-origin: left center; }
+.services-photo-wall-tile { display: block; height: 100%; flex: 0 0 auto; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid rgba(223,192,138,.45); border-radius: 22px; box-shadow: 0 14px 36px rgba(0,0,0,.22); }
+.services-photo-wall-tile:focus-visible { outline: 3px solid var(--gold-light); outline-offset: -4px; }
+.services-photo-wall-tile--1 { aspect-ratio: 4 / 3; }
+.services-photo-wall-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.services-photo-wall-copy { max-width: 460px; color: #fff; }
+.services-photo-wall-copy h1 { margin: 0 0 16px; color: #fff; font-family: var(--font-serif); font-size: clamp(42px,6vw,76px); font-weight: 600; line-height: 1.05; }
+.services-photo-wall-copy p { margin: 0 0 26px; color: #fff; font-family: var(--font-body); font-size: clamp(20px,2.2vw,26px); }
+.services-photo-wall-copy .hero-btn-quote { margin-top: 0; }
+@keyframes services-wall-left { to { transform: translateX(-50%); } }
+@keyframes services-wall-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.services-landing-section { padding-block: clamp(50px,7vw,92px); }
+.services-landing-intro { margin-bottom: clamp(40px,6vw,76px); }
+.services-landing-copy { display: grid; max-width: 920px; gap: 16px; margin: 24px auto 0; color: var(--text-primary); font-family: var(--font-body); font-size: clamp(19px,2vw,23px); line-height: 1.55; }
+.services-landing-copy strong { color: var(--bg-page); font-weight: 600; }
+.services-moving-section { overflow: hidden; }
+.services-moving-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: 34px; align-items: center; }
+.services-moving-copy { position: relative; z-index: 1; transition: opacity .175s ease, transform .175s ease; }
+.services-moving-copy.is-changing { opacity: 0; transform: translateY(8px); }
+.services-moving-title { margin: 12px 0 14px; color: var(--text-primary); font-family: var(--font-serif); font-size: clamp(34px,5vw,58px); line-height: 1.08; }
+.services-moving-intro { max-width: 540px; margin-bottom: 22px; color: var(--text-secondary); font-family: var(--font-body); font-size: clamp(18px,2vw,22px); }
+.services-moving-viewport { position: relative; height: clamp(620px,57vw,855px); min-height: 0; overflow: hidden; outline: none; overscroll-behavior: contain; touch-action: pan-y; }
+.services-moving-viewport:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.services-moving-track { display: flex; min-height: 100%; flex-direction: column; align-items: center; gap: 20px; will-change: transform; transition: transform .8s ease; }
+.services-moving-card { position: relative; flex: 0 0 auto; width: clamp(260px,24vw,360px); aspect-ratio: 4 / 5; padding: 0; overflow: hidden; border: 1px solid rgba(201,169,110,.65); border-radius: 20px; background: var(--bg-surface); opacity: 1; transform: rotate(var(--service-tilt)) scale(.94); transition: transform .8s ease; cursor: pointer; }
+.services-moving-card[data-neighbor="previous"] { transform: rotate(-3deg) scale(.94); }
+.services-moving-card[data-neighbor="next"] { transform: rotate(2.5deg) scale(.94); }
+.services-moving-card[aria-current="true"] { z-index: 1; transform: rotate(0deg) scale(1.06); }
+.services-moving-card:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
+.services-moving-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.services-moving-card-title { position: absolute; right: 0; bottom: 0; left: 0; padding: 42px 18px 18px; background: linear-gradient(transparent,rgba(10,22,40,.88)); color: #fff; font-family: var(--font-serif); font-size: clamp(20px,2vw,28px); text-align: center; }
+.services-landing-close { display: grid; justify-items: center; gap: 18px; margin-top: clamp(42px,6vw,80px); text-align: center; }
+.services-landing-close p { max-width: 760px; color: var(--text-primary); font-family: var(--font-body); font-size: clamp(19px,2vw,23px); }
+@media (min-width: 800px) {
+  .services-moving-layout { grid-template-columns: minmax(0,1fr) minmax(300px,.8fr); gap: clamp(36px,7vw,110px); }
+}
+@media (max-width: 799px) {
+  .hero.services-photo-wall-hero { min-height: 0; }
+  .hero.services-photo-wall-hero .hero-content { padding: 0; }
+  .services-photo-wall-layout { grid-template-columns: 1fr; gap: 0; }
+  .services-photo-wall { height: 46vh; min-height: 320px; gap: 12px; perspective: 900px; }
+  .services-photo-wall-row { height: calc((46vh - 36px) / 4); min-height: 65px; }
+  .services-photo-wall-set { gap: 12px; padding-right: 12px; }
+  .services-photo-wall-tile { border-radius: 16px; }
+  .services-photo-wall-copy { padding: 34px 24px 48px; }
+  .services-photo-wall-copy h1 { font-size: clamp(38px,10vw,56px); }
+  .services-photo-wall-copy p { font-size: 20px; }
+  .services-moving-layout { grid-template-columns: 1fr; }
+  .services-moving-viewport { height: clamp(350px,110vw,430px); min-height: 0; touch-action: pan-x; }
+  .services-moving-track { min-height: 100%; flex-direction: row; align-items: center; justify-content: flex-start; padding-inline: calc((100% - min(78vw,320px)) / 2); }
+  .services-moving-card { width: min(78vw,320px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .services-moving-track, .services-moving-card, .services-moving-copy { transition: none !important; }
+  .services-moving-card { transform: none !important; }
+  .services-photo-wall-track { animation: none !important; transform: none !important; }
+}
+
     /* ==========================================================================
    Animations & UI Enhancement Layer
    Adapted from EasyUI / motion-primitives components for vanilla CSS/JS
@@ -4082,151 +4184,42 @@ html.reveal-ready .villa-track > [data-villa-card].is-revealed {
   </aside>
 
   <!-- Hero Section -->
-  <section class="hero hero--inner" aria-label="Nuestros Servicios">
-    
-    <div class="hero-bg-wrapper">
-      <picture>
-        <source
-          type="image/webp"
-          srcset="/img/event-oriental-night-1-480w.webp 480w, /img/event-oriental-night-1-800w.webp 800w, /img/event-oriental-night-1-1200w.webp 1200w, /img/event-oriental-night-1-1920w.webp 1920w, /img/event-oriental-night-1-2560w.webp 2560w, /img/event-oriental-night-1-3840w.webp 3840w"
-          sizes="100vw">
-        <img src="/img/event-oriental-night-1-1920w.webp"
-             alt="Ambiente nocturno y escenografía de eventos en una casa de huéspedes en Marrakech"
-             class="hero-bg-img"
-             fetchpriority="high"
-             decoding="async"
-             width="1920"
-             height="1080">
-      </picture>
-    </div>
-    <div class="hero-gradient" aria-hidden="true"></div>
-    <div class="hero-grain" aria-hidden="true"></div>
+  <section class="hero hero--inner hero--villa services-photo-wall-hero" aria-label="Nuestros servicios">
+    <div class="hero-bg-gradient-only" aria-hidden="true"></div>
     
     <div class="hero-content">
       
-      <h1 class="hero-title text-effect-title">Nuestros Servicios</h1>
-      
-      <div class="hero-actions">
-        <button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">Pedir presupuesto</button>
-        
-      </div>
-      
+      <div class="services-photo-wall-layout">
+    <div class="services-photo-wall" data-service-photo-wall role="group" aria-label="Nuestros servicios"><div class="services-photo-wall-row"><div class="services-photo-wall-track services-photo-wall-track--1"><div class="services-photo-wall-set"><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/seminaires/" aria-label="Seminarios de Empresa"><img src="/images/services/seminaires-640.webp" alt="Seminarios de Empresa" width="1200" height="800" loading="eager" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/mariages/" aria-label="Bodas Exclusivas"><img src="/images/services/mariages-640.webp" alt="Bodas Exclusivas" width="1200" height="800" loading="eager" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/anniversaires/" aria-label="Cumpleaños y Celebraciones"><img src="/images/services/anniversaires-640.webp" alt="Cumpleaños y Celebraciones" width="1200" height="800" loading="eager" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/team-building/" aria-label="Team Building"><img src="/images/services/team-building-640.webp" alt="Team Building" width="1200" height="800" loading="eager" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/fetes-de-famille/" aria-label="Fiestas Familiares"><img src="/images/services/fetes-de-famille-640.webp" alt="Fiestas Familiares" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/lancements-de-produit/" aria-label="Lanzamientos de Producto"><img src="/images/services/lancements-de-produit-640.webp" alt="Lanzamientos de Producto" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/stages-de-yoga/" aria-label="Retiros de Yoga y Bienestar"><img src="/images/services/stages-de-yoga-640.webp" alt="Retiros de Yoga y Bienestar" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/soirees-et-animations/" aria-label="Veladas y Animaciones"><img src="/images/services/soirees-et-animations-640.webp" alt="Veladas y Animaciones" width="1200" height="800" loading="lazy" decoding="async"></a></div><div class="services-photo-wall-set" aria-hidden="true" inert><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/seminaires/" aria-label="Seminarios de Empresa"><img src="/images/services/seminaires-640.webp" alt="Seminarios de Empresa" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/mariages/" aria-label="Bodas Exclusivas"><img src="/images/services/mariages-640.webp" alt="Bodas Exclusivas" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/anniversaires/" aria-label="Cumpleaños y Celebraciones"><img src="/images/services/anniversaires-640.webp" alt="Cumpleaños y Celebraciones" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/team-building/" aria-label="Team Building"><img src="/images/services/team-building-640.webp" alt="Team Building" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/fetes-de-famille/" aria-label="Fiestas Familiares"><img src="/images/services/fetes-de-famille-640.webp" alt="Fiestas Familiares" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/lancements-de-produit/" aria-label="Lanzamientos de Producto"><img src="/images/services/lancements-de-produit-640.webp" alt="Lanzamientos de Producto" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/stages-de-yoga/" aria-label="Retiros de Yoga y Bienestar"><img src="/images/services/stages-de-yoga-640.webp" alt="Retiros de Yoga y Bienestar" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/soirees-et-animations/" aria-label="Veladas y Animaciones"><img src="/images/services/soirees-et-animations-640.webp" alt="Veladas y Animaciones" width="1200" height="800" loading="lazy" decoding="async"></a></div></div></div><div class="services-photo-wall-row"><div class="services-photo-wall-track services-photo-wall-track--2"><div class="services-photo-wall-set"><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/team-building/" aria-label="Team Building"><img src="/images/services/team-building-640.webp" alt="Team Building" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/fetes-de-famille/" aria-label="Fiestas Familiares"><img src="/images/services/fetes-de-famille-640.webp" alt="Fiestas Familiares" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/lancements-de-produit/" aria-label="Lanzamientos de Producto"><img src="/images/services/lancements-de-produit-640.webp" alt="Lanzamientos de Producto" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/stages-de-yoga/" aria-label="Retiros de Yoga y Bienestar"><img src="/images/services/stages-de-yoga-640.webp" alt="Retiros de Yoga y Bienestar" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/soirees-et-animations/" aria-label="Veladas y Animaciones"><img src="/images/services/soirees-et-animations-640.webp" alt="Veladas y Animaciones" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/seminaires/" aria-label="Seminarios de Empresa"><img src="/images/services/seminaires-640.webp" alt="Seminarios de Empresa" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/mariages/" aria-label="Bodas Exclusivas"><img src="/images/services/mariages-640.webp" alt="Bodas Exclusivas" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/anniversaires/" aria-label="Cumpleaños y Celebraciones"><img src="/images/services/anniversaires-640.webp" alt="Cumpleaños y Celebraciones" width="1200" height="800" loading="lazy" decoding="async"></a></div><div class="services-photo-wall-set" aria-hidden="true" inert><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/team-building/" aria-label="Team Building"><img src="/images/services/team-building-640.webp" alt="Team Building" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/fetes-de-famille/" aria-label="Fiestas Familiares"><img src="/images/services/fetes-de-famille-640.webp" alt="Fiestas Familiares" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/lancements-de-produit/" aria-label="Lanzamientos de Producto"><img src="/images/services/lancements-de-produit-640.webp" alt="Lanzamientos de Producto" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/stages-de-yoga/" aria-label="Retiros de Yoga y Bienestar"><img src="/images/services/stages-de-yoga-640.webp" alt="Retiros de Yoga y Bienestar" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/soirees-et-animations/" aria-label="Veladas y Animaciones"><img src="/images/services/soirees-et-animations-640.webp" alt="Veladas y Animaciones" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/seminaires/" aria-label="Seminarios de Empresa"><img src="/images/services/seminaires-640.webp" alt="Seminarios de Empresa" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/mariages/" aria-label="Bodas Exclusivas"><img src="/images/services/mariages-640.webp" alt="Bodas Exclusivas" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/anniversaires/" aria-label="Cumpleaños y Celebraciones"><img src="/images/services/anniversaires-640.webp" alt="Cumpleaños y Celebraciones" width="1200" height="800" loading="lazy" decoding="async"></a></div></div></div><div class="services-photo-wall-row"><div class="services-photo-wall-track services-photo-wall-track--3"><div class="services-photo-wall-set"><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/stages-de-yoga/" aria-label="Retiros de Yoga y Bienestar"><img src="/images/services/stages-de-yoga-640.webp" alt="Retiros de Yoga y Bienestar" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/soirees-et-animations/" aria-label="Veladas y Animaciones"><img src="/images/services/soirees-et-animations-640.webp" alt="Veladas y Animaciones" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/seminaires/" aria-label="Seminarios de Empresa"><img src="/images/services/seminaires-640.webp" alt="Seminarios de Empresa" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/mariages/" aria-label="Bodas Exclusivas"><img src="/images/services/mariages-640.webp" alt="Bodas Exclusivas" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/anniversaires/" aria-label="Cumpleaños y Celebraciones"><img src="/images/services/anniversaires-640.webp" alt="Cumpleaños y Celebraciones" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/team-building/" aria-label="Team Building"><img src="/images/services/team-building-640.webp" alt="Team Building" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/fetes-de-famille/" aria-label="Fiestas Familiares"><img src="/images/services/fetes-de-famille-640.webp" alt="Fiestas Familiares" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/lancements-de-produit/" aria-label="Lanzamientos de Producto"><img src="/images/services/lancements-de-produit-640.webp" alt="Lanzamientos de Producto" width="1200" height="800" loading="lazy" decoding="async"></a></div><div class="services-photo-wall-set" aria-hidden="true" inert><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/stages-de-yoga/" aria-label="Retiros de Yoga y Bienestar"><img src="/images/services/stages-de-yoga-640.webp" alt="Retiros de Yoga y Bienestar" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/soirees-et-animations/" aria-label="Veladas y Animaciones"><img src="/images/services/soirees-et-animations-640.webp" alt="Veladas y Animaciones" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/seminaires/" aria-label="Seminarios de Empresa"><img src="/images/services/seminaires-640.webp" alt="Seminarios de Empresa" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/mariages/" aria-label="Bodas Exclusivas"><img src="/images/services/mariages-640.webp" alt="Bodas Exclusivas" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/anniversaires/" aria-label="Cumpleaños y Celebraciones"><img src="/images/services/anniversaires-640.webp" alt="Cumpleaños y Celebraciones" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/team-building/" aria-label="Team Building"><img src="/images/services/team-building-640.webp" alt="Team Building" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/fetes-de-famille/" aria-label="Fiestas Familiares"><img src="/images/services/fetes-de-famille-640.webp" alt="Fiestas Familiares" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/lancements-de-produit/" aria-label="Lanzamientos de Producto"><img src="/images/services/lancements-de-produit-640.webp" alt="Lanzamientos de Producto" width="1200" height="800" loading="lazy" decoding="async"></a></div></div></div><div class="services-photo-wall-row"><div class="services-photo-wall-track services-photo-wall-track--4"><div class="services-photo-wall-set"><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/mariages/" aria-label="Bodas Exclusivas"><img src="/images/services/mariages-640.webp" alt="Bodas Exclusivas" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/anniversaires/" aria-label="Cumpleaños y Celebraciones"><img src="/images/services/anniversaires-640.webp" alt="Cumpleaños y Celebraciones" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/team-building/" aria-label="Team Building"><img src="/images/services/team-building-640.webp" alt="Team Building" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/fetes-de-famille/" aria-label="Fiestas Familiares"><img src="/images/services/fetes-de-famille-640.webp" alt="Fiestas Familiares" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/lancements-de-produit/" aria-label="Lanzamientos de Producto"><img src="/images/services/lancements-de-produit-640.webp" alt="Lanzamientos de Producto" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/stages-de-yoga/" aria-label="Retiros de Yoga y Bienestar"><img src="/images/services/stages-de-yoga-640.webp" alt="Retiros de Yoga y Bienestar" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/soirees-et-animations/" aria-label="Veladas y Animaciones"><img src="/images/services/soirees-et-animations-640.webp" alt="Veladas y Animaciones" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/seminaires/" aria-label="Seminarios de Empresa"><img src="/images/services/seminaires-640.webp" alt="Seminarios de Empresa" width="1200" height="800" loading="lazy" decoding="async"></a></div><div class="services-photo-wall-set" aria-hidden="true" inert><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/mariages/" aria-label="Bodas Exclusivas"><img src="/images/services/mariages-640.webp" alt="Bodas Exclusivas" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/anniversaires/" aria-label="Cumpleaños y Celebraciones"><img src="/images/services/anniversaires-640.webp" alt="Cumpleaños y Celebraciones" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/team-building/" aria-label="Team Building"><img src="/images/services/team-building-640.webp" alt="Team Building" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/fetes-de-famille/" aria-label="Fiestas Familiares"><img src="/images/services/fetes-de-famille-640.webp" alt="Fiestas Familiares" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/lancements-de-produit/" aria-label="Lanzamientos de Producto"><img src="/images/services/lancements-de-produit-640.webp" alt="Lanzamientos de Producto" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--2" href="/es/nos-services/stages-de-yoga/" aria-label="Retiros de Yoga y Bienestar"><img src="/images/services/stages-de-yoga-640.webp" alt="Retiros de Yoga y Bienestar" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--0" href="/es/nos-services/soirees-et-animations/" aria-label="Veladas y Animaciones"><img src="/images/services/soirees-et-animations-640.webp" alt="Veladas y Animaciones" width="1200" height="800" loading="lazy" decoding="async"></a><a class="services-photo-wall-tile services-photo-wall-tile--1" href="/es/nos-services/seminaires/" aria-label="Seminarios de Empresa"><img src="/images/services/seminaires-640.webp" alt="Seminarios de Empresa" width="1200" height="800" loading="lazy" decoding="async"></a></div></div></div></div>
+    <div class="services-photo-wall-copy"><h1>Nuestros servicios</h1><p>Ocho maneras de vivir Marrakech, siempre en exclusiva.</p><button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">Pedir presupuesto</button></div>
+  </div>
       
     </div>
   </section>
 
   <!-- Main Content Area -->
   <main id="main-content">
-    
-    <section class="section section--forest">
-      <div class="container">
-        <div class="sec-header">
-          <h2 class="sec-title">Nuestros Servicios</h2>
-          <div class="sec-divider" aria-hidden="true"></div>
+    <section class="section section--sand services-landing-section">
+    <div class="container services-landing-intro">
+      <div class="sec-header" data-label="Nuestros Servicios"><h2 class="sec-title">Un lugar, <em>mil</em> formas de celebrar</h2><div class="sec-divider" aria-hidden="true"></div></div>
+      <div class="services-landing-copy"><p>Seminarios de empresa, bodas, cumpleaños o fines de semana de bienestar: cada evento merece un entorno a su medida. Nuestras villas en Marrakech le reciben en exclusiva, con un equipo atento a cada detalle, desde la primera conversación hasta la última copa.</p><p>Elija una de nuestras propuestas o cree la suya. Recepción en el aeropuerto, degustaciones orientales y animación nocturna: <strong>Nadia</strong>, su organizadora dedicada, coordina cada detalle para que disfrute plenamente del momento.</p></div>
+    </div>
+    <div class="container"><div class="services-moving-section" data-moving-services data-axis="vertical">
+      <div class="services-moving-layout">
+        <div class="services-moving-copy" aria-live="polite" aria-atomic="true">
+          <h3 class="services-moving-title">Seminarios de Empresa</h3>
+          <p class="services-moving-intro">Un seminario exitoso va mucho más allá de una sala y un orden del día. Es la oportunidad de reunir a su equipo en un entorno inspirador, lejos de la rutina, volviendo con mayor energía y cohesión. En Marrakech, entre el…</p>
+          <a class="btn-gold services-moving-link" href="/es/nos-services/seminaires/">Más información</a>
         </div>
-
-        <div class="services-overview-grid">
-          
-              <a href="/es/nos-services/seminaires/" class="service-overview-card" aria-label="Seminarios de Empresa">
-                <div class="service-overview-img-wrap">
-                  <img src="/img/palais-paradis-facade.webp" alt="Seminarios de Empresa - Marrakech Séminaire" loading="lazy" decoding="async" width="800" height="550">
-                </div>
-                <div class="service-overview-body">
-                  <h3 class="service-overview-title">Seminarios de Empresa</h3>
-                  <span class="service-overview-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </div>
-              </a>
-            
-              <a href="/es/nos-services/mariages/" class="service-overview-card" aria-label="Bodas Exclusivas">
-                <div class="service-overview-img-wrap">
-                  <img src="/img/les-lys-magique-entree.webp" alt="Bodas Exclusivas - Marrakech Séminaire" loading="lazy" decoding="async" width="800" height="550">
-                </div>
-                <div class="service-overview-body">
-                  <h3 class="service-overview-title">Bodas Exclusivas</h3>
-                  <span class="service-overview-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </div>
-              </a>
-            
-              <a href="/es/nos-services/anniversaires/" class="service-overview-card" aria-label="Cumpleaños y Celebraciones">
-                <div class="service-overview-img-wrap">
-                  <img src="/img/soiree-berbere-01.webp" alt="Cumpleaños y Celebraciones - Marrakech Séminaire" loading="lazy" decoding="async" width="800" height="550">
-                </div>
-                <div class="service-overview-body">
-                  <h3 class="service-overview-title">Cumpleaños y Celebraciones</h3>
-                  <span class="service-overview-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </div>
-              </a>
-            
-              <a href="/es/nos-services/team-building/" class="service-overview-card" aria-label="Team Building">
-                <div class="service-overview-img-wrap">
-                  <img src="/img/villa-anouar-terrasse.webp" alt="Team Building - Marrakech Séminaire" loading="lazy" decoding="async" width="800" height="550">
-                </div>
-                <div class="service-overview-body">
-                  <h3 class="service-overview-title">Team Building</h3>
-                  <span class="service-overview-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </div>
-              </a>
-            
-              <a href="/es/nos-services/fetes-de-famille/" class="service-overview-card" aria-label="Fiestas Familiares">
-                <div class="service-overview-img-wrap">
-                  <img src="/img/villa-dhorizon-piscine.webp" alt="Fiestas Familiares - Marrakech Séminaire" loading="lazy" decoding="async" width="800" height="550">
-                </div>
-                <div class="service-overview-body">
-                  <h3 class="service-overview-title">Fiestas Familiares</h3>
-                  <span class="service-overview-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </div>
-              </a>
-            
-              <a href="/es/nos-services/lancements-de-produit/" class="service-overview-card" aria-label="Lanzamientos de Producto">
-                <div class="service-overview-img-wrap">
-                  <img src="/img/majestic-luxury-piscine.webp" alt="Lanzamientos de Producto - Marrakech Séminaire" loading="lazy" decoding="async" width="800" height="550">
-                </div>
-                <div class="service-overview-body">
-                  <h3 class="service-overview-title">Lanzamientos de Producto</h3>
-                  <span class="service-overview-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </div>
-              </a>
-            
-              <a href="/es/nos-services/stages-de-yoga/" class="service-overview-card" aria-label="Retiros de Yoga y Bienestar">
-                <div class="service-overview-img-wrap">
-                  <img src="/img/jardin-les-deux-soeurs.webp" alt="Retiros de Yoga y Bienestar - Marrakech Séminaire" loading="lazy" decoding="async" width="800" height="550">
-                </div>
-                <div class="service-overview-body">
-                  <h3 class="service-overview-title">Retiros de Yoga y Bienestar</h3>
-                  <span class="service-overview-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </div>
-              </a>
-            
-              <a href="/es/nos-services/soirees-et-animations/" class="service-overview-card" aria-label="Veladas y Animaciones">
-                <div class="service-overview-img-wrap">
-                  <img src="/img/event-oriental-night-1.webp" alt="Veladas y Animaciones - Marrakech Séminaire" loading="lazy" decoding="async" width="800" height="550">
-                </div>
-                <div class="service-overview-body">
-                  <h3 class="service-overview-title">Veladas y Animaciones</h3>
-                  <span class="service-overview-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                </div>
-              </a>
-            
+        <div class="services-moving-viewport" data-services-viewport tabindex="0" aria-label="Nuestros Servicios">
+          <div class="services-moving-track" data-services-track>
+            <button type="button" class="services-moving-card" data-service-index="0" data-copy="0" data-title="Seminarios de Empresa" data-intro="Un seminario exitoso va mucho más allá de una sala y un orden del día. Es la oportunidad de reunir a su equipo en un entorno inspirador, lejos de la rutina, volviendo con mayor energía y cohesión. En Marrakech, entre el…" data-href="/es/nos-services/seminaires/" style="--service-tilt:-3deg" aria-label="Seminarios de Empresa" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/seminaires-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Seminarios de Empresa</span></button><button type="button" class="services-moving-card" data-service-index="1" data-copy="0" data-title="Bodas Exclusivas" data-intro="Su boda se vive solo una vez. Es la ocasión de reunir a quienes más ama en un lugar a la altura de su historia, con una noche de mil y una noches que todos recordarán. Ya sea que necesite 60 camas o una villa más…" data-href="/es/nos-services/mariages/" style="--service-tilt:2.5deg" aria-label="Bodas Exclusivas" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/mariages-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Bodas Exclusivas</span></button><button type="button" class="services-moving-card" data-service-index="2" data-copy="0" data-title="Cumpleaños y Celebraciones" data-intro="Un cumpleaños es el motivo perfecto para festejar una etapa y momentos especiales. En Marrakech, una villa privada, música, gastronomía oriental y sus seres queridos reunidos son suficientes para convertir esta fecha en…" data-href="/es/nos-services/anniversaires/" style="--service-tilt:-2deg" aria-label="Cumpleaños y Celebraciones" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/anniversaires-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Cumpleaños y Celebraciones</span></button><button type="button" class="services-moving-card" data-service-index="3" data-copy="0" data-title="Team Building" data-intro="Un team building bien diseñado crea vínculos que ninguna reunión de oficina puede sustituir. Es la oportunidad de cohesionar a sus equipos en torno a experiencias compartidas al aire libre y en un marco excepcional,…" data-href="/es/nos-services/team-building/" style="--service-tilt:3deg" aria-label="Team Building" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/team-building-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Team Building</span></button><button type="button" class="services-moving-card" data-service-index="4" data-copy="0" data-title="Fiestas Familiares" data-intro="Reunir a toda la familia bajo el mismo techo es un regalo inestimable. Para una reunión de quince invitados o más, disponemos de la villa adecuada, donde todos, desde los niños hasta los abuelos, encuentran su lugar…" data-href="/es/nos-services/fetes-de-famille/" style="--service-tilt:-2.5deg" aria-label="Fiestas Familiares" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/fetes-de-famille-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Fiestas Familiares</span></button><button type="button" class="services-moving-card" data-service-index="5" data-copy="0" data-title="Lanzamientos de Producto" data-intro="Un lanzamiento de producto solo ocurre una vez: es su oportunidad de causar una primera impresión impactante. Marrakech brinda un escenario memorable para presentar su novedad a clientes, socios y medios, con una…" data-href="/es/nos-services/lancements-de-produit/" style="--service-tilt:2deg" aria-label="Lanzamientos de Producto" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/lancements-de-produit-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Lanzamientos de Producto</span></button><button type="button" class="services-moving-card" data-service-index="6" data-copy="0" data-title="Retiros de Yoga y Bienestar" data-intro="Un retiro de yoga en Marrakech es un paréntesis para respirar, reencontrarse y renovar energías lejos del ruido. En una propiedad tranquila y privada, usted se concentra en la práctica mientras nosotros cuidamos de…" data-href="/es/nos-services/stages-de-yoga/" style="--service-tilt:-3.5deg" aria-label="Retiros de Yoga y Bienestar" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/stages-de-yoga-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Retiros de Yoga y Bienestar</span></button><button type="button" class="services-moving-card" data-service-index="7" data-copy="0" data-title="Veladas y Animaciones" data-intro="Una gran velada se orquesta como un espectáculo inolvidable. DJ en vivo, tragafuegos, grupo folclórico y degustaciones orientales: unimos todos los ingredientes para una noche electrizante en una propiedad privada…" data-href="/es/nos-services/soirees-et-animations/" style="--service-tilt:2.5deg" aria-label="Veladas y Animaciones" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/soirees-et-animations-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Veladas y Animaciones</span></button><button type="button" class="services-moving-card" data-service-index="0" data-copy="1" data-title="Seminarios de Empresa" data-intro="Un seminario exitoso va mucho más allá de una sala y un orden del día. Es la oportunidad de reunir a su equipo en un entorno inspirador, lejos de la rutina, volviendo con mayor energía y cohesión. En Marrakech, entre el…" data-href="/es/nos-services/seminaires/" style="--service-tilt:-3deg" aria-label="Seminarios de Empresa" aria-current="true" tabindex="0"><img src="/images/services/seminaires-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Seminarios de Empresa</span></button><button type="button" class="services-moving-card" data-service-index="1" data-copy="1" data-title="Bodas Exclusivas" data-intro="Su boda se vive solo una vez. Es la ocasión de reunir a quienes más ama en un lugar a la altura de su historia, con una noche de mil y una noches que todos recordarán. Ya sea que necesite 60 camas o una villa más…" data-href="/es/nos-services/mariages/" style="--service-tilt:2.5deg" aria-label="Bodas Exclusivas" aria-current="false" tabindex="-1"><img src="/images/services/mariages-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Bodas Exclusivas</span></button><button type="button" class="services-moving-card" data-service-index="2" data-copy="1" data-title="Cumpleaños y Celebraciones" data-intro="Un cumpleaños es el motivo perfecto para festejar una etapa y momentos especiales. En Marrakech, una villa privada, música, gastronomía oriental y sus seres queridos reunidos son suficientes para convertir esta fecha en…" data-href="/es/nos-services/anniversaires/" style="--service-tilt:-2deg" aria-label="Cumpleaños y Celebraciones" aria-current="false" tabindex="-1"><img src="/images/services/anniversaires-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Cumpleaños y Celebraciones</span></button><button type="button" class="services-moving-card" data-service-index="3" data-copy="1" data-title="Team Building" data-intro="Un team building bien diseñado crea vínculos que ninguna reunión de oficina puede sustituir. Es la oportunidad de cohesionar a sus equipos en torno a experiencias compartidas al aire libre y en un marco excepcional,…" data-href="/es/nos-services/team-building/" style="--service-tilt:3deg" aria-label="Team Building" aria-current="false" tabindex="-1"><img src="/images/services/team-building-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Team Building</span></button><button type="button" class="services-moving-card" data-service-index="4" data-copy="1" data-title="Fiestas Familiares" data-intro="Reunir a toda la familia bajo el mismo techo es un regalo inestimable. Para una reunión de quince invitados o más, disponemos de la villa adecuada, donde todos, desde los niños hasta los abuelos, encuentran su lugar…" data-href="/es/nos-services/fetes-de-famille/" style="--service-tilt:-2.5deg" aria-label="Fiestas Familiares" aria-current="false" tabindex="-1"><img src="/images/services/fetes-de-famille-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Fiestas Familiares</span></button><button type="button" class="services-moving-card" data-service-index="5" data-copy="1" data-title="Lanzamientos de Producto" data-intro="Un lanzamiento de producto solo ocurre una vez: es su oportunidad de causar una primera impresión impactante. Marrakech brinda un escenario memorable para presentar su novedad a clientes, socios y medios, con una…" data-href="/es/nos-services/lancements-de-produit/" style="--service-tilt:2deg" aria-label="Lanzamientos de Producto" aria-current="false" tabindex="-1"><img src="/images/services/lancements-de-produit-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Lanzamientos de Producto</span></button><button type="button" class="services-moving-card" data-service-index="6" data-copy="1" data-title="Retiros de Yoga y Bienestar" data-intro="Un retiro de yoga en Marrakech es un paréntesis para respirar, reencontrarse y renovar energías lejos del ruido. En una propiedad tranquila y privada, usted se concentra en la práctica mientras nosotros cuidamos de…" data-href="/es/nos-services/stages-de-yoga/" style="--service-tilt:-3.5deg" aria-label="Retiros de Yoga y Bienestar" aria-current="false" tabindex="-1"><img src="/images/services/stages-de-yoga-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Retiros de Yoga y Bienestar</span></button><button type="button" class="services-moving-card" data-service-index="7" data-copy="1" data-title="Veladas y Animaciones" data-intro="Una gran velada se orquesta como un espectáculo inolvidable. DJ en vivo, tragafuegos, grupo folclórico y degustaciones orientales: unimos todos los ingredientes para una noche electrizante en una propiedad privada…" data-href="/es/nos-services/soirees-et-animations/" style="--service-tilt:2.5deg" aria-label="Veladas y Animaciones" aria-current="false" tabindex="-1"><img src="/images/services/soirees-et-animations-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Veladas y Animaciones</span></button><button type="button" class="services-moving-card" data-service-index="0" data-copy="2" data-title="Seminarios de Empresa" data-intro="Un seminario exitoso va mucho más allá de una sala y un orden del día. Es la oportunidad de reunir a su equipo en un entorno inspirador, lejos de la rutina, volviendo con mayor energía y cohesión. En Marrakech, entre el…" data-href="/es/nos-services/seminaires/" style="--service-tilt:-3deg" aria-label="Seminarios de Empresa" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/seminaires-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Seminarios de Empresa</span></button><button type="button" class="services-moving-card" data-service-index="1" data-copy="2" data-title="Bodas Exclusivas" data-intro="Su boda se vive solo una vez. Es la ocasión de reunir a quienes más ama en un lugar a la altura de su historia, con una noche de mil y una noches que todos recordarán. Ya sea que necesite 60 camas o una villa más…" data-href="/es/nos-services/mariages/" style="--service-tilt:2.5deg" aria-label="Bodas Exclusivas" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/mariages-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Bodas Exclusivas</span></button><button type="button" class="services-moving-card" data-service-index="2" data-copy="2" data-title="Cumpleaños y Celebraciones" data-intro="Un cumpleaños es el motivo perfecto para festejar una etapa y momentos especiales. En Marrakech, una villa privada, música, gastronomía oriental y sus seres queridos reunidos son suficientes para convertir esta fecha en…" data-href="/es/nos-services/anniversaires/" style="--service-tilt:-2deg" aria-label="Cumpleaños y Celebraciones" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/anniversaires-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Cumpleaños y Celebraciones</span></button><button type="button" class="services-moving-card" data-service-index="3" data-copy="2" data-title="Team Building" data-intro="Un team building bien diseñado crea vínculos que ninguna reunión de oficina puede sustituir. Es la oportunidad de cohesionar a sus equipos en torno a experiencias compartidas al aire libre y en un marco excepcional,…" data-href="/es/nos-services/team-building/" style="--service-tilt:3deg" aria-label="Team Building" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/team-building-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Team Building</span></button><button type="button" class="services-moving-card" data-service-index="4" data-copy="2" data-title="Fiestas Familiares" data-intro="Reunir a toda la familia bajo el mismo techo es un regalo inestimable. Para una reunión de quince invitados o más, disponemos de la villa adecuada, donde todos, desde los niños hasta los abuelos, encuentran su lugar…" data-href="/es/nos-services/fetes-de-famille/" style="--service-tilt:-2.5deg" aria-label="Fiestas Familiares" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/fetes-de-famille-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Fiestas Familiares</span></button><button type="button" class="services-moving-card" data-service-index="5" data-copy="2" data-title="Lanzamientos de Producto" data-intro="Un lanzamiento de producto solo ocurre una vez: es su oportunidad de causar una primera impresión impactante. Marrakech brinda un escenario memorable para presentar su novedad a clientes, socios y medios, con una…" data-href="/es/nos-services/lancements-de-produit/" style="--service-tilt:2deg" aria-label="Lanzamientos de Producto" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/lancements-de-produit-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Lanzamientos de Producto</span></button><button type="button" class="services-moving-card" data-service-index="6" data-copy="2" data-title="Retiros de Yoga y Bienestar" data-intro="Un retiro de yoga en Marrakech es un paréntesis para respirar, reencontrarse y renovar energías lejos del ruido. En una propiedad tranquila y privada, usted se concentra en la práctica mientras nosotros cuidamos de…" data-href="/es/nos-services/stages-de-yoga/" style="--service-tilt:-3.5deg" aria-label="Retiros de Yoga y Bienestar" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/stages-de-yoga-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Retiros de Yoga y Bienestar</span></button><button type="button" class="services-moving-card" data-service-index="7" data-copy="2" data-title="Veladas y Animaciones" data-intro="Una gran velada se orquesta como un espectáculo inolvidable. DJ en vivo, tragafuegos, grupo folclórico y degustaciones orientales: unimos todos los ingredientes para una noche electrizante en una propiedad privada…" data-href="/es/nos-services/soirees-et-animations/" style="--service-tilt:2.5deg" aria-label="Veladas y Animaciones" aria-current="false" tabindex="-1" aria-hidden="true"><img src="/images/services/soirees-et-animations-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="services-moving-card-title">Veladas y Animaciones</span></button>
+          </div>
         </div>
       </div>
-    </section>
-  
+    </div></div>
+    <div class="container services-landing-close"><p>¿Tiene un proyecto en mente? Cuéntenos qué imagina y le responderemos con una propuesta a medida.</p><button type="button" class="btn-gold js-open-quote">Pedir presupuesto</button></div>
+  </section>
   </main>
   <!-- Accessible Quote Request Modal Dialog (Hidden scrollbar clipped by card) -->
   <div id="quote-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" inert>
@@ -4396,6 +4389,7 @@ html.reveal-ready .villa-track > [data-villa-card].is-revealed {
 
   <!-- Scripts -->
   <script src="/js/main.js" defer></script>
+  
   
   
   

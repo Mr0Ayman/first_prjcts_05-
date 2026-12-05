@@ -1049,7 +1049,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 1. Immediately apply to the first title on the page (.hero-title)
   const heroTitle = document.querySelector('.hero-title');
-  if (heroTitle) {
+  if (heroTitle && !document.documentElement.classList.contains('intro-active')) {
     applyTextEffect(heroTitle, 0.1);
     requestAnimationFrame(() => {
       setTimeout(() => heroTitle.classList.add('is-revealed'), 60);
@@ -1130,4 +1130,121 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     quoteObserver.observe(heroQuoteBtn);
   }
+
+  const movingSection = document.querySelector('[data-moving-services]');
+  const movingViewport = movingSection?.querySelector('[data-services-viewport]');
+  const movingTrack = movingSection?.querySelector('[data-services-track]');
+  if (movingSection && movingViewport && movingTrack) {
+    const cards = Array.from(movingTrack.querySelectorAll('.services-moving-card'));
+    const count = cards.filter(card => card.dataset.copy === '1').length;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile = window.matchMedia('(max-width: 799px)');
+    const copy = movingSection.querySelector('.services-moving-copy');
+    const title = movingSection.querySelector('.services-moving-title');
+    const intro = movingSection.querySelector('.services-moving-intro');
+    const link = movingSection.querySelector('.services-moving-link');
+    let active = count;
+    let paused = false;
+    let dragStart = null;
+    let dragMoved = false;
+    let wheelDelta = 0;
+    let wheelLocked = false;
+    let crossfadeTimer;
+    const syncCards = () => cards.forEach(card => {
+      const position = Number(card.dataset.copy) * count + Number(card.dataset.serviceIndex);
+      const relative = position - active;
+      card.dataset.neighbor = relative === -1 ? 'previous' : relative === 1 ? 'next' : '';
+      const selected = relative === 0;
+      card.setAttribute('aria-current', String(selected));
+      card.tabIndex = selected ? 0 : -1;
+    });
+    const setPosition = () => {
+      const indexInSet = active % count;
+      const target = cards.find(card => Number(card.dataset.serviceIndex) === indexInSet && Number(card.dataset.copy) === Math.floor(active / count));
+      if (!target) return;
+      const stride = (mobile.matches ? Math.min(movingViewport.clientWidth * .78, 320) : target.offsetHeight) + 20;
+      const viewportSize = mobile.matches ? movingViewport.clientWidth : movingViewport.clientHeight;
+      const prefix = mobile.matches ? `translateX(${viewportSize / 2 - (active + .5) * stride}px)` : `translateY(${viewportSize / 2 - (active + .5) * stride}px)`;
+      movingTrack.style.transform = prefix;
+    };
+    const updateActive = targetIndex => {
+      active = targetIndex;
+      syncCards();
+      const card = cards.find(item => item.getAttribute('aria-current') === 'true');
+      if (card && title && intro && link) {
+        copy?.classList.add('is-changing');
+        clearTimeout(crossfadeTimer);
+        crossfadeTimer = setTimeout(() => {
+          title.textContent = card.dataset.title || '';
+          intro.textContent = card.dataset.intro || '';
+          link.href = card.dataset.href || '#';
+          copy?.classList.remove('is-changing');
+        }, 175);
+      }
+      setPosition();
+      if (active < count || active >= count * 2) setTimeout(() => {
+        active = active < count ? active + count : active - count;
+        movingTrack.style.transition = 'none';
+        setPosition();
+        requestAnimationFrame(() => { movingTrack.style.transition = ''; });
+        syncCards();
+      }, 820);
+    };
+    const step = delta => updateActive(active + delta);
+    const closestIndex = card => {
+      const base = Number(card.dataset.serviceIndex);
+      return [base, base + count, base + count * 2].sort((a, b) => Math.abs(a - active) - Math.abs(b - active))[0];
+    };
+    setInterval(() => { if (!paused && !reduced.matches) step(1); }, 6500);
+    movingViewport.addEventListener('pointerenter', () => { paused = true; });
+    movingViewport.addEventListener('pointerleave', () => { paused = movingViewport.contains(document.activeElement); });
+    movingViewport.addEventListener('focusin', () => { paused = true; });
+    movingViewport.addEventListener('focusout', event => { if (!movingViewport.contains(event.relatedTarget)) paused = movingViewport.matches(':hover'); });
+    movingViewport.addEventListener('wheel', event => {
+      const delta = mobile.matches && Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY || event.deltaX;
+      if (!delta) return;
+      event.preventDefault();
+      if (wheelLocked) return;
+      wheelDelta += delta;
+      if (Math.abs(wheelDelta) >= 25) {
+        step(wheelDelta > 0 ? 1 : -1);
+        wheelDelta = 0;
+        wheelLocked = true;
+        setTimeout(() => { wheelLocked = false; }, 700);
+      }
+    }, { passive: false });
+    movingViewport.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      dragStart = mobile.matches ? event.clientX : event.clientY;
+      dragMoved = false;
+      paused = true;
+      movingViewport.setPointerCapture?.(event.pointerId);
+    });
+    movingViewport.addEventListener('pointerup', event => {
+      if (dragStart === null) return;
+      const distance = (mobile.matches ? event.clientX : event.clientY) - dragStart;
+      if (Math.abs(distance) > 35) { step(distance < 0 ? 1 : -1); dragMoved = true; }
+      dragStart = null;
+      setTimeout(() => { paused = false; dragMoved = false; }, 700);
+    });
+    movingViewport.addEventListener('pointercancel', () => { dragStart = null; paused = false; });
+    movingViewport.addEventListener('click', event => {
+      const card = event.target.closest('.services-moving-card');
+      if (!card || dragMoved) return;
+      updateActive(closestIndex(card));
+    });
+    movingViewport.addEventListener('keydown', event => {
+      if (['ArrowDown', 'ArrowRight'].includes(event.key)) { event.preventDefault(); step(1); }
+      if (['ArrowUp', 'ArrowLeft'].includes(event.key)) { event.preventDefault(); step(-1); }
+    });
+    mobile.addEventListener?.('change', setPosition);
+    syncCards();
+    setPosition();
+  }
+
+  const servicePhotoWall = document.querySelector('[data-service-photo-wall]');
+  if (servicePhotoWall && 'IntersectionObserver' in window) {
+    const wallObserver = new IntersectionObserver(entries => entries.forEach(entry => servicePhotoWall.classList.toggle('is-visible', entry.isIntersecting)), { threshold: 0 });
+    wallObserver.observe(servicePhotoWall);
+  } else servicePhotoWall?.classList.add('is-visible');
 });

@@ -29,7 +29,7 @@ function VillaCarousel({ villas }) {
   const [expanded, setExpanded] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [cardWidth, setCardWidth] = useState(() => Math.max(240, Math.min(460, window.innerWidth * 0.34)));
+  const [cardWidth, setCardWidth] = useState(() => Math.max(260, Math.min(520, window.innerWidth * 0.4)));
   const items = useMemo(() => villas.length >= 12
     ? villas
     : Array.from({ length: 12 }, (_, index) => ({ ...villas[index % villas.length], ariaHidden: index >= villas.length })), [villas]);
@@ -42,7 +42,7 @@ function VillaCarousel({ villas }) {
   const touchOnly = window.matchMedia?.('(hover: none), (pointer: coarse)').matches;
 
   useEffect(() => {
-    const resize = () => setCardWidth(Math.max(240, Math.min(460, window.innerWidth * 0.34)));
+    const resize = () => setCardWidth(Math.max(260, Math.min(520, window.innerWidth * 0.4)));
     window.addEventListener('resize', resize);
     return () => window.removeEventListener('resize', resize);
   }, []);
@@ -150,7 +150,7 @@ function VillaCarousel({ villas }) {
     '--villa-start-width': `${opened.rect.width}px`,
     '--villa-start-height': `${opened.rect.height}px`,
     '--villa-card-width': `${cardWidth}px`,
-    '--villa-card-height': `${cardWidth * 3 / 2}px`,
+    '--villa-card-height': `${cardWidth / 0.96}px`,
     '--villa-tilt-x': `${tilt.x}deg`,
     '--villa-tilt-y': `${tilt.y}deg`
   } : undefined;
@@ -163,7 +163,7 @@ function VillaCarousel({ villas }) {
         curve={0}
         intro="rise"
         cardWidth={cardWidth}
-        aspectRatio={2 / 3}
+        aspectRatio={0.96}
         gap={28}
         perspective={1600}
         autoplay={opened || pending || hovered ? 'off' : 'drift'}
@@ -174,12 +174,12 @@ function VillaCarousel({ villas }) {
         pauseOnHover
         focusOnClick={false}
         depthFade={0}
-        cornerRadius={12}
+        cornerRadius={28}
         captions={false}
         fadeColor="transparent"
         onChange={changeActive}
         onItemClick={openCard}
-        style={{ color: 'var(--text-primary)', '--cc-card-width': `${cardWidth}px`, '--cc-card-height': `${cardWidth * 3 / 2}px` }}
+        style={{ color: 'var(--text-primary)', '--cc-card-width': `${cardWidth}px`, '--cc-card-height': `${cardWidth / 0.96}px` }}
       />
       <button className="villa-carousel-arrow is-previous" type="button" aria-label={labels.previous} onClick={() => rotate(-1)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>

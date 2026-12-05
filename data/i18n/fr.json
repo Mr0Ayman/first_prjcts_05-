@@ -49,6 +49,14 @@
     "s4Title": "Conciergerie",
     "pPlaceholderText": "Espace réservé à la présentation d'un service sur mesure supplémentaire."
   },
+  "servicesLanding": {
+    "heroTitle": "Nos services",
+    "heroLine": "Huit façons de vivre Marrakech, toujours en exclusivité.",
+    "title": "Un lieu, <em>mille</em> façons de célébrer",
+    "paragraph1": "Séminaire d'entreprise, mariage, anniversaire ou week-end de bien-être : chaque événement mérite un cadre à sa mesure. Nos villas à Marrakech vous accueillent en toute exclusivité, avec une équipe qui veille sur chaque détail, du premier échange au dernier verre.",
+    "paragraph2": "Choisissez l'une de nos formules ou composez la vôtre. Accueil à l'aéroport, dégustations orientales, animations de soirée : <strong>Nadia</strong>, votre organisatrice dédiée, coordonne l'ensemble pour que vous profitiez pleinement de l'instant.",
+    "closing": "Un projet en tête ? Dites-nous ce que vous imaginez : nous vous répondons avec une proposition sur mesure."
+  },
   "roomCards": {
     "c5_10": "De 5 à 10 chambres",
     "c10_20": "De 10 à 20 chambres",
