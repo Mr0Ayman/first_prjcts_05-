@@ -200,6 +200,9 @@ function renderPage({
   const heroPreload = heroImage && !hideHeroImage
     ? `<link rel="preload" as="image" imagesrcset="${heroSrcset}" imagesizes="100vw" fetchpriority="high" href="${heroPreloadHref}">`
     : '';
+  const resolvedHeroAlt = isHomePage
+    ? ({ fr: 'La Koutoubia et les montagnes enneigées de l\'Atlas, à Marrakech', en: 'The Koutoubia and the snow-capped Atlas Mountains in Marrakech', es: 'La Koutoubia y las montañas nevadas del Atlas, en Marrakech' })[lang]
+    : heroAlt;
 
   // JSON-LD LodgingBusiness Schema
   const schemaData = {
@@ -233,7 +236,7 @@ function renderPage({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  ${isHomePage ? `<script>try{if(!sessionStorage.getItem('intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!new URLSearchParams(location.search).has('nointro')){document.documentElement.classList.add('intro-active');setTimeout(()=>{document.documentElement.classList.remove('intro-active');const h=document.querySelector('.hero');h?.getAnimations({subtree:true}).forEach(a=>a.cancel());h?.querySelectorAll('.home-hero-intro,.home-hero-reveal-frame,.home-intro-skip').forEach(e=>e.remove());h?.querySelectorAll('[class*="home-"]').forEach(e=>e.className=e.className.replace(/(?:^|\\s)home-[\\w-]+/g,'').trim());h?.classList.remove('hero--home-reveal');try{sessionStorage.setItem('intro_seen','1')}catch{}},7000)}}catch{}</script>` : ''}
+  ${isHomePage ? `<script>try{if(!sessionStorage.getItem('intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!new URLSearchParams(location.search).has('nointro')){document.documentElement.classList.add('intro-active');setTimeout(()=>{document.documentElement.classList.remove('intro-active');const h=document.querySelector('.hero');h?.getAnimations({subtree:true}).forEach(a=>a.cancel());h?.querySelectorAll('.home-hero-intro,.home-hero-reveal-frame,.home-intro-skip').forEach(e=>e.remove());h?.querySelectorAll('[class*="home-"]').forEach(e=>e.className=e.className.replace(/(?:^|\\s)home-[\\w-]+/g,'').trim());h?.classList.remove('hero--home-reveal');try{sessionStorage.setItem('intro_seen','1')}catch{}},9000)}}catch{}</script>` : ''}
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow'}">
   <title>${safeTitle}</title>
   <meta name="description" content="${safeDesc}">
@@ -449,7 +452,7 @@ function renderPage({
   </aside>
 
   <!-- Hero Section -->
-  <section class="hero${heroContentHtml ? ' hero--inner hero--villa' : heroImage.includes('home') || activeNav === 'home' ? '' : ' hero--inner'}${pageBackground === 'full' ? ' hero--transparent' : ''}${isHomePage ? ' hero--home-reveal' : ''}${heroClass ? ` ${heroClass}` : ''}" aria-label="${heroTitle}">
+  <section class="hero${heroContentHtml ? ' hero--inner hero--villa' : heroImage.includes('home') || activeNav === 'home' ? '' : ' hero--inner'}${pageBackground === 'full' ? ' hero--transparent' : ''}${isHomePage ? ' hero--home hero--home-reveal' : ''}${heroClass ? ` ${heroClass}` : ''}" aria-label="${heroTitle}">
     ${heroImage && !hideHeroImage && !heroImage.includes('gradient') ? `
     <div class="hero-bg-wrapper">
       <picture>
@@ -458,22 +461,23 @@ function renderPage({
           srcset="${heroSrcset}"
           sizes="100vw">
         <img src="${heroPreloadHref}"
-             alt="${heroAlt}"
+             alt="${resolvedHeroAlt}"
              class="hero-bg-img"
              fetchpriority="high"
              decoding="async"
-             width="${villaHeroImage?.width || 1920}"
-             height="${villaHeroImage?.height || 1080}">
+             sizes="100vw"
+             width="${isMarrakechHero ? 1920 : villaHeroImage?.width || 1920}"
+             height="${isMarrakechHero ? 1277 : villaHeroImage?.height || 1080}">
       </picture>
     </div>
     <div class="hero-gradient" aria-hidden="true"></div>
-    <div class="hero-grain" aria-hidden="true"></div>
+    ${isHomePage ? '' : '<div class="hero-grain" aria-hidden="true"></div>'}
     ` : `<div class="hero-bg-gradient-only" aria-hidden="true"></div>`}
-    ${isHomePage ? `<div class="home-hero-intro" aria-hidden="true"><div class="home-hero-intro__brand"><img src="${homeLogoPath}" alt="" width="72" height="72"><strong>Marrakech Séminaire</strong></div><div class="home-hero-intro__cadre"><span>Maison d'Hôtes</span></div></div><div class="home-hero-reveal-frame" aria-hidden="true"></div><span class="home-intro-skip">${({ fr: 'Touchez pour passer', en: 'Tap to skip', es: 'Toca para saltar' })[lang]}</span>` : ''}
+    ${isHomePage ? `<div class="home-hero-intro" aria-hidden="true"><div class="home-hero-intro__brand"><img src="${homeLogoPath}" alt="" width="120" height="120"><div class="home-hero-intro__brand-text"><strong>Marrakech Séminaire</strong><div class="home-hero-intro__cadre"><span>Maison d'Hôtes</span></div></div></div></div><div class="home-hero-reveal-frame" aria-hidden="true"></div><span class="home-intro-skip">${({ fr: 'Touchez pour passer', en: 'Tap to skip', es: 'Toca para saltar' })[lang]}</span>` : ''}
     <div class="hero-content">
       ${isHomePage ? '<div class="home-hero-copy">' : ''}
       ${heroContentHtml || `
-      ${isHomePage ? `<h1 class="hero-title home-intro-title"><span class="home-hero-mask"><span class="home-hero-line">Marrakech Séminaire</span></span> <span class="home-hero-mask"><em class="home-hero-line">Maison d'Hôtes</em></span></h1>` : `<h1 class="hero-title text-effect-title">${heroTitle}</h1>`}
+      ${isHomePage ? `<h1 class="hero-title home-intro-title"><span class="home-hero-mask"><span class="home-hero-line">Marrakech</span></span> <span class="home-hero-mask"><span class="home-hero-line">Séminaire</span></span> <span class="home-hero-mask"><em class="home-hero-line">Maison d'Hôtes</em></span></h1>` : `<h1 class="hero-title text-effect-title">${heroTitle}</h1>`}
       ${heroTagline ? `<span class="hero-tagline${isHomePage ? ' home-intro-tagline' : ''}">${heroTagline}</span>` : ''}
       <div class="hero-actions${isHomePage ? ' home-intro-actions' : ''}">
         <button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">${dict.hero.cta}</button>
@@ -810,7 +814,7 @@ languages.forEach(lang => {
     heroImage: site.pages.home.hero,
     heroAlt: site.pages.home.heroAlt[lang] || site.pages.home.heroAlt.fr,
     heroTitle: dict.hero.title,
-    heroSubtitle: dict.hero.tagline,
+    heroTagline: dict.hero.tagline,
     activeNav: 'home',
     content: homeContent
   }));
@@ -859,7 +863,7 @@ languages.forEach(lang => {
   const activeService = overviewServices[0];
   const landing = dict.servicesLanding;
   const wallOrders = [[0, 1, 2, 3, 4, 5, 6, 7], [3, 4, 5, 6, 7, 0, 1, 2], [6, 7, 0, 1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6, 7, 0]];
-  const serviceWallHtml = wallOrders.map((order, row) => `<div class="services-photo-wall-row"><div class="services-photo-wall-track services-photo-wall-track--${row + 1}">${[0, 1].map(copy => `<div class="services-photo-wall-set"${copy ? ' aria-hidden="true" inert' : ''}>${order.map((index, tile) => {
+  const serviceWallHtml = `<div class="services-photo-wall-inner">${wallOrders.map((order, row) => `<div class="services-photo-wall-row"><div class="services-photo-wall-track services-photo-wall-track--${row + 1}">${[0, 1].map(copy => `<div class="services-photo-wall-set"${copy ? ' aria-hidden="true" inert' : ''}>${order.map((index, tile) => {
     const svc = overviewServices[index];
     const requestedImage = `/images/services/${svc.slug}-640.webp`;
     const hasImage = fs.existsSync(path.join('images', 'services', `${svc.slug}-640.webp`));
@@ -867,7 +871,7 @@ languages.forEach(lang => {
     const name = svc.title[lang] || svc.title.fr;
     const eager = row === 0 && tile < 4 && copy === 0;
     return `<a class="services-photo-wall-tile services-photo-wall-tile--${tile % 3}" href="${urlFor(lang, `nos-services/${svc.slug}`)}" aria-label="${escapeAttribute(name)}"><img src="${img.src}"${img.srcset ? ` srcset="${img.srcset}" sizes="(max-width: 799px) 58vw, 28vw"` : ''} alt="${escapeAttribute(name)}" width="${img.width}" height="${img.height}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></a>`;
-  }).join('')}</div>`).join('')}</div></div>`).join('');
+  }).join('')}</div>`).join('')}</div></div>`).join('')}</div>`;
   const movingCards = `<div class="services-moving-section" data-moving-services data-axis="vertical">
       <div class="services-moving-layout">
         <div class="services-moving-copy" aria-live="polite" aria-atomic="true">

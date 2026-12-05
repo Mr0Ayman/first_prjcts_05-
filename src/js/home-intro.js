@@ -9,15 +9,15 @@
   const finish=skip=>{if(done)return;done=true;if(skip)a.forEach(x=>x.cancel());remove()};
   const skip=()=>finish(true),key=e=>{if(e.key==='Escape'||e.key==='Enter')finish(true)};
   d.addEventListener('pointerdown',skip,true);d.addEventListener('keydown',key,true);
-  play(b.querySelector('img'),[{opacity:0,transform:'scale(.86)'},{opacity:1,transform:'scale(1)'}],800);
-  play(b.querySelector('strong'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],700,300);
+  play(b.querySelector('img'),[{opacity:0,transform:'scale(.86)'},{opacity:1,transform:'scale(1)'}],900);
+  play(b.querySelector('strong'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],800,400);
   play(c,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],900,600,io);
   play(c.querySelector('span'),[{opacity:0},{opacity:1}],400,1500);
   setTimeout(()=>{if(done)return;c.style.borderColor='transparent';const x=h.getBoundingClientRect(),y=c.getBoundingClientRect(),top=y.top-x.top,right=x.right-y.right,bottom=x.bottom-y.bottom,left=y.left-x.left,clip=`inset(${top}px ${right}px ${bottom}px ${left}px)`;
-    if(f){const full={left:0,top:0,width:`${x.width}px`,height:`${x.height}px`};Object.assign(f.style,{left:`${left}px`,top:`${top}px`,width:`${y.width}px`,height:`${y.height}px`});play(f,[{left:`${left}px`,top:`${top}px`,width:`${y.width}px`,height:`${y.height}px`,opacity:1},{...full,opacity:1,offset:.85},{...full,opacity:0}],1300,0,io)}
-    play(w,[{clipPath:clip},{clipPath:'inset(0)'}],1300,0,io);play(i,[{transform:'scale(1.3)'},{transform:'scale(1)'}],3600);play(b,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-14px)'}],600)
+    if(f){const full={left:0,top:0,width:`${x.width}px`,height:`${x.height}px`};Object.assign(f.style,{left:`${left}px`,top:`${top}px`,width:`${y.width}px`,height:`${y.height}px`});play(f,[{left:`${left}px`,top:`${top}px`,width:`${y.width}px`,height:`${y.height}px`,opacity:1},{...full,opacity:1,offset:.85},{...full,opacity:0}],1500,0,io)}
+    play(w,[{clipPath:clip},{clipPath:'inset(0)'}],1500,0,io);play(i,[{transform:'scale(1.3)'},{transform:'scale(1)'}],3600);play(b,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-14px)'}],700)
   },2000);
-  setTimeout(()=>{if(done)return;h.querySelectorAll('.home-hero-line').forEach((e,n)=>play(e,[{opacity:0,transform:'translateY(120%)'},{opacity:1,transform:'translateY(0)'}],1000,n*120));play(h.querySelector('.home-intro-tagline'),[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],800,400);play(h.querySelector('.home-intro-actions'),[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],800,600);play(h.querySelector('.home-intro-scroll'),[{opacity:0},{opacity:1}],500,1000)},2700);
-  setTimeout(()=>{if(!done)d.querySelectorAll('.site-header,.top-bar').forEach(e=>play(e,[{opacity:0},{opacity:1}],700))},3800);
-  setTimeout(()=>finish(false),4500);
+  setTimeout(()=>{if(done)return;h.querySelectorAll('.home-hero-line').forEach((e,n)=>play(e,[{opacity:0,transform:'translateY(120%)'},{opacity:1,transform:'translateY(0)'}],1100,n*140));play(h.querySelector('.home-intro-tagline'),[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],900,520);play(h.querySelector('.home-intro-actions'),[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],900,760);play(h.querySelector('.home-intro-scroll'),[{opacity:0},{opacity:1}],600,1100);play(h.querySelector('.home-intro-skip'),[{opacity:1},{opacity:0}],600,600)},2700);
+  setTimeout(()=>{if(!done)d.querySelectorAll('.site-header,.top-bar').forEach(e=>play(e,[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],800))},4000);
+  setTimeout(()=>finish(false),7500);
 })();
