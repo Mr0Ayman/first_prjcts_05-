@@ -1,6 +1,6 @@
 const loadStyle = name => {
   const href = `/js/villa-islands-next/${name}.css`;
-  if (document.querySelector(`link[href="${href}"]`)) return Promise.resolve();
+  if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -27,14 +27,14 @@ const waitForCarousel = async root => {
 try {
   const gallery = document.querySelector('[data-villa-carousel-island]');
   const display = document.querySelector('[data-villa-display]');
-  const marquee = document.querySelector('[data-villa-marquee]');
+  const fallback = document.querySelector('[data-villa-fallback]');
 
-  if (gallery && display && marquee) {
+  if (gallery && display && fallback) {
     void (async () => {
       let dispose;
       try {
         await loadStyle('circular-carousel');
-        const cards = Array.from(marquee.querySelectorAll('[data-villa-card]:not([aria-hidden="true"])'));
+        const cards = Array.from(fallback.querySelectorAll('[data-villa-card]'));
         const items = cards.map(card => ({
           src: card.querySelector('img')?.currentSrc || card.querySelector('img')?.src,
           alt: card.querySelector('img')?.alt || '',
@@ -44,9 +44,10 @@ try {
         const { mount } = await import('./villa-islands-next/circular-carousel.js');
         dispose = mount(gallery, items);
         if (await waitForCarousel(gallery)) display.classList.add('villa-gallery-enhanced');
-        else dispose?.();
+        else { dispose?.(); display.classList.add('villa-gallery-failed'); }
       } catch (error) {
         dispose?.();
+        display.classList.add('villa-gallery-failed');
         console.error('Villa gallery enhancement unavailable', error);
       }
     })();

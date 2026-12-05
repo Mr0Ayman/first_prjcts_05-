@@ -1,0 +1,376 @@
+diff --git a/scripts/build-static-site.mjs b/scripts/build-static-site.mjs
+index 8e2c599..c524249 100644
+--- a/scripts/build-static-site.mjs
++++ b/scripts/build-static-site.mjs
+@@ -261,6 +261,7 @@ function renderPage({
+ 
+   <!-- Preloads -->
+   ${heroPreload}
++  ${isHomePage ? '<link rel="modulepreload" href="/js/villa-islands-next/circular-carousel.js"><link rel="preload" as="style" href="/js/villa-islands-next/circular-carousel.css">' : ''}
+   <link rel="preload" href="/fonts/playfair-display-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+   <link rel="preload" href="/fonts/cormorant-garamond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+ 
+@@ -274,10 +275,13 @@ function renderPage({
+   <noscript><style>
+     html .section, html .service-page-wrap, html .reveal-on-scroll,
+     html .services-grid > *, html .services-overview-grid > *, html .properties-grid > *, html .album-overview > *,
+-    html .villa-track > [data-villa-card], html .in-view-item, html .masonry-item,
++    html .in-view-item, html .masonry-item,
+     html .text-effect-words .word-inner, html .text-effect-word > span {
+       opacity: 1 !important; transform: none !important; visibility: visible !important; filter: none !important; animation: none !important;
+     }
++    html .villa-display { min-height: 0; }
++    html .villa-carousel-island-root { display: none; }
++    html .villa-fallback { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; padding: 0 clamp(16px, 4vw, 48px); }
+   </style></noscript>
+ 
+   <!-- JSON-LD -->
+@@ -742,16 +746,14 @@ languages.forEach(lang => {
+ 
+       <div class="villa-display" data-villa-display>
+         <div class="villa-carousel-island-root" data-villa-carousel-island aria-label="${dict.sections.ourProperties}"></div>
+-        <div class="villa-marquee" data-villa-marquee>
+-          <div class="villa-track" data-villa-track>
+-            ${site.properties.map((prop, index) => `
+-                    <a href="${urlFor(lang, 'product/' + prop.slug)}" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
+-                <span class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525"></span>
+-                <span class="property-body"><span><span class="property-title">${prop.name}</span><span class="villa-capacity">${prop.capacity}</span></span></span>
+-              </a>
+-            `).join('')}
+-          </div>
+-        </div>
++        <!-- Fallback only: feeds the ring its data, and shows as a plain grid if JS fails -->
++        <nav class="villa-fallback" data-villa-fallback aria-label="${dict.sections.ourProperties}">
++          ${site.properties.map((prop, index) => `
++          <a href="${urlFor(lang, 'product/' + prop.slug)}" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
++            <span class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525"></span>
++            <span class="property-body"><span><span class="property-title">${prop.name}</span><span class="villa-capacity">${prop.capacity}</span></span></span>
++          </a>`).join('')}
++        </nav>
+       </div>
+     </section>
+ 
+diff --git a/src/css/animations.css b/src/css/animations.css
+index 6f40f47..112e22d 100644
+--- a/src/css/animations.css
++++ b/src/css/animations.css
+@@ -436,10 +436,6 @@ html.reveal-ready .in-view-item.is-visible {
+    The existing marquee already works. This adds a smoother hover-speed
+    transition and a more luxurious visual treatment.
+    -------------------------------------------------------------------------- */
+-.villa-marquee {
+-  mask-image: none;
+-  -webkit-mask-image: none;
+-}
+ /* Villa card: more pronounced hover lift */
+ .villa-card {
+   transition: transform 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), box-shadow 0.3s ease;
+@@ -882,8 +878,7 @@ html.reveal-ready .reveal-on-scroll.is-revealed {
+ html.reveal-ready .services-grid > *,
+ html.reveal-ready .services-overview-grid > *,
+ html.reveal-ready .properties-grid > *,
+-html.reveal-ready .album-overview > *,
+-html.reveal-ready .villa-track > [data-villa-card] {
++html.reveal-ready .album-overview > * {
+   opacity: 0;
+   transform: translateY(16px);
+   transition: opacity 0.5s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+@@ -891,8 +886,7 @@ html.reveal-ready .villa-track > [data-villa-card] {
+ html.reveal-ready .services-grid > *.is-revealed,
+ html.reveal-ready .services-overview-grid > *.is-revealed,
+ html.reveal-ready .properties-grid > *.is-revealed,
+-html.reveal-ready .album-overview > *.is-revealed,
+-html.reveal-ready .villa-track > [data-villa-card].is-revealed {
++html.reveal-ready .album-overview > *.is-revealed {
+   opacity: 1;
+   transform: none;
+ }
+diff --git a/src/css/main.css b/src/css/main.css
+index 7795b8e..439802e 100644
+--- a/src/css/main.css
++++ b/src/css/main.css
+@@ -1025,48 +1025,16 @@ ul, ol {
+   overflow: hidden;
+   transition: transform var(--transition-fast), border-color var(--transition-fast);
+ }
+-.section:has(> .villa-marquee),
+-.section[aria-labelledby="properties-title"] {
+-  overflow-x: clip;
+-  padding-left: 0;
+-  padding-right: 0;
+-}
+-.villa-marquee {
+-  width: 100vw;
+-  max-width: none;
+-  margin-inline: calc(50% - 50vw);
+-  margin-left: calc(50% - 50vw);
+-  margin-right: calc(50% - 50vw);
+-  padding: 0;
+-  padding-inline: 0;
+-  overflow-x: auto;
+-  overflow-y: hidden;
+-  overscroll-behavior-x: contain;
+-  scrollbar-width: none;
+-  -ms-overflow-style: none;
+-  touch-action: pan-y;
+-  cursor: grab;
+-  mask-image: none;
+-  -webkit-mask-image: none;
+-}
+-.villa-marquee::-webkit-scrollbar {
+-  display: none;
+-}
+-.villa-marquee.is-dragging {
+-  cursor: grabbing;
+-  user-select: none;
+-}
+-.villa-track {
+-  display: flex;
+-  width: max-content;
+-  gap: 24px;
+-  margin: 0;
+-  padding: 0;
+-}
+-.villa-display { position: relative; }
+-.villa-carousel-island-root { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; color: var(--text-primary); }
+-.villa-gallery-enhanced .villa-carousel-island-root { position: relative; width: 100vw; height: clamp(420px, 48vw, 600px); margin-left: calc(50% - 50vw); opacity: 1; pointer-events: auto; }
+-.villa-gallery-enhanced .villa-marquee { display: none; }
++.section[aria-labelledby="properties-title"] { overflow-x: clip; padding-left: 0; padding-right: 0; }
++/* The ring owns its space from first paint, so nothing jumps or swaps when JS arrives. */
++.villa-display { position: relative; width: 100vw; margin-left: calc(50% - 50vw); min-height: clamp(420px, 48vw, 600px); }
++.villa-carousel-island-root { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .6s ease; pointer-events: none; color: var(--text-primary); }
++.villa-gallery-enhanced .villa-carousel-island-root { opacity: 1; pointer-events: auto; }
++/* Cards stay in the HTML (SEO, no-JS, ring data) but are never shown while the ring is loading. */
++.villa-fallback { display: none; }
++.villa-gallery-failed { min-height: 0; }
++.villa-gallery-failed .villa-carousel-island-root { display: none; }
++.villa-gallery-failed .villa-fallback { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; padding: 0 clamp(16px, 4vw, 48px); }
+ .villa-carousel-island { position: relative; width: 100%; height: 100%; color: var(--text-primary); }
+ .villa-carousel-island .circular-carousel { width: 100%; height: 100%; color: var(--text-primary); cursor: grab; }
+ .villa-carousel-island .circular-carousel[data-dragging] { cursor: grabbing; }
+@@ -2197,9 +2165,6 @@ html.reveal-ready .in-view-item.is-visible {
+   to { opacity: 1; transform: scale(1); filter: blur(0); }
+ }
+ @media (prefers-reduced-motion: reduce) {
+-  .villa-marquee.villa-static { overflow-x: auto; scrollbar-width: none; cursor: grab; }
+-  .villa-marquee.villa-static::-webkit-scrollbar { display: none; }
+-  .villa-marquee.villa-static .villa-track { transform: none !important; will-change: auto; }
+   .text-effect-title, .in-view-item.is-visible { animation: none; opacity: 1; transform: none; filter: none; }
+ }
+ 
+@@ -2261,7 +2226,7 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
+ .mobile-drawer .lang-switcher > .lang-link,
+ .mobile-drawer .lang-switcher > .lang-link.is-active,
+ .mobile-drawer .lang-switcher > .lang-link:hover { color: var(--text-primary); }
+-html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card], .in-view-item, .masonry-item, .text-effect-words .word-inner, .text-effect-word > span) {
++html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .in-view-item, .masonry-item, .text-effect-words .word-inner, .text-effect-word > span) {
+   opacity: 1 !important;
+   transform: none !important;
+   visibility: visible !important;
+diff --git a/src/js/main.js b/src/js/main.js
+index cfff7f7..42d6f59 100644
+--- a/src/js/main.js
++++ b/src/js/main.js
+@@ -19,13 +19,13 @@ document.addEventListener('DOMContentLoaded', () => {
+     }));
+     dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+   });
+-  const revealSelector = '.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card], .in-view-item, .masonry-item';
++  const revealSelector = '.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .in-view-item, .masonry-item';
+   const revealTarget = element => {
+     if (element.matches('.in-view-item, .masonry-item')) element.classList.add('is-visible');
+     else element.classList.add('is-revealed');
+   };
+   const revealChildren = section => {
+-    section.querySelectorAll('.services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card]').forEach(revealTarget);
++    section.querySelectorAll('.services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *').forEach(revealTarget);
+   };
+   if ('IntersectionObserver' in window) {
+     const revealObserver = new IntersectionObserver((entries, observer) => {
+@@ -45,144 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
+     document.querySelectorAll(revealSelector).forEach(revealTarget);
+   }
+ 
+-  const villaMarquee = document.querySelector('[data-villa-marquee]');
+-  const villaTrack = villaMarquee?.querySelector('[data-villa-track]');
+-  const villaCards = villaTrack ? Array.from(villaTrack.querySelectorAll('[data-villa-card]')) : [];
+-  if (villaMarquee && villaTrack && villaCards.length) {
+-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+-
+-    // Duplicate sets for seamless infinite loop in both directions
+-    for (let s = 0; s < 2; s++) {
+-      villaCards.forEach(card => {
+-        const clone = card.cloneNode(true);
+-        clone.setAttribute('aria-hidden', 'true');
+-        clone.inert = true;
+-        villaTrack.appendChild(clone);
+-      });
+-    }
+-
+-    let loopWidth = 0;
+-    const updateLoopWidth = () => {
+-      loopWidth = villaTrack.scrollWidth / 3;
+-    };
+-    updateLoopWidth();
+-
+-    // Start at middle set so user can scroll in either direction immediately
+-    villaMarquee.scrollLeft = loopWidth;
+-
+-    let hover = false;
+-    let isDragging = false;
+-    let dragStartX = 0;
+-    let scrollStartX = 0;
+-    let userInteracting = false;
+-    let resumeTimer = null;
+-    let suppressClick = false;
+-    let isAutoScrolling = false;
+-
+-    const normalSpeed = 28;
+-    const hoverSpeed = normalSpeed * 0.15; // ~15% on hover
+-    let currentSpeed = normalSpeed;
+-    let targetSpeed = normalSpeed;
+-
+-    const pauseInteraction = () => {
+-      userInteracting = true;
+-      if (resumeTimer) clearTimeout(resumeTimer);
+-      resumeTimer = setTimeout(() => {
+-        userInteracting = false;
+-        lastFrame = performance.now();
+-      }, 2000);
+-    };
+-
+-    // User manual scroll detection (touchpad, shift+wheel, inertia)
+-    villaMarquee.addEventListener('scroll', () => {
+-      if (loopWidth > 0) {
+-        if (villaMarquee.scrollLeft >= loopWidth * 2) {
+-          villaMarquee.scrollLeft -= loopWidth;
+-        } else if (villaMarquee.scrollLeft <= 0) {
+-          villaMarquee.scrollLeft += loopWidth;
+-        }
+-      }
+-      if (!isAutoScrolling) {
+-        pauseInteraction();
+-      }
+-    }, { passive: true });
+-
+-    // Hover slowdown
+-    villaMarquee.addEventListener('pointerenter', () => {
+-      hover = true;
+-      targetSpeed = hoverSpeed;
+-    });
+-    villaMarquee.addEventListener('pointerleave', () => {
+-      hover = false;
+-      targetSpeed = normalSpeed;
+-    });
+-
+-    // Mouse / touch drag
+-    villaMarquee.addEventListener('pointerdown', (e) => {
+-      if (e.button !== 0) return;
+-      isDragging = true;
+-      suppressClick = false;
+-      dragStartX = e.clientX;
+-      scrollStartX = villaMarquee.scrollLeft;
+-      pauseInteraction();
+-      villaMarquee.classList.add('is-dragging');
+-      villaMarquee.setPointerCapture(e.pointerId);
+-    });
+-
+-    villaMarquee.addEventListener('pointermove', (e) => {
+-      if (!isDragging) return;
+-      const dx = e.clientX - dragStartX;
+-      if (Math.abs(dx) > 4) {
+-        suppressClick = true;
+-      }
+-      villaMarquee.scrollLeft = scrollStartX - dx;
+-      pauseInteraction();
+-    });
+-
+-    const stopDragging = () => {
+-      if (!isDragging) return;
+-      isDragging = false;
+-      villaMarquee.classList.remove('is-dragging');
+-      pauseInteraction();
+-    };
+-
+-    villaMarquee.addEventListener('pointerup', stopDragging);
+-    villaMarquee.addEventListener('pointercancel', stopDragging);
+-
+-    // Click handler for cards (prevent if dragged)
+-    villaMarquee.addEventListener('click', (e) => {
+-      if (suppressClick) {
+-        e.preventDefault();
+-        e.stopImmediatePropagation();
+-        suppressClick = false;
+-      }
+-    }, true);
+-
+-    // Auto-scroll loop
+-    let lastFrame = performance.now();
+-    const tick = (now) => {
+-      const elapsed = Math.min(now - lastFrame, 48);
+-      lastFrame = now;
+-
+-      currentSpeed += (targetSpeed - currentSpeed) * (1 - Math.exp(-elapsed / 260));
+-
+-      if (!reducedMotion.matches && !userInteracting && !isDragging) {
+-        isAutoScrolling = true;
+-        villaMarquee.scrollLeft += (currentSpeed * elapsed) / 1000;
+-        isAutoScrolling = false;
+-      }
+-
+-      requestAnimationFrame(tick);
+-    };
+-
+-    requestAnimationFrame(tick);
+-
+-    window.addEventListener('resize', () => {
+-      updateLoopWidth();
+-    });
+-
+-  }
+-
+   // 1. Language preference persistence (try/catch protected, NO auto-redirect)
+   try {
+     const currentLang = document.documentElement.lang || 'fr';
+diff --git a/src/js/villa-islands.js b/src/js/villa-islands.js
+index 0e8a9bc..c538ec5 100644
+--- a/src/js/villa-islands.js
++++ b/src/js/villa-islands.js
+@@ -1,6 +1,6 @@
+ const loadStyle = name => {
+   const href = `/js/villa-islands-next/${name}.css`;
+-  if (document.querySelector(`link[href="${href}"]`)) return Promise.resolve();
++  if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) return Promise.resolve();
+   return new Promise((resolve, reject) => {
+     const link = document.createElement('link');
+     link.rel = 'stylesheet';
+@@ -27,14 +27,14 @@ const waitForCarousel = async root => {
+ try {
+   const gallery = document.querySelector('[data-villa-carousel-island]');
+   const display = document.querySelector('[data-villa-display]');
+-  const marquee = document.querySelector('[data-villa-marquee]');
++  const fallback = document.querySelector('[data-villa-fallback]');
+ 
+-  if (gallery && display && marquee) {
++  if (gallery && display && fallback) {
+     void (async () => {
+       let dispose;
+       try {
+         await loadStyle('circular-carousel');
+-        const cards = Array.from(marquee.querySelectorAll('[data-villa-card]:not([aria-hidden="true"])'));
++        const cards = Array.from(fallback.querySelectorAll('[data-villa-card]'));
+         const items = cards.map(card => ({
+           src: card.querySelector('img')?.currentSrc || card.querySelector('img')?.src,
+           alt: card.querySelector('img')?.alt || '',
+@@ -44,9 +44,10 @@ try {
+         const { mount } = await import('./villa-islands-next/circular-carousel.js');
+         dispose = mount(gallery, items);
+         if (await waitForCarousel(gallery)) display.classList.add('villa-gallery-enhanced');
+-        else dispose?.();
++        else { dispose?.(); display.classList.add('villa-gallery-failed'); }
+       } catch (error) {
+         dispose?.();
++        display.classList.add('villa-gallery-failed');
+         console.error('Villa gallery enhancement unavailable', error);
+       }
+     })();

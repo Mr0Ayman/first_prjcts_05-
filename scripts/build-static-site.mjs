@@ -261,6 +261,7 @@ function renderPage({
 
   <!-- Preloads -->
   ${heroPreload}
+  ${isHomePage ? '<link rel="modulepreload" href="/js/villa-islands-next/circular-carousel.js"><link rel="preload" as="style" href="/js/villa-islands-next/circular-carousel.css">' : ''}
   <link rel="preload" href="/fonts/playfair-display-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/cormorant-garamond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -274,10 +275,13 @@ function renderPage({
   <noscript><style>
     html .section, html .service-page-wrap, html .reveal-on-scroll,
     html .services-grid > *, html .services-overview-grid > *, html .properties-grid > *, html .album-overview > *,
-    html .villa-track > [data-villa-card], html .in-view-item, html .masonry-item,
+    html .in-view-item, html .masonry-item,
     html .text-effect-words .word-inner, html .text-effect-word > span {
       opacity: 1 !important; transform: none !important; visibility: visible !important; filter: none !important; animation: none !important;
     }
+    html .villa-display { min-height: 0; }
+    html .villa-carousel-island-root { display: none; }
+    html .villa-fallback { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; padding: 0 clamp(16px, 4vw, 48px); }
   </style></noscript>
 
   <!-- JSON-LD -->
@@ -742,16 +746,14 @@ languages.forEach(lang => {
 
       <div class="villa-display" data-villa-display>
         <div class="villa-carousel-island-root" data-villa-carousel-island aria-label="${dict.sections.ourProperties}"></div>
-        <div class="villa-marquee" data-villa-marquee>
-          <div class="villa-track" data-villa-track>
-            ${site.properties.map((prop, index) => `
-                    <a href="${urlFor(lang, 'product/' + prop.slug)}" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
-                <span class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525"></span>
-                <span class="property-body"><span><span class="property-title">${prop.name}</span><span class="villa-capacity">${prop.capacity}</span></span></span>
-              </a>
-            `).join('')}
-          </div>
-        </div>
+        <!-- Fallback only: feeds the ring its data, and shows as a plain grid if JS fails -->
+        <nav class="villa-fallback" data-villa-fallback aria-label="${dict.sections.ourProperties}">
+          ${site.properties.map((prop, index) => `
+          <a href="${urlFor(lang, 'product/' + prop.slug)}" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
+            <span class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525"></span>
+            <span class="property-body"><span><span class="property-title">${prop.name}</span><span class="villa-capacity">${prop.capacity}</span></span></span>
+          </a>`).join('')}
+        </nav>
       </div>
     </section>
 

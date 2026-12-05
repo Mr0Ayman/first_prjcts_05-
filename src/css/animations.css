@@ -436,10 +436,6 @@ html.reveal-ready .in-view-item.is-visible {
    The existing marquee already works. This adds a smoother hover-speed
    transition and a more luxurious visual treatment.
    -------------------------------------------------------------------------- */
-.villa-marquee {
-  mask-image: none;
-  -webkit-mask-image: none;
-}
 /* Villa card: more pronounced hover lift */
 .villa-card {
   transition: transform 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), box-shadow 0.3s ease;
@@ -882,8 +878,7 @@ html.reveal-ready .reveal-on-scroll.is-revealed {
 html.reveal-ready .services-grid > *,
 html.reveal-ready .services-overview-grid > *,
 html.reveal-ready .properties-grid > *,
-html.reveal-ready .album-overview > *,
-html.reveal-ready .villa-track > [data-villa-card] {
+html.reveal-ready .album-overview > * {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.5s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1), box-shadow 0.25s ease, border-color 0.25s ease;
@@ -891,8 +886,7 @@ html.reveal-ready .villa-track > [data-villa-card] {
 html.reveal-ready .services-grid > *.is-revealed,
 html.reveal-ready .services-overview-grid > *.is-revealed,
 html.reveal-ready .properties-grid > *.is-revealed,
-html.reveal-ready .album-overview > *.is-revealed,
-html.reveal-ready .villa-track > [data-villa-card].is-revealed {
+html.reveal-ready .album-overview > *.is-revealed {
   opacity: 1;
   transform: none;
 }

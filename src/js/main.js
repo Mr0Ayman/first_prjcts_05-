@@ -19,13 +19,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
     dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   });
-  const revealSelector = '.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card], .in-view-item, .masonry-item';
+  const revealSelector = '.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .in-view-item, .masonry-item';
   const revealTarget = element => {
     if (element.matches('.in-view-item, .masonry-item')) element.classList.add('is-visible');
     else element.classList.add('is-revealed');
   };
   const revealChildren = section => {
-    section.querySelectorAll('.services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card]').forEach(revealTarget);
+    section.querySelectorAll('.services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *').forEach(revealTarget);
   };
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -43,144 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   } else {
     document.querySelectorAll(revealSelector).forEach(revealTarget);
-  }
-
-  const villaMarquee = document.querySelector('[data-villa-marquee]');
-  const villaTrack = villaMarquee?.querySelector('[data-villa-track]');
-  const villaCards = villaTrack ? Array.from(villaTrack.querySelectorAll('[data-villa-card]')) : [];
-  if (villaMarquee && villaTrack && villaCards.length) {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    // Duplicate sets for seamless infinite loop in both directions
-    for (let s = 0; s < 2; s++) {
-      villaCards.forEach(card => {
-        const clone = card.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        clone.inert = true;
-        villaTrack.appendChild(clone);
-      });
-    }
-
-    let loopWidth = 0;
-    const updateLoopWidth = () => {
-      loopWidth = villaTrack.scrollWidth / 3;
-    };
-    updateLoopWidth();
-
-    // Start at middle set so user can scroll in either direction immediately
-    villaMarquee.scrollLeft = loopWidth;
-
-    let hover = false;
-    let isDragging = false;
-    let dragStartX = 0;
-    let scrollStartX = 0;
-    let userInteracting = false;
-    let resumeTimer = null;
-    let suppressClick = false;
-    let isAutoScrolling = false;
-
-    const normalSpeed = 28;
-    const hoverSpeed = normalSpeed * 0.15; // ~15% on hover
-    let currentSpeed = normalSpeed;
-    let targetSpeed = normalSpeed;
-
-    const pauseInteraction = () => {
-      userInteracting = true;
-      if (resumeTimer) clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => {
-        userInteracting = false;
-        lastFrame = performance.now();
-      }, 2000);
-    };
-
-    // User manual scroll detection (touchpad, shift+wheel, inertia)
-    villaMarquee.addEventListener('scroll', () => {
-      if (loopWidth > 0) {
-        if (villaMarquee.scrollLeft >= loopWidth * 2) {
-          villaMarquee.scrollLeft -= loopWidth;
-        } else if (villaMarquee.scrollLeft <= 0) {
-          villaMarquee.scrollLeft += loopWidth;
-        }
-      }
-      if (!isAutoScrolling) {
-        pauseInteraction();
-      }
-    }, { passive: true });
-
-    // Hover slowdown
-    villaMarquee.addEventListener('pointerenter', () => {
-      hover = true;
-      targetSpeed = hoverSpeed;
-    });
-    villaMarquee.addEventListener('pointerleave', () => {
-      hover = false;
-      targetSpeed = normalSpeed;
-    });
-
-    // Mouse / touch drag
-    villaMarquee.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      isDragging = true;
-      suppressClick = false;
-      dragStartX = e.clientX;
-      scrollStartX = villaMarquee.scrollLeft;
-      pauseInteraction();
-      villaMarquee.classList.add('is-dragging');
-      villaMarquee.setPointerCapture(e.pointerId);
-    });
-
-    villaMarquee.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 4) {
-        suppressClick = true;
-      }
-      villaMarquee.scrollLeft = scrollStartX - dx;
-      pauseInteraction();
-    });
-
-    const stopDragging = () => {
-      if (!isDragging) return;
-      isDragging = false;
-      villaMarquee.classList.remove('is-dragging');
-      pauseInteraction();
-    };
-
-    villaMarquee.addEventListener('pointerup', stopDragging);
-    villaMarquee.addEventListener('pointercancel', stopDragging);
-
-    // Click handler for cards (prevent if dragged)
-    villaMarquee.addEventListener('click', (e) => {
-      if (suppressClick) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        suppressClick = false;
-      }
-    }, true);
-
-    // Auto-scroll loop
-    let lastFrame = performance.now();
-    const tick = (now) => {
-      const elapsed = Math.min(now - lastFrame, 48);
-      lastFrame = now;
-
-      currentSpeed += (targetSpeed - currentSpeed) * (1 - Math.exp(-elapsed / 260));
-
-      if (!reducedMotion.matches && !userInteracting && !isDragging) {
-        isAutoScrolling = true;
-        villaMarquee.scrollLeft += (currentSpeed * elapsed) / 1000;
-        isAutoScrolling = false;
-      }
-
-      requestAnimationFrame(tick);
-    };
-
-    requestAnimationFrame(tick);
-
-    window.addEventListener('resize', () => {
-      updateLoopWidth();
-    });
-
   }
 
   // 1. Language preference persistence (try/catch protected, NO auto-redirect)

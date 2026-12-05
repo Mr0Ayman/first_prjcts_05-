@@ -28,6 +28,7 @@
 
   <!-- Preloads -->
   <link rel="preload" as="image" imagesrcset="/img/les-lys-magique-entree-480w.webp 480w, /img/les-lys-magique-entree-800w.webp 800w, /img/les-lys-magique-entree-1200w.webp 1200w, /img/les-lys-magique-entree-1920w.webp 1920w, /img/les-lys-magique-entree-2560w.webp 2560w, /img/les-lys-magique-entree-3840w.webp 3840w" imagesizes="100vw" fetchpriority="high" href="/img/les-lys-magique-entree-1920w.webp">
+  
   <link rel="preload" href="/fonts/playfair-display-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/cormorant-garamond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -1144,48 +1145,16 @@ ul, ol {
   overflow: hidden;
   transition: transform var(--transition-fast), border-color var(--transition-fast);
 }
-.section:has(> .villa-marquee),
-.section[aria-labelledby="properties-title"] {
-  overflow-x: clip;
-  padding-left: 0;
-  padding-right: 0;
-}
-.villa-marquee {
-  width: 100vw;
-  max-width: none;
-  margin-inline: calc(50% - 50vw);
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding: 0;
-  padding-inline: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  touch-action: pan-y;
-  cursor: grab;
-  mask-image: none;
-  -webkit-mask-image: none;
-}
-.villa-marquee::-webkit-scrollbar {
-  display: none;
-}
-.villa-marquee.is-dragging {
-  cursor: grabbing;
-  user-select: none;
-}
-.villa-track {
-  display: flex;
-  width: max-content;
-  gap: 24px;
-  margin: 0;
-  padding: 0;
-}
-.villa-display { position: relative; }
-.villa-carousel-island-root { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; color: var(--text-primary); }
-.villa-gallery-enhanced .villa-carousel-island-root { position: relative; width: 100vw; height: clamp(420px, 48vw, 600px); margin-left: calc(50% - 50vw); opacity: 1; pointer-events: auto; }
-.villa-gallery-enhanced .villa-marquee { display: none; }
+.section[aria-labelledby="properties-title"] { overflow-x: clip; padding-left: 0; padding-right: 0; }
+/* The ring owns its space from first paint, so nothing jumps or swaps when JS arrives. */
+.villa-display { position: relative; width: 100vw; margin-left: calc(50% - 50vw); min-height: clamp(420px, 48vw, 600px); }
+.villa-carousel-island-root { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .6s ease; pointer-events: none; color: var(--text-primary); }
+.villa-gallery-enhanced .villa-carousel-island-root { opacity: 1; pointer-events: auto; }
+/* Cards stay in the HTML (SEO, no-JS, ring data) but are never shown while the ring is loading. */
+.villa-fallback { display: none; }
+.villa-gallery-failed { min-height: 0; }
+.villa-gallery-failed .villa-carousel-island-root { display: none; }
+.villa-gallery-failed .villa-fallback { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; padding: 0 clamp(16px, 4vw, 48px); }
 .villa-carousel-island { position: relative; width: 100%; height: 100%; color: var(--text-primary); }
 .villa-carousel-island .circular-carousel { width: 100%; height: 100%; color: var(--text-primary); cursor: grab; }
 .villa-carousel-island .circular-carousel[data-dragging] { cursor: grabbing; }
@@ -2316,9 +2285,6 @@ html.reveal-ready .in-view-item.is-visible {
   to { opacity: 1; transform: scale(1); filter: blur(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .villa-marquee.villa-static { overflow-x: auto; scrollbar-width: none; cursor: grab; }
-  .villa-marquee.villa-static::-webkit-scrollbar { display: none; }
-  .villa-marquee.villa-static .villa-track { transform: none !important; will-change: auto; }
   .text-effect-title, .in-view-item.is-visible { animation: none; opacity: 1; transform: none; filter: none; }
 }
 
@@ -2380,7 +2346,7 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
 .mobile-drawer .lang-switcher > .lang-link,
 .mobile-drawer .lang-switcher > .lang-link.is-active,
 .mobile-drawer .lang-switcher > .lang-link:hover { color: var(--text-primary); }
-html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .villa-track > [data-villa-card], .in-view-item, .masonry-item, .text-effect-words .word-inner, .text-effect-word > span) {
+html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .in-view-item, .masonry-item, .text-effect-words .word-inner, .text-effect-word > span) {
   opacity: 1 !important;
   transform: none !important;
   visibility: visible !important;
@@ -3389,10 +3355,6 @@ html.reveal-ready .in-view-item.is-visible {
    The existing marquee already works. This adds a smoother hover-speed
    transition and a more luxurious visual treatment.
    -------------------------------------------------------------------------- */
-.villa-marquee {
-  mask-image: none;
-  -webkit-mask-image: none;
-}
 /* Villa card: more pronounced hover lift */
 .villa-card {
   transition: transform 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), box-shadow 0.3s ease;
@@ -3835,8 +3797,7 @@ html.reveal-ready .reveal-on-scroll.is-revealed {
 html.reveal-ready .services-grid > *,
 html.reveal-ready .services-overview-grid > *,
 html.reveal-ready .properties-grid > *,
-html.reveal-ready .album-overview > *,
-html.reveal-ready .villa-track > [data-villa-card] {
+html.reveal-ready .album-overview > * {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.5s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1), box-shadow 0.25s ease, border-color 0.25s ease;
@@ -3844,8 +3805,7 @@ html.reveal-ready .villa-track > [data-villa-card] {
 html.reveal-ready .services-grid > *.is-revealed,
 html.reveal-ready .services-overview-grid > *.is-revealed,
 html.reveal-ready .properties-grid > *.is-revealed,
-html.reveal-ready .album-overview > *.is-revealed,
-html.reveal-ready .villa-track > [data-villa-card].is-revealed {
+html.reveal-ready .album-overview > *.is-revealed {
   opacity: 1;
   transform: none;
 }
@@ -3943,10 +3903,13 @@ html.reveal-ready .villa-track > [data-villa-card].is-revealed {
   <noscript><style>
     html .section, html .service-page-wrap, html .reveal-on-scroll,
     html .services-grid > *, html .services-overview-grid > *, html .properties-grid > *, html .album-overview > *,
-    html .villa-track > [data-villa-card], html .in-view-item, html .masonry-item,
+    html .in-view-item, html .masonry-item,
     html .text-effect-words .word-inner, html .text-effect-word > span {
       opacity: 1 !important; transform: none !important; visibility: visible !important; filter: none !important; animation: none !important;
     }
+    html .villa-display { min-height: 0; }
+    html .villa-carousel-island-root { display: none; }
+    html .villa-fallback { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; padding: 0 clamp(16px, 4vw, 48px); }
   </style></noscript>
 
   <!-- JSON-LD -->
