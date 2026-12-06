@@ -911,7 +911,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 1. Immediately apply to the first title on the page (.hero-title)
   const heroTitle = document.querySelector('.hero-title');
-  if (heroTitle && !document.documentElement.classList.contains('intro-active')) {
+  if (heroTitle && !heroTitle.closest('.hero--home') && !document.documentElement.classList.contains('intro-active')) {
     applyTextEffect(heroTitle, 0.1);
     requestAnimationFrame(() => {
       setTimeout(() => heroTitle.classList.add('is-revealed'), 60);
