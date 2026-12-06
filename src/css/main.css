@@ -2226,13 +2226,6 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
 .mobile-drawer .lang-switcher > .lang-link,
 .mobile-drawer .lang-switcher > .lang-link.is-active,
 .mobile-drawer .lang-switcher > .lang-link:hover { color: var(--text-primary); }
-html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .in-view-item, .masonry-item, .text-effect-words .word-inner, .text-effect-word > span) {
-  opacity: 1 !important;
-  transform: none !important;
-  visibility: visible !important;
-  filter: none !important;
-  animation: none !important;
-}
 .mobile-toggle span::before,
 .mobile-toggle span::after { transition: transform .22s ease, top .22s ease, bottom .22s ease; }
 .mobile-toggle[aria-expanded="true"] span { background: transparent; }

@@ -80,7 +80,15 @@ const combinedCss = `${fontsCss}\n${themeCss}\n${mainCss}\n${animationsCss}`;
 
 safeWriteFileSync(path.join(distDir, 'css', 'styles.min.css'), combinedCss);
 if (fs.existsSync('src/js/main.js')) {
-  safeCopyFileSync('src/js/main.js', path.join(distDir, 'js', 'main.js'));
+  await buildIslands({
+    entryPoints: ['src/js/main.js'],
+    bundle: true,
+    minify: true,
+    format: 'iife',
+    target: ['es2020'],
+    outfile: path.join(distDir, 'js', 'main.js'),
+    logLevel: 'warning'
+  });
 }
 if (fs.existsSync('src/js/home-intro.js')) {
   await buildIslands({ entryPoints: ['src/js/home-intro.js'], bundle: true, minify: true, format: 'iife', target: ['es2020'], outfile: path.join(distDir, 'js', 'home-intro.js'), logLevel: 'warning' });
