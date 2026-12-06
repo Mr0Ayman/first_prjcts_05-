@@ -1,11 +1,12 @@
 {
   "name": "marrakech-seminaires-maisondhotes-demo",
-  "version": "2.0.0",
+  "version": "2.4.2",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node scripts/build-static-site.mjs && npx serve dist -l 3000",
     "build": "node scripts/build-static-site.mjs",
+    "check": "npm run build && node scripts/check-site.mjs",
     "serve": "npx serve dist -l 3000",
     "preview": "npx serve dist -l 3000",
     "images": "node scripts/download-and-process-images.mjs",
