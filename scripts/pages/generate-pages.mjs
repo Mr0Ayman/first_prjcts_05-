@@ -914,7 +914,8 @@ languages.forEach(lang => {
     heroTitle: i18n.fr.hero.title,
     heroSubtitle: i18n.fr.hero.subtitle,
     activeNav: 'home',
-    content: `<div class="container section"><p style="text-align:center; color: var(--text-secondary);">Page legacy archivée pour démonstration.</p></div>`
+    content: `<div class="container section"><p style="text-align:center; color: var(--text-secondary);">Page legacy archivée pour démonstration.</p></div>`,
+    singleLocale: true
   }));
 });
 

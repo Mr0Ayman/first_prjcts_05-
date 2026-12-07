@@ -1,13 +1,17 @@
 import fs from 'fs';
 import path from 'path';
-import { build as buildIslands } from 'esbuild';
-import { copyDirSync, safeCopyFileSync, safeWriteFileSync } from './lib/file-ops.mjs';
+import { createHash } from 'node:crypto';
+import { build as buildIslands, transform as transformCss } from 'esbuild';
+import { copyDirSync, safeWriteFileSync } from './lib/file-ops.mjs';
 import { createPageRenderer } from './templates/page-layout.mjs';
 import { generatePages } from './pages/generate-pages.mjs';
 
 // Directories
 const distDir = path.resolve('dist');
 fs.mkdirSync(distDir, { recursive: true });
+for (const optionSlug of ['option-1', 'option-2', 'option-3']) {
+  fs.rmSync(path.join(distDir, optionSlug), { recursive: true, force: true });
+}
 
 // 1. Copy Public & Images Directory to Dist
 copyDirSync('public', distDir);
@@ -34,21 +38,55 @@ await buildIslands({
   assetNames: 'asset-[hash]',
   logLevel: 'warning'
 });
-safeCopyFileSync('src/js/villa-islands.js', path.join(distDir, 'js', 'villa-islands.js'));
-safeCopyFileSync('src/js/events-islands.js', path.join(distDir, 'js', 'events-islands.js'));
 
-const fontsCss = fs.existsSync('public/fonts/fonts.css') ? fs.readFileSync('public/fonts/fonts.css', 'utf8') : '';
 const themeCss = fs.existsSync('src/css/theme.css') ? fs.readFileSync('src/css/theme.css', 'utf8') : '';
 const mainCss = fs.existsSync('src/css/main.css') ? fs.readFileSync('src/css/main.css', 'utf8') : '';
 const animationsCss = fs.existsSync('src/css/animations.css') ? fs.readFileSync('src/css/animations.css', 'utf8') : '';
-const combinedCss = `${fontsCss}\n${themeCss}\n${mainCss}\n${animationsCss}`;
+const { code: combinedCss } = await transformCss(`${themeCss}\n${mainCss}\n${animationsCss}`, {
+  loader: 'css',
+  minify: true
+});
+const cssHash = createHash('sha256').update(combinedCss).digest('hex').slice(0, 8);
+const stylesheetHref = `/css/styles.${cssHash}.css`;
+safeWriteFileSync(path.join(distDir, 'css', path.basename(stylesheetHref)), combinedCss);
 
-safeWriteFileSync(path.join(distDir, 'css', 'styles.min.css'), combinedCss);
-if (fs.existsSync('src/js/main.js')) {
-  safeCopyFileSync('src/js/main.js', path.join(distDir, 'js', 'main.js'));
+async function buildHashedScript(entryPoint, format, external = []) {
+  const entryName = path.basename(entryPoint, path.extname(entryPoint));
+  const { outputFiles } = await buildIslands({
+    entryPoints: [entryPoint],
+    bundle: true,
+    minify: true,
+    format,
+    target: ['es2020'],
+    external,
+    write: false,
+    outfile: path.join(distDir, 'js', `${entryName}.js`),
+    logLevel: 'warning'
+  });
+  const contents = outputFiles[0].contents;
+  const hash = createHash('sha256').update(contents).digest('hex').slice(0, 8);
+  const fileName = `${entryName}.${hash}.js`;
+  safeWriteFileSync(path.join(distDir, 'js', fileName), contents);
+  return `/js/${fileName}`;
 }
+
+const mainScriptSrc = await buildHashedScript('src/js/main.js', 'iife');
+const villaIslandsScriptSrc = await buildHashedScript(
+  'src/js/villa-islands.js',
+  'esm',
+  ['./villa-islands-next/*']
+);
+const eventsIslandsScriptSrc = await buildHashedScript(
+  'src/js/events-islands.js',
+  'esm',
+  ['./villa-islands-next/*']
+);
+
 if (fs.existsSync('src/js/home-intro.js')) {
   await buildIslands({ entryPoints: ['src/js/home-intro.js'], bundle: true, minify: true, format: 'iife', target: ['es2020'], outfile: path.join(distDir, 'js', 'home-intro.js'), logLevel: 'warning' });
+}
+if (fs.existsSync('src/js/title-garden.js')) {
+  await buildIslands({ entryPoints: ['src/js/title-garden.js'], bundle: true, minify: true, format: 'iife', target: ['es2020'], outfile: path.join(distDir, 'js', 'title-garden.js'), logLevel: 'warning' });
 }
 
 // 3. Load Site Data & Translations
@@ -124,6 +162,18 @@ function urlFor(lang, slug = '') {
 }
 
 // Generate Page Wrapper
-const renderPage = createPageRenderer({ fs, site, demo, i18n, getImageInfo, urlFor, servicesData, themeCss, mainCss, animationsCss });
+const renderPage = createPageRenderer({
+  fs,
+  site,
+  demo,
+  i18n,
+  getImageInfo,
+  urlFor,
+  servicesData,
+  stylesheetHref,
+  mainScriptSrc,
+  villaIslandsScriptSrc,
+  eventsIslandsScriptSrc
+});
 
 generatePages({ fs, path, distDir, site, villas, demo, servicesData, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync });
