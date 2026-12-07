@@ -85,6 +85,9 @@ if (fs.existsSync('src/js/main.js')) {
 if (fs.existsSync('src/js/home-intro.js')) {
   await buildIslands({ entryPoints: ['src/js/home-intro.js'], bundle: true, minify: true, format: 'iife', target: ['es2020'], outfile: path.join(distDir, 'js', 'home-intro.js'), logLevel: 'warning' });
 }
+if (fs.existsSync('src/js/title-garden.js')) {
+  await buildIslands({ entryPoints: ['src/js/title-garden.js'], bundle: true, minify: true, format: 'iife', target: ['es2020'], outfile: path.join(distDir, 'js', 'title-garden.js'), logLevel: 'warning' });
+}
 
 // 3. Load Site Data & Translations
 const site = JSON.parse(fs.readFileSync('data/site.json', 'utf8'));
@@ -924,7 +927,8 @@ languages.forEach(lang => {
     heroClass: 'services-photo-wall-hero',
     hideHeroImage: true,
     activeNav: 'services',
-    content: servicesOverviewContent
+    content: servicesOverviewContent,
+    extraScripts: '<script src="/js/title-garden.js" defer></script>'
   }));
 
   // ==========================================

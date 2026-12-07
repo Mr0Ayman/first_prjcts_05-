@@ -2810,3 +2810,10 @@ html.intro-active .site-header, html.intro-active .top-bar { opacity: 0; }
   .services-moving-card { transform: none !important; }
   .services-photo-wall-track { animation: none !important; transform: none !important; }
 }
+
+/* Services roulette: roses growing out of the "Mariages" title */
+.services-moving-copy { position: relative; }
+.services-moving-title { position: relative; z-index: 1; }
+.title-garden { position: absolute; top: -210px; right: -24px; bottom: 0; left: -24px; z-index: 0; width: calc(100% + 48px); height: calc(100% + 210px); pointer-events: none; }
+.title-garden[hidden] { display: none; }
+@media (max-width: 799px) { .services-moving-section { padding-top: 96px; } .title-garden { top: -96px; height: calc(100% + 96px); } }
