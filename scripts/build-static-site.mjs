@@ -1,10 +1,14 @@
 import fs from 'fs';
 import path from 'path';
-import { build as buildIslands } from 'esbuild';
+import { createHash } from 'node:crypto';
+import { build as buildIslands, transform as transformCss } from 'esbuild';
 
 // Directories
 const distDir = path.resolve('dist');
 fs.mkdirSync(distDir, { recursive: true });
+for (const optionSlug of ['option-1', 'option-2', 'option-3']) {
+  fs.rmSync(path.join(distDir, optionSlug), { recursive: true, force: true });
+}
 
 function safeCopyFileSync(src, dest, retries = 10) {
   for (let i = 0; i < retries; i++) {
@@ -69,21 +73,55 @@ await buildIslands({
   assetNames: 'asset-[hash]',
   logLevel: 'warning'
 });
-safeCopyFileSync('src/js/villa-islands.js', path.join(distDir, 'js', 'villa-islands.js'));
-safeCopyFileSync('src/js/events-islands.js', path.join(distDir, 'js', 'events-islands.js'));
 
-const fontsCss = fs.existsSync('public/fonts/fonts.css') ? fs.readFileSync('public/fonts/fonts.css', 'utf8') : '';
 const themeCss = fs.existsSync('src/css/theme.css') ? fs.readFileSync('src/css/theme.css', 'utf8') : '';
 const mainCss = fs.existsSync('src/css/main.css') ? fs.readFileSync('src/css/main.css', 'utf8') : '';
 const animationsCss = fs.existsSync('src/css/animations.css') ? fs.readFileSync('src/css/animations.css', 'utf8') : '';
-const combinedCss = `${fontsCss}\n${themeCss}\n${mainCss}\n${animationsCss}`;
+const { code: combinedCss } = await transformCss(`${themeCss}\n${mainCss}\n${animationsCss}`, {
+  loader: 'css',
+  minify: true
+});
+const cssHash = createHash('sha256').update(combinedCss).digest('hex').slice(0, 8);
+const stylesheetHref = `/css/styles.${cssHash}.css`;
+safeWriteFileSync(path.join(distDir, 'css', path.basename(stylesheetHref)), combinedCss);
 
-safeWriteFileSync(path.join(distDir, 'css', 'styles.min.css'), combinedCss);
-if (fs.existsSync('src/js/main.js')) {
-  safeCopyFileSync('src/js/main.js', path.join(distDir, 'js', 'main.js'));
+async function buildHashedScript(entryPoint, format, external = []) {
+  const entryName = path.basename(entryPoint, path.extname(entryPoint));
+  const { outputFiles } = await buildIslands({
+    entryPoints: [entryPoint],
+    bundle: true,
+    minify: true,
+    format,
+    target: ['es2020'],
+    external,
+    write: false,
+    outfile: path.join(distDir, 'js', `${entryName}.js`),
+    logLevel: 'warning'
+  });
+  const contents = outputFiles[0].contents;
+  const hash = createHash('sha256').update(contents).digest('hex').slice(0, 8);
+  const fileName = `${entryName}.${hash}.js`;
+  safeWriteFileSync(path.join(distDir, 'js', fileName), contents);
+  return `/js/${fileName}`;
 }
+
+const mainScriptSrc = await buildHashedScript('src/js/main.js', 'iife');
+const villaIslandsScriptSrc = await buildHashedScript(
+  'src/js/villa-islands.js',
+  'esm',
+  ['./villa-islands-next/*']
+);
+const eventsIslandsScriptSrc = await buildHashedScript(
+  'src/js/events-islands.js',
+  'esm',
+  ['./villa-islands-next/*']
+);
+
 if (fs.existsSync('src/js/home-intro.js')) {
   await buildIslands({ entryPoints: ['src/js/home-intro.js'], bundle: true, minify: true, format: 'iife', target: ['es2020'], outfile: path.join(distDir, 'js', 'home-intro.js'), logLevel: 'warning' });
+}
+if (fs.existsSync('src/js/title-garden.js')) {
+  await buildIslands({ entryPoints: ['src/js/title-garden.js'], bundle: true, minify: true, format: 'iife', target: ['es2020'], outfile: path.join(distDir, 'js', 'title-garden.js'), logLevel: 'warning' });
 }
 
 // 3. Load Site Data & Translations
@@ -177,10 +215,19 @@ function renderPage({
   heroContentHtml = '',
   noindex = false,
   bodyClass = '',
-  extraScripts = ''
+  extraScripts = '',
+  singleLocale = false
 }) {
   const dict = i18n[lang];
   const canonicalUrl = `https://marrakechseminairesmaisondhotes.com${urlFor(lang, slug)}`;
+  const localeSlug = (targetLang) => singleLocale && targetLang !== lang ? '' : slug;
+  const hreflangAlternates = singleLocale
+    ? `<link rel="alternate" hreflang="${lang}" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="x-default" href="${canonicalUrl}">`
+    : `<link rel="alternate" hreflang="fr" href="https://marrakechseminairesmaisondhotes.com${urlFor('fr', slug)}">
+  <link rel="alternate" hreflang="en" href="https://marrakechseminairesmaisondhotes.com${urlFor('en', slug)}">
+  <link rel="alternate" hreflang="es" href="https://marrakechseminairesmaisondhotes.com${urlFor('es', slug)}">
+  <link rel="alternate" hreflang="x-default" href="https://marrakechseminairesmaisondhotes.com${urlFor('fr', slug)}">`;
   const ogImgUrl = heroImage.startsWith('http') ? heroImage : `https://marrakechseminairesmaisondhotes.com${heroImage}`;
 
   const safeTitle = (title && title.length <= 60) ? title : (title ? title.slice(0, 57).replace(/\s+\S*$/, '') + '...' : "Marrakech Séminaire Maison d'Hôtes");
@@ -236,17 +283,14 @@ function renderPage({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  ${isHomePage ? `<script>try{if(!sessionStorage.getItem('intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!new URLSearchParams(location.search).has('nointro')){document.documentElement.classList.add('intro-active');setTimeout(()=>{document.documentElement.classList.remove('intro-active');const h=document.querySelector('.hero');h?.getAnimations({subtree:true}).forEach(a=>a.cancel());h?.querySelectorAll('.home-hero-intro,.home-hero-reveal-frame,.home-intro-skip').forEach(e=>e.remove());h?.querySelectorAll('[class*="home-"]').forEach(e=>e.className=e.className.replace(/(?:^|\\s)home-[\\w-]+/g,'').trim());h?.classList.remove('hero--home-reveal');try{sessionStorage.setItem('intro_seen','1')}catch{}},9000)}}catch{}</script>` : ''}
+  ${isHomePage ? `<script>try{if(!sessionStorage.getItem('intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!new URLSearchParams(location.search).has('nointro')){document.documentElement.classList.add('intro-active');setTimeout(()=>{document.documentElement.classList.remove('intro-active');const h=document.querySelector('.hero');h?.getAnimations({subtree:true}).forEach(a=>a.cancel());h?.querySelectorAll('.home-hero-intro,.home-hero-reveal-frame,.home-intro-skip').forEach(e=>e.remove());h?.querySelectorAll('[class*="home-"]').forEach(e=>e.className=e.className.replace(/(?:^|\\s)home-[\\w-]+/g,'').trim());h?.classList.remove('hero--home-reveal');try{sessionStorage.setItem('intro_seen','1')}catch{}},9500)}}catch{}</script>` : ''}
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow'}">
   <title>${safeTitle}</title>
   <meta name="description" content="${safeDesc}">
   <link rel="canonical" href="${canonicalUrl}">
 
   <!-- Hreflang Alternates -->
-  <link rel="alternate" hreflang="fr" href="https://marrakechseminairesmaisondhotes.com${urlFor('fr', slug)}">
-  <link rel="alternate" hreflang="en" href="https://marrakechseminairesmaisondhotes.com${urlFor('en', slug)}">
-  <link rel="alternate" hreflang="es" href="https://marrakechseminairesmaisondhotes.com${urlFor('es', slug)}">
-  <link rel="alternate" hreflang="x-default" href="https://marrakechseminairesmaisondhotes.com${urlFor('fr', slug)}">
+  ${hreflangAlternates}
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
@@ -267,11 +311,7 @@ function renderPage({
 
   <!-- Self-Hosted Critical Fonts & Styles -->
   <link rel="stylesheet" href="/fonts/fonts.css">
-  <style>
-    ${themeCss}
-    ${mainCss}
-    ${animationsCss}
-  </style>
+  <link rel="stylesheet" href="${stylesheetHref}">
   <noscript><style>
     html .section, html .service-page-wrap, html .reveal-on-scroll,
     html .services-grid > *, html .services-overview-grid > *, html .properties-grid > *, html .album-overview > *,
@@ -379,9 +419,9 @@ function renderPage({
         <!-- EasyUI Pill Navigation: Language Switcher FR | EN | ES -->
         <div class="lang-switcher" aria-label="${dict.nav.language}" style="--language-index:${lang === 'fr' ? 0 : lang === 'en' ? 1 : 2}">
           <span class="lang-pill-indicator" aria-hidden="true"></span>
-          <a href="${urlFor('fr', slug)}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}" hreflang="fr" ${lang === 'fr' ? 'aria-current="page"' : ''}>FR</a>
-          <a href="${urlFor('en', slug)}" class="lang-link ${lang === 'en' ? 'is-active' : ''}" hreflang="en" ${lang === 'en' ? 'aria-current="page"' : ''}>EN</a>
-          <a href="${urlFor('es', slug)}" class="lang-link ${lang === 'es' ? 'is-active' : ''}" hreflang="es" ${lang === 'es' ? 'aria-current="page"' : ''}>ES</a>
+          <a href="${urlFor('fr', localeSlug('fr'))}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}" hreflang="fr" ${lang === 'fr' ? 'aria-current="page"' : ''}>FR</a>
+          <a href="${urlFor('en', localeSlug('en'))}" class="lang-link ${lang === 'en' ? 'is-active' : ''}" hreflang="en" ${lang === 'en' ? 'aria-current="page"' : ''}>EN</a>
+          <a href="${urlFor('es', localeSlug('es'))}" class="lang-link ${lang === 'es' ? 'is-active' : ''}" hreflang="es" ${lang === 'es' ? 'aria-current="page"' : ''}>ES</a>
         </div>
 
         <!-- Mobile Hamburger -->
@@ -440,9 +480,9 @@ function renderPage({
         <!-- Language Switcher in Mobile Drawer -->
         <div class="lang-switcher" style="justify-content: center; font-size: 14px; --language-index:${lang === 'fr' ? 0 : lang === 'en' ? 1 : 2}">
           <span class="lang-pill-indicator" aria-hidden="true"></span>
-          <a href="${urlFor('fr', slug)}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}">FR</a>
-          <a href="${urlFor('en', slug)}" class="lang-link ${lang === 'en' ? 'is-active' : ''}">EN</a>
-          <a href="${urlFor('es', slug)}" class="lang-link ${lang === 'es' ? 'is-active' : ''}">ES</a>
+          <a href="${urlFor('fr', localeSlug('fr'))}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}">FR</a>
+          <a href="${urlFor('en', localeSlug('en'))}" class="lang-link ${lang === 'en' ? 'is-active' : ''}">EN</a>
+          <a href="${urlFor('es', localeSlug('es'))}" class="lang-link ${lang === 'es' ? 'is-active' : ''}">ES</a>
         </div>
 
         <a href="tel:+212619918223" class="btn-ghost glass glass--pill" style="width: 100%;">
@@ -644,10 +684,10 @@ function renderPage({
   </aside>
 
   <!-- Scripts -->
-  <script src="/js/main.js" defer></script>
+  <script src="${mainScriptSrc}" defer></script>
   ${isHomePage ? '<script src="/js/home-intro.js" defer></script>' : ''}
-  ${isHomePage ? '<script type="module" src="/js/villa-islands.js"></script>' : ''}
-  ${activeNav === 'events' ? '<script type="module" src="/js/events-islands.js"></script>' : ''}
+  ${isHomePage ? `<script type="module" src="${villaIslandsScriptSrc}"></script>` : ''}
+  ${activeNav === 'events' ? `<script type="module" src="${eventsIslandsScriptSrc}"></script>` : ''}
   ${extraScripts}
 </body>
 </html>`;
@@ -924,7 +964,8 @@ languages.forEach(lang => {
     heroClass: 'services-photo-wall-hero',
     hideHeroImage: true,
     activeNav: 'services',
-    content: servicesOverviewContent
+    content: servicesOverviewContent,
+    extraScripts: '<script src="/js/title-garden.js" defer></script>'
   }));
 
   // ==========================================
@@ -1568,7 +1609,8 @@ languages.forEach(lang => {
     heroTitle: i18n.fr.hero.title,
     heroSubtitle: i18n.fr.hero.subtitle,
     activeNav: 'home',
-    content: `<div class="container section"><p style="text-align:center; color: var(--text-secondary);">Page legacy archivée pour démonstration.</p></div>`
+    content: `<div class="container section"><p style="text-align:center; color: var(--text-secondary);">Page legacy archivée pour démonstration.</p></div>`,
+    singleLocale: true
   }));
 });
 

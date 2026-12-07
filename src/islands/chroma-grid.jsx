@@ -1,7 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import { ChromaGrid } from '../../docs/reactbits/ChromaGrid/ChromaGrid.jsx';
+import { ChromaGrid } from '../vendor/reactbits/ChromaGrid/ChromaGrid.jsx';
 
 function ChromaGridIsland({ items, onItemClick, columns, aspectRatio, reveal }) {
   // Wrap items to intercept clicks — ChromaGrid uses <a> for items with url,
