@@ -2574,18 +2574,29 @@ liquid-glass.site-glass-fallback:not(.site-header):not(:defined) { display: cont
   color: var(--text-primary);
   background: var(--gold); color: var(--bg-page);
 }
+.mobile-drawer .lang-switcher > .lang-link,
+.mobile-drawer .lang-switcher > .lang-link.is-active,
+.mobile-drawer .lang-switcher > .lang-link:hover { color: var(--text-primary); }
+.mobile-toggle span::before,
+.mobile-toggle span::after { transition: transform .22s ease, top .22s ease, bottom .22s ease; }
+.mobile-toggle[aria-expanded="true"] span { background: transparent; }
+.mobile-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+.mobile-toggle[aria-expanded="true"] span::after { bottom: 0; transform: rotate(-45deg); }
+.dropdown-menu {
+  z-index: 10003;
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+}
 html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-grid > *, .services-overview-grid > *, .properties-grid > *, .album-overview > *, .in-view-item, .masonry-item, .text-effect-words .word-inner, .text-effect-word > span) {
   opacity: 1 !important;
   transform: none !important;
   visibility: visible !important;
   filter: none !important;
   animation: none !important;
-}
-
-
-.mobile-toggle[aria-expanded="true"] span {
-  background: transparent;
-  background: transparent;
 }
 
 .mobile-toggle[aria-expanded="true"] span::before {
