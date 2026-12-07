@@ -215,10 +215,19 @@ function renderPage({
   heroContentHtml = '',
   noindex = false,
   bodyClass = '',
-  extraScripts = ''
+  extraScripts = '',
+  singleLocale = false
 }) {
   const dict = i18n[lang];
   const canonicalUrl = `https://marrakechseminairesmaisondhotes.com${urlFor(lang, slug)}`;
+  const localeSlug = (targetLang) => singleLocale && targetLang !== lang ? '' : slug;
+  const hreflangAlternates = singleLocale
+    ? `<link rel="alternate" hreflang="${lang}" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="x-default" href="${canonicalUrl}">`
+    : `<link rel="alternate" hreflang="fr" href="https://marrakechseminairesmaisondhotes.com${urlFor('fr', slug)}">
+  <link rel="alternate" hreflang="en" href="https://marrakechseminairesmaisondhotes.com${urlFor('en', slug)}">
+  <link rel="alternate" hreflang="es" href="https://marrakechseminairesmaisondhotes.com${urlFor('es', slug)}">
+  <link rel="alternate" hreflang="x-default" href="https://marrakechseminairesmaisondhotes.com${urlFor('fr', slug)}">`;
   const ogImgUrl = heroImage.startsWith('http') ? heroImage : `https://marrakechseminairesmaisondhotes.com${heroImage}`;
 
   const safeTitle = (title && title.length <= 60) ? title : (title ? title.slice(0, 57).replace(/\s+\S*$/, '') + '...' : "Marrakech Séminaire Maison d'Hôtes");
@@ -281,10 +290,7 @@ function renderPage({
   <link rel="canonical" href="${canonicalUrl}">
 
   <!-- Hreflang Alternates -->
-  <link rel="alternate" hreflang="fr" href="https://marrakechseminairesmaisondhotes.com${urlFor('fr', slug)}">
-  <link rel="alternate" hreflang="en" href="https://marrakechseminairesmaisondhotes.com${urlFor('en', slug)}">
-  <link rel="alternate" hreflang="es" href="https://marrakechseminairesmaisondhotes.com${urlFor('es', slug)}">
-  <link rel="alternate" hreflang="x-default" href="https://marrakechseminairesmaisondhotes.com${urlFor('fr', slug)}">
+  ${hreflangAlternates}
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
@@ -413,9 +419,9 @@ function renderPage({
         <!-- EasyUI Pill Navigation: Language Switcher FR | EN | ES -->
         <div class="lang-switcher" aria-label="${dict.nav.language}" style="--language-index:${lang === 'fr' ? 0 : lang === 'en' ? 1 : 2}">
           <span class="lang-pill-indicator" aria-hidden="true"></span>
-          <a href="${urlFor('fr', slug)}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}" hreflang="fr" ${lang === 'fr' ? 'aria-current="page"' : ''}>FR</a>
-          <a href="${urlFor('en', slug)}" class="lang-link ${lang === 'en' ? 'is-active' : ''}" hreflang="en" ${lang === 'en' ? 'aria-current="page"' : ''}>EN</a>
-          <a href="${urlFor('es', slug)}" class="lang-link ${lang === 'es' ? 'is-active' : ''}" hreflang="es" ${lang === 'es' ? 'aria-current="page"' : ''}>ES</a>
+          <a href="${urlFor('fr', localeSlug('fr'))}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}" hreflang="fr" ${lang === 'fr' ? 'aria-current="page"' : ''}>FR</a>
+          <a href="${urlFor('en', localeSlug('en'))}" class="lang-link ${lang === 'en' ? 'is-active' : ''}" hreflang="en" ${lang === 'en' ? 'aria-current="page"' : ''}>EN</a>
+          <a href="${urlFor('es', localeSlug('es'))}" class="lang-link ${lang === 'es' ? 'is-active' : ''}" hreflang="es" ${lang === 'es' ? 'aria-current="page"' : ''}>ES</a>
         </div>
 
         <!-- Mobile Hamburger -->
@@ -474,9 +480,9 @@ function renderPage({
         <!-- Language Switcher in Mobile Drawer -->
         <div class="lang-switcher" style="justify-content: center; font-size: 14px; --language-index:${lang === 'fr' ? 0 : lang === 'en' ? 1 : 2}">
           <span class="lang-pill-indicator" aria-hidden="true"></span>
-          <a href="${urlFor('fr', slug)}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}">FR</a>
-          <a href="${urlFor('en', slug)}" class="lang-link ${lang === 'en' ? 'is-active' : ''}">EN</a>
-          <a href="${urlFor('es', slug)}" class="lang-link ${lang === 'es' ? 'is-active' : ''}">ES</a>
+          <a href="${urlFor('fr', localeSlug('fr'))}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}">FR</a>
+          <a href="${urlFor('en', localeSlug('en'))}" class="lang-link ${lang === 'en' ? 'is-active' : ''}">EN</a>
+          <a href="${urlFor('es', localeSlug('es'))}" class="lang-link ${lang === 'es' ? 'is-active' : ''}">ES</a>
         </div>
 
         <a href="tel:+212619918223" class="btn-ghost glass glass--pill" style="width: 100%;">
@@ -1585,6 +1591,27 @@ languages.forEach(lang => {
     noindex: true,
     bodyClass: 'page-brochure'
   }), false);
+});
+
+// --------------------------------------------------------------------------
+// Legacy Option 1, 2, 3 Pages (Preserved & Untouched)
+// --------------------------------------------------------------------------
+['option-1', 'option-2', 'option-3'].forEach(opt => {
+  const optDir = path.join(distDir, opt);
+  fs.mkdirSync(optDir, { recursive: true });
+  fs.writeFileSync(path.join(optDir, 'index.html'), renderPage({
+    lang: 'fr',
+    slug: opt,
+    title: `Direction de Design : ${opt.toUpperCase()} | Marrakech Séminaire`,
+    description: "Démonstration client 2026 : choix de direction de style pour la refonte de Marrakech Séminaire Maisons d'Hôtes.",
+    heroImage: site.pages.home.hero,
+    heroAlt: "Marrakech Séminaire",
+    heroTitle: i18n.fr.hero.title,
+    heroSubtitle: i18n.fr.hero.subtitle,
+    activeNav: 'home',
+    content: `<div class="container section"><p style="text-align:center; color: var(--text-secondary);">Page legacy archivée pour démonstration.</p></div>`,
+    singleLocale: true
+  }));
 });
 
 // --------------------------------------------------------------------------
