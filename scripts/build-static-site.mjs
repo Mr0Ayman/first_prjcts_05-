@@ -6,6 +6,9 @@ import { build as buildIslands, transform as transformCss } from 'esbuild';
 // Directories
 const distDir = path.resolve('dist');
 fs.mkdirSync(distDir, { recursive: true });
+for (const optionSlug of ['option-1', 'option-2', 'option-3']) {
+  fs.rmSync(path.join(distDir, optionSlug), { recursive: true, force: true });
+}
 
 function safeCopyFileSync(src, dest, retries = 10) {
   for (let i = 0; i < retries; i++) {
@@ -1582,26 +1585,6 @@ languages.forEach(lang => {
     noindex: true,
     bodyClass: 'page-brochure'
   }), false);
-});
-
-// --------------------------------------------------------------------------
-// Legacy Option 1, 2, 3 Pages (Preserved & Untouched)
-// --------------------------------------------------------------------------
-['option-1', 'option-2', 'option-3'].forEach(opt => {
-  const optDir = path.join(distDir, opt);
-  fs.mkdirSync(optDir, { recursive: true });
-  fs.writeFileSync(path.join(optDir, 'index.html'), renderPage({
-    lang: 'fr',
-    slug: opt,
-    title: `Direction de Design : ${opt.toUpperCase()} | Marrakech Séminaire`,
-    description: "Démonstration client 2026 : choix de direction de style pour la refonte de Marrakech Séminaire Maisons d'Hôtes.",
-    heroImage: site.pages.home.hero,
-    heroAlt: "Marrakech Séminaire",
-    heroTitle: i18n.fr.hero.title,
-    heroSubtitle: i18n.fr.hero.subtitle,
-    activeNav: 'home',
-    content: `<div class="container section"><p style="text-align:center; color: var(--text-secondary);">Page legacy archivée pour démonstration.</p></div>`
-  }));
 });
 
 // --------------------------------------------------------------------------
