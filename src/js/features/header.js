@@ -20,7 +20,7 @@ export function initializeHeader() {
   if (supportsRefraction && window.innerWidth > 600 &&
       !(navigator.deviceMemory && navigator.deviceMemory <= 4) &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.morphing-popover, .mega-menu-panel').forEach(element => {
+    document.querySelectorAll('.mega-menu-panel').forEach(element => {
       element.classList.add('glass-refract');
     });
   }

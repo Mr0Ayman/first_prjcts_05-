@@ -28,6 +28,7 @@ Démo statique haute performance, accessible (WCAG AA), responsive et multilingu
 | Commande | Rôle |
 | :--- | :--- |
 | `npm run build` | Génère l'ensemble du site statique dans `dist/` (FR, EN, ES, redirections, robots.txt) |
+| `npm run check` | Reconstruit le site puis vérifie les liens internes, les métadonnées SEO de chaque page et les budgets de poids de la page d'accueil (HTML/CSS/JS : 256 Kio chacun) |
 | `npm run images` | *(En local uniquement)* Traite récursivement `assets/originals/` avec Sharp pour produire des WebP responsives en 480, 800, 1200, 1920, 2560 et 3840 px (les variantes 2560/3840 sont créées pour les héros quand la source le permet) dans `public/img/` |
 | `npm run fonts` | Télécharge et convertit les polices Cormorant Garamond et Jost dans `public/fonts/` |
 | `npm run serve` | Lance un serveur de prévisualisation local sur `http://localhost:3000` |
@@ -118,6 +119,6 @@ Le projet est configuré pour un hébergement statique ultra-rapide sur Netlify 
     NETLIFY_NEXT_PLUGIN_SKIP = "true"
   ```
 - **Règles de redirection** : `dist/_redirects` gère automatiquement la redirection 301 de `/de-40-a-60-chambre` vers `/de-40-a-60-chambres/` en français, anglais et espagnol.
-- **Protection anti-indexation** : `dist/robots.txt` contient `Disallow: /` et chaque page intègre `<meta name="robots" content="noindex, nofollow">` pour garantir que cette prévisualisation client ne concurrence pas le site WordPress en ligne.
+- **Indexation** : le build statique génère un `robots.txt` avec `Allow: /` et le sitemap associé. Les pages sont indexables par défaut (`index, follow`); la brochure reçoit explicitement `noindex, follow`. Pour une prévisualisation client qui ne doit pas être indexée, appliquez une restriction propre à l'environnement de déploiement.
 - **Dépendances sur Netlify** : `npm run build` s'exécute sans dépendre de Sharp ni des originaux bruts grâce aux assets WebP pré-optimisés et commités dans `public/img/`.
 "# first_prjcts_05-" 

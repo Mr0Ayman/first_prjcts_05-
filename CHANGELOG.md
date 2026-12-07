@@ -4,6 +4,13 @@ Toutes les modifications notables apportées à la démo client pour **Marrakech
 
 ---
 
+## [Version 2.4.2] - Contrôles qualité et SEO
+
+- Ajout de `npm run check` pour reconstruire le site, vérifier les liens internes et les métadonnées essentielles de toutes les pages, et contrôler le poids HTML/CSS/JS de l'accueil.
+- Mise à jour des consignes de lancement des contrôles et de la politique robots générée.
+
+---
+
 ## [Style 2.4.1] - Verre réfracté et en-tête mobile
 
 - Ajout d'un système CSS réutilisable de verre avec teintes lisibles, bords lumineux, reflets, ombres et variantes pilule/carte/renforcée.
