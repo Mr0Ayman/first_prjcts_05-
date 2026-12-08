@@ -1,4 +1,4 @@
-export function generatePages({ fs, path, distDir, site, villas, demo, servicesData, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync }) {
+export function generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync }) {
 // Build All Pages for FR, EN, ES
 // --------------------------------------------------------------------------
 const languages = ['fr', 'en', 'es'];
@@ -21,6 +21,15 @@ languages.forEach(lang => {
   // ==========================================
   const homeExtra = demo.homeExtras;
   const showHomeDemo = Boolean(site.showDemoContent && homeExtra.demo);
+  const realTestimonials = testimonials.filter(item =>
+    item.consent === true &&
+    typeof item.firstName === 'string' &&
+    item.firstName.trim() !== '' &&
+    !item.firstName.startsWith('[') &&
+    Boolean(item.company || item.eventType) &&
+    item.text && typeof item.text === 'object' &&
+    ['fr', 'en', 'es'].every(language => typeof item.text[language] === 'string' && item.text[language].trim() !== '')
+  );
   const illustrationNames = ['jemaa-el-fna.webp', 'atlas-villa.webp', 'majorelle.webp', 'riad.webp'];
   const useIllustrations = illustrationNames.every(name => fs.existsSync(path.join('images', 'marrakech-illustrations', name)));
   const homeEventPhotos = site.albums.flatMap(album => album.photos).slice(0, 6);
@@ -42,7 +51,7 @@ languages.forEach(lang => {
       <div class="container">
         <div class="sec-header"><span class="section-label">${lang === 'fr' ? 'Repères' : lang === 'es' ? 'En cifras' : 'At a glance'}</span><h2 id="home-metrics-title" class="sec-title">${lang === 'fr' ? 'Chiffres clés' : lang === 'es' ? 'Cifras clave' : 'Key figures'}</h2><div class="sec-divider" aria-hidden="true"></div></div>
         <div class="home-metrics-grid">
-          ${site.showDemoContent && demo.homeMetrics.demo ? demo.homeMetrics.items.filter(item => item.demo).map(item => `<div class="home-metric"><strong>${item.value}</strong><span>${item.label[lang]}</span></div>`).join('') : ''}
+          ${demo.homeMetrics.items.map(item => `<div class="home-metric"><strong>${item.value}</strong><span>${item.label[lang]}</span></div>`).join('')}
           <div class="home-metric"><strong>${site.properties.length}</strong><span>${lang === 'fr' ? 'établissements' : lang === 'es' ? 'establecimientos' : 'properties'}</span></div>
           <div class="home-metric"><strong>${languages.length}</strong><span>${lang === 'fr' ? 'langues parlées' : lang === 'es' ? 'idiomas hablados' : 'languages spoken'}</span></div>
         </div>
@@ -76,7 +85,6 @@ languages.forEach(lang => {
             <h3 class="service-card-title">${dict.intro.s4Title}</h3>
             <p class="service-card-text">${dict.intro.s4}</p>
           </div>
-          ${[1, 2, 3, 4].map(index => `<div class="service-card is-placeholder"><h3 class="service-placeholder-title">${dict.intro[`pPlaceholder${index}Title`]}</h3><p class="service-card-text">${dict.intro.pPlaceholderText}</p></div>`).join('')}
         </div>
       </div>
     </section>
@@ -121,15 +129,17 @@ languages.forEach(lang => {
           return `<article class="qwen-line-card experience-card">${image ? `<img class="experience-image" src="${image.src}" alt="" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">` : `<span class="demo-card-icon">${inlineIcon(item.icon)}</span>`}<span class="demo-request-label">${homeExtra.request[lang]}</span><h3>${item.title[lang]}</h3><p>${item.text[lang]}</p></article>`;
         }).join('')}</div>
       </div>
-    </section>
+    </section>` : ''}
 
-    <section class="section section--forest demo-home-section" aria-labelledby="testimonials-title">
+    ${realTestimonials.length ? `
+    <section class="section section--forest" aria-labelledby="testimonials-title">
       <div class="container">
-        <div class="sec-header"><span class="section-label">${homeExtra.testimonialsTitle[lang]}</span><h2 id="testimonials-title" class="sec-title">${homeExtra.testimonialsTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="demo-card-grid demo-card-grid--three">${homeExtra.testimonials.filter(item => item.demo !== false).map(item => `<article class="qwen-line-card testimonial-card"><h3>${item.name}</h3><p class="testimonial-role">${item.role[lang]}</p><blockquote>${item.quote[lang]}</blockquote>${site.showDemoNotice ? `<small>${lang === 'fr' ? 'Témoignage de démonstration' : lang === 'es' ? 'Testimonio de demostración' : 'Demonstration testimonial'}</small>` : ''}</article>`).join('')}</div>
+        <div class="sec-header"><span class="section-label">${i18n[lang].sections.testimonials}</span><h2 id="testimonials-title" class="sec-title">${i18n[lang].sections.testimonials}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+        <div class="demo-card-grid demo-card-grid--three">${realTestimonials.map(item => `<article class="qwen-line-card testimonial-card"><h3>${item.firstName}</h3><p class="testimonial-role">${item.company || item.eventType?.[lang] || item.eventType}</p><blockquote>${item.text[lang]}</blockquote></article>`).join('')}</div>
       </div>
-    </section>
+    </section>` : ''}
 
+    ${homeEventPhotos.length ? `
     <section class="section section--sand demo-home-section" aria-labelledby="home-events-strip-title">
       <div class="container">
         <div class="sec-header"><span class="section-label">${homeExtra.eventsTitle[lang]}</span><h2 id="home-events-strip-title" class="sec-title">${homeExtra.eventsTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
@@ -284,7 +294,6 @@ languages.forEach(lang => {
     const details = dict.serviceDetail;
 
     const photosList = svc.photos && svc.photos.length > 0 ? svc.photos : [];
-    const showPlaceholders = site.showPhotoPlaceholders !== false && photosList.length === 0;
     const showSeminarDemo = Boolean(site.showDemoContent && svc.slug === 'seminaires' && demo.seminar.demo);
     const showWeddingDemo = Boolean(site.showDemoContent && svc.slug === 'mariages' && demo.weddingWeekend.demo);
     const seminar = demo.seminar;
@@ -354,9 +363,8 @@ languages.forEach(lang => {
             </div>
           </div>
 
-          <!-- 6. Row of Photo Placeholders or Real Photos -->
+          ${photosList.length > 0 ? `
           <div class="service-photos-section">
-            ${photosList.length > 0 ? `
               <div class="service-photos-grid">
                 ${photosList.map((p, pIdx) => `
                   <div class="service-overview-img-wrap" style="border-radius: var(--radius-md);">
@@ -364,18 +372,7 @@ languages.forEach(lang => {
                   </div>
                 `).join('')}
               </div>
-            ` : (showPlaceholders ? `
-              <div class="service-photos-grid">
-                ${[1, 2, 3, 4].map(idx => `
-                  <div class="service-photo-placeholder" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                    <span class="service-photo-placeholder-label">${details.photoPlaceholderLabel}</span>
-                  </div>
-                `).join('')}
-              </div>
-              <p class="service-photo-notice">${details.photoPlaceholderNotice}</p>
-            ` : '')}
-          </div>
+          </div>` : ''}
 
           <!-- 7. Closing line + CTA Button -->
           <div class="service-closing-box">
@@ -620,7 +617,6 @@ languages.forEach(lang => {
               <button type="submit" class="btn-gold" style="width: 100%;">
                 ${dict.quoteModal.whatsappSubmit}
               </button>
-              ${site.showDemoNotice && demo.responseNotice.demo ? `<p class="demo-response-notice">${demo.responseNotice.text[lang]}</p>` : ''}
             </form>
           </div>
         </div>
@@ -702,11 +698,13 @@ languages.forEach(lang => {
   // ==========================================
   site.properties.forEach(prop => {
     const villa = villas.find(item => item.slug === prop.slug);
-    const showVillaDemo = Boolean(site.showDemoContent && villa.demo);
+    const showVillaDemo = Boolean(site.showDemoContent && villa?.demo);
     const villaImage = getImageInfo(prop.image);
     const nameParts = prop.name.split(/\s+/);
     const emphasizedName = nameParts.pop();
-    const idealServices = villa.idealFor[lang].map(serviceSlug => site.services.find(service => service.slug === serviceSlug)).filter(Boolean);
+    const idealServices = showVillaDemo
+      ? villa.idealFor[lang].map(serviceSlug => site.services.find(service => service.slug === serviceSlug)).filter(Boolean)
+      : [];
     const otherProperties = site.properties.filter(item => item.slug !== prop.slug);
     const productDescription = showVillaDemo ? villa.description[lang] : `${prop.capacity} — ${dict.intro.p1}`;
     const highlightIcons = [
@@ -874,7 +872,7 @@ languages.forEach(lang => {
       </div>
       <section class="brochure-section">
         <h2>${demo.brochure.services[lang]}</h2>
-        <ul>${site.services.map(service => `<li><strong>${service.title[lang]}</strong><span>${service.text[lang]}</span></li>`).join('')}</ul>
+        <ul>${site.services.map(service => `<li><strong>${service.title[lang]}</strong>${service.text[lang] ? `<span>${service.text[lang]}</span>` : ''}</li>`).join('')}</ul>
       </section>
       <section class="brochure-section brochure-contact">
         <h2>${demo.brochure.contact[lang]}</h2>
@@ -896,27 +894,6 @@ languages.forEach(lang => {
     noindex: true,
     bodyClass: 'page-brochure'
   }), false);
-});
-
-// --------------------------------------------------------------------------
-// Legacy Option 1, 2, 3 Pages (Preserved & Untouched)
-// --------------------------------------------------------------------------
-['option-1', 'option-2', 'option-3'].forEach(opt => {
-  const optDir = path.join(distDir, opt);
-  fs.mkdirSync(optDir, { recursive: true });
-  fs.writeFileSync(path.join(optDir, 'index.html'), renderPage({
-    lang: 'fr',
-    slug: opt,
-    title: `Direction de Design : ${opt.toUpperCase()} | Marrakech Séminaire`,
-    description: "Démonstration client 2026 : choix de direction de style pour la refonte de Marrakech Séminaire Maisons d'Hôtes.",
-    heroImage: site.pages.home.hero,
-    heroAlt: "Marrakech Séminaire",
-    heroTitle: i18n.fr.hero.title,
-    heroSubtitle: i18n.fr.hero.subtitle,
-    activeNav: 'home',
-    content: `<div class="container section"><p style="text-align:center; color: var(--text-secondary);">Page legacy archivée pour démonstration.</p></div>`,
-    singleLocale: true
-  }));
 });
 
 // --------------------------------------------------------------------------

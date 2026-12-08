@@ -40,12 +40,11 @@ return function renderPage({
   const homeLogoPath = fs.existsSync('images/logo-mark.png') ? '/images/logo-mark.png' : '/img/logo-marrakech-seminaire.png';
   const isMarrakechHero = isHomePage && fs.existsSync('images/marrakech/hero-960.webp') && fs.existsSync('images/marrakech/hero-1920.webp');
   const villaHeroImage = heroContentHtml ? getImageInfo(heroImage) : null;
-  const heroBase = heroImage.replace(/\.webp$/, '').replace(/-\d+w$/, '');
-  const heroSizes = [480, 800, 1200, 1920, 2560, 3840];
+  const heroImageInfo = getImageInfo(heroImage);
   const heroSrcset = isMarrakechHero
     ? '/images/marrakech/hero-960.webp 960w, /images/marrakech/hero-1920.webp 1920w'
-    : villaHeroImage?.srcset || heroSizes.map(w => `${heroBase}-${w}w.webp ${w}w`).join(', ');
-  const heroPreloadHref = isMarrakechHero ? '/images/marrakech/hero-1920.webp' : villaHeroImage?.src || `${heroBase}-1920w.webp`;
+    : villaHeroImage?.srcset || heroImageInfo?.srcset || '';
+  const heroPreloadHref = isMarrakechHero ? '/images/marrakech/hero-1920.webp' : villaHeroImage?.src || heroImageInfo?.src || heroImage;
   const heroPreload = heroImage && !hideHeroImage
     ? `<link rel="preload" as="image" imagesrcset="${heroSrcset}" imagesizes="100vw" fetchpriority="high" href="${heroPreloadHref}">`
     : '';
@@ -85,6 +84,7 @@ return function renderPage({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/img/logo-marrakech-seminaire.png">
   ${isHomePage ? `<script>try{if(!sessionStorage.getItem('intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!new URLSearchParams(location.search).has('nointro')){document.documentElement.classList.add('intro-active');setTimeout(()=>{document.documentElement.classList.remove('intro-active');const h=document.querySelector('.hero');h?.getAnimations({subtree:true}).forEach(a=>a.cancel());h?.querySelectorAll('.home-hero-intro,.home-hero-reveal-frame,.home-intro-skip').forEach(e=>e.remove());h?.querySelectorAll('[class*="home-"]').forEach(e=>e.className=e.className.replace(/(?:^|\\s)home-[\\w-]+/g,'').trim());h?.classList.remove('hero--home-reveal');try{sessionStorage.setItem('intro_seen','1')}catch{}},9500)}}catch{}</script>` : ''}
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow'}">
   <title>${safeTitle}</title>
@@ -385,7 +385,6 @@ return function renderPage({
           <button type="submit" class="btn-clay" style="width: 100%; margin-top: 10px;">
             ${dict.quoteModal.whatsappSubmit}
           </button>
-          ${site.showDemoNotice && demo.responseNotice.demo ? `<p class="demo-response-notice">${demo.responseNotice.text[lang]}</p>` : ''}
           <p style="font-size: 12px; color: var(--text-secondary); text-align: center; margin-top: 14px;">
             ${dict.quoteModal.disclaimer}
           </p>
@@ -459,7 +458,6 @@ return function renderPage({
       <div class="footer-bottom">
         ${dict.footer.copyright}
       </div>
-      ${site.showDemoNotice && demo.notice.demo ? `<p class="demo-notice">${demo.notice[lang]}</p>` : ''}
     </div>
   </footer>
 

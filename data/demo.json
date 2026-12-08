@@ -1,11 +1,5 @@
 {
   "demo": true,
-  "notice": {
-    "demo": true,
-    "fr": "Version de démonstration : textes et informations provisoires.",
-    "en": "Demo version: text and information are provisional.",
-    "es": "Versión de demostración: textos e información provisionales."
-  },
   "villaPage": {
     "demo": true,
     "spaces": { "fr": "Espaces et capacités", "en": "Spaces and capacities", "es": "Espacios y capacidades" },
@@ -122,9 +116,5 @@
       { "title": { "fr": "Samedi", "en": "Saturday", "es": "Sábado" }, "items": { "fr": ["Préparatifs et cérémonie", "Cocktail", "Dîner", "Soirée"], "en": ["Preparation and ceremony", "Cocktail reception", "Dinner", "Evening celebration"], "es": ["Preparativos y ceremonia", "Cóctel", "Cena", "Velada"] }, "demo": true },
       { "title": { "fr": "Dimanche", "en": "Sunday", "es": "Domingo" }, "items": { "fr": ["Brunch", "Derniers moments partagés", "Départs des invités"], "en": ["Brunch", "Final moments together", "Guest departures"], "es": ["Brunch", "Últimos momentos juntos", "Salidas de los invitados"] }, "demo": true }
     ]
-  },
-  "responseNotice": {
-    "demo": true,
-    "text": { "fr": "Réponse sous 24 h (à confirmer)", "en": "Reply within 24 hours (to be confirmed)", "es": "Respuesta en 24 h (por confirmar)" }
   }
 }

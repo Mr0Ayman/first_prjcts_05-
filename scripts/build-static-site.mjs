@@ -91,9 +91,21 @@ if (fs.existsSync('src/js/title-garden.js')) {
 
 // 3. Load Site Data & Translations
 const site = JSON.parse(fs.readFileSync('data/site.json', 'utf8'));
-const villas = JSON.parse(fs.readFileSync('data/villas.json', 'utf8'));
+const rawVillas = JSON.parse(fs.readFileSync('data/villas.json', 'utf8'));
 const demo = JSON.parse(fs.readFileSync('data/demo.json', 'utf8'));
-const servicesData = JSON.parse(fs.readFileSync('data/services.json', 'utf8'));
+const rawServicesData = JSON.parse(fs.readFileSync('data/services.json', 'utf8'));
+const testimonials = JSON.parse(fs.readFileSync('data/testimonials.json', 'utf8'));
+function withoutDemoContent(value) {
+  if (Array.isArray(value)) return value.map(withoutDemoContent).filter(item => item !== undefined);
+  if (!value || typeof value !== 'object') return value;
+  if (value.demo === true) return undefined;
+  return Object.fromEntries(Object.entries(value)
+    .filter(([key]) => key !== 'demo')
+    .map(([key, item]) => [key, withoutDemoContent(item)])
+    .filter(([, item]) => item !== undefined));
+}
+const villas = site.showDemoContent ? rawVillas : withoutDemoContent(rawVillas);
+const servicesData = site.showDemoContent ? rawServicesData : withoutDemoContent(rawServicesData);
 const manifest = fs.existsSync('public/img/images-manifest.json') 
   ? JSON.parse(fs.readFileSync('public/img/images-manifest.json', 'utf8')) 
   : [];
@@ -176,4 +188,4 @@ const renderPage = createPageRenderer({
   eventsIslandsScriptSrc
 });
 
-generatePages({ fs, path, distDir, site, villas, demo, servicesData, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync });
+generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync });
