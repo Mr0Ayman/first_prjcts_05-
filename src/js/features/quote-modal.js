@@ -72,18 +72,41 @@ export function initializeQuoteModal() {
     }
   });
 
+  const submitWhatsAppQuote = (form) => {
+    const formData = new FormData(form);
+    const lines = [
+      `Bonjour Nadia, je souhaite un devis pour Marrakech Séminaires Maisons d'Hôtes :`
+    ];
+    const fields = [
+      ['villa', 'Lieu'],
+      ['fullName', 'Nom'],
+      ['phone', 'Téléphone'],
+      ['eventType', 'Événement'],
+      ['guests', 'Invités/Chambres'],
+      ['guestCount', "Nombre d'invités"],
+      ['dates', 'Période'],
+      ['season', 'Saison souhaitée'],
+      ['nights', 'Nombre de nuits'],
+      ['budget', 'Budget estimé'],
+      ['notes', 'Précisions']
+    ];
+    fields.forEach(([key, label]) => {
+      const val = String(formData.get(key) || '').trim();
+      if (val) lines.push(`- ${label} : ${val}`);
+    });
+    window.open(`https://wa.me/212619918223?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+  };
+
   quoteForm?.addEventListener('submit', event => {
     event.preventDefault();
-    const formData = new FormData(quoteForm);
-    const name = formData.get('fullName') || '';
-    const phone = formData.get('phone') || '';
-    const eventType = formData.get('eventType') || '';
-    const guests = formData.get('guests') || '';
-    const dates = formData.get('dates') || '';
-    const notes = formData.get('notes') || '';
-    const villa = formData.get('villa') || '';
-    const message = `Bonjour Nadia, je souhaite un devis pour Marrakech Séminaires Maisons d'Hôtes :${villa ? `\n- Lieu : ${villa}` : ''}\n- Nom : ${name}\n- Téléphone : ${phone}\n- Événement : ${eventType}\n- Invités/Chambres : ${guests}\n- Période : ${dates}\n- Précisions : ${notes}`;
-    window.open(`https://wa.me/212619918223?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    submitWhatsAppQuote(quoteForm);
     closeQuoteModal();
+  });
+
+  document.querySelectorAll('[data-hub-quote-form]').forEach(hubForm => {
+    hubForm.addEventListener('submit', event => {
+      event.preventDefault();
+      submitWhatsAppQuote(hubForm);
+    });
   });
 }
