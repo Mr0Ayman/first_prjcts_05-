@@ -146,6 +146,41 @@
       "fr": "Salon de réception, Jardin des oliviers, Piscine",
       "en": "Reception lounge, Olive garden, Pool",
       "es": "Salón de recepción, Jardín de olivos, Piscina"
+    },
+    "capacity": {
+      "seated": null,
+      "cocktail": null,
+      "ceremony": null,
+      "meetingRoomSeats": null,
+      "beds": null
+    },
+    "roomsRange": {
+      "fr": "Jusqu'à 60 chambres",
+      "en": "Up to 60 bedrooms",
+      "es": "Hasta 60 habitaciones"
+    },
+    "priceFrom": null,
+    "included": [],
+    "distance": {
+      "airportMinutes": null,
+      "medinaMinutes": null
+    },
+    "mapUrl": null,
+    "todo": {
+      "capacity": {
+        "seated": "TODO_CLIENT: provide verified seated guest capacity",
+        "cocktail": "TODO_CLIENT: provide verified cocktail guest capacity",
+        "ceremony": "TODO_CLIENT: provide verified ceremony capacity",
+        "meetingRoomSeats": "TODO_CLIENT: provide verified meeting room seats",
+        "beds": "TODO_CLIENT: provide verified bed count"
+      },
+      "priceFrom": "TODO_CLIENT: provide verified starting price, currency, unit and localized note",
+      "included": "TODO_CLIENT: provide verified included services",
+      "distance": {
+        "airportMinutes": "TODO_CLIENT: provide verified airport travel time",
+        "medinaMinutes": "TODO_CLIENT: provide verified medina travel time"
+      },
+      "mapUrl": "TODO_CLIENT: provide verified map URL"
     }
   },
   {
@@ -295,6 +330,41 @@
       "fr": "Salon, Jardin, Piscine",
       "en": "Lounge, Garden, Pool",
       "es": "Salón, Jardín, Piscina"
+    },
+    "capacity": {
+      "seated": null,
+      "cocktail": null,
+      "ceremony": null,
+      "meetingRoomSeats": null,
+      "beds": null
+    },
+    "roomsRange": {
+      "fr": "De 10 à 20 chambres",
+      "en": "10 to 20 bedrooms",
+      "es": "De 10 a 20 habitaciones"
+    },
+    "priceFrom": null,
+    "included": [],
+    "distance": {
+      "airportMinutes": null,
+      "medinaMinutes": null
+    },
+    "mapUrl": null,
+    "todo": {
+      "capacity": {
+        "seated": "TODO_CLIENT: provide verified seated guest capacity",
+        "cocktail": "TODO_CLIENT: provide verified cocktail guest capacity",
+        "ceremony": "TODO_CLIENT: provide verified ceremony capacity",
+        "meetingRoomSeats": "TODO_CLIENT: provide verified meeting room seats",
+        "beds": "TODO_CLIENT: provide verified bed count"
+      },
+      "priceFrom": "TODO_CLIENT: provide verified starting price, currency, unit and localized note",
+      "included": "TODO_CLIENT: provide verified included services",
+      "distance": {
+        "airportMinutes": "TODO_CLIENT: provide verified airport travel time",
+        "medinaMinutes": "TODO_CLIENT: provide verified medina travel time"
+      },
+      "mapUrl": "TODO_CLIENT: provide verified map URL"
     }
   },
   {
@@ -444,6 +514,41 @@
       "fr": "Salon de réception, Jardin, Piscine",
       "en": "Reception lounge, Garden, Pool",
       "es": "Salón de recepción, Jardín, Piscina"
+    },
+    "capacity": {
+      "seated": null,
+      "cocktail": null,
+      "ceremony": null,
+      "meetingRoomSeats": null,
+      "beds": null
+    },
+    "roomsRange": {
+      "fr": "De 20 à 40 chambres",
+      "en": "20 to 40 bedrooms",
+      "es": "De 20 a 40 habitaciones"
+    },
+    "priceFrom": null,
+    "included": [],
+    "distance": {
+      "airportMinutes": null,
+      "medinaMinutes": null
+    },
+    "mapUrl": null,
+    "todo": {
+      "capacity": {
+        "seated": "TODO_CLIENT: provide verified seated guest capacity",
+        "cocktail": "TODO_CLIENT: provide verified cocktail guest capacity",
+        "ceremony": "TODO_CLIENT: provide verified ceremony capacity",
+        "meetingRoomSeats": "TODO_CLIENT: provide verified meeting room seats",
+        "beds": "TODO_CLIENT: provide verified bed count"
+      },
+      "priceFrom": "TODO_CLIENT: provide verified starting price, currency, unit and localized note",
+      "included": "TODO_CLIENT: provide verified included services",
+      "distance": {
+        "airportMinutes": "TODO_CLIENT: provide verified airport travel time",
+        "medinaMinutes": "TODO_CLIENT: provide verified medina travel time"
+      },
+      "mapUrl": "TODO_CLIENT: provide verified map URL"
     }
   },
   {
@@ -583,6 +688,41 @@
       "fr": "Salon, Jardin, Piscine",
       "en": "Lounge, Garden, Pool",
       "es": "Salón, Jardín, Piscina"
+    },
+    "capacity": {
+      "seated": null,
+      "cocktail": null,
+      "ceremony": null,
+      "meetingRoomSeats": null,
+      "beds": null
+    },
+    "roomsRange": {
+      "fr": "De 5 à 10 chambres",
+      "en": "5 to 10 bedrooms",
+      "es": "De 5 a 10 habitaciones"
+    },
+    "priceFrom": null,
+    "included": [],
+    "distance": {
+      "airportMinutes": null,
+      "medinaMinutes": null
+    },
+    "mapUrl": null,
+    "todo": {
+      "capacity": {
+        "seated": "TODO_CLIENT: provide verified seated guest capacity",
+        "cocktail": "TODO_CLIENT: provide verified cocktail guest capacity",
+        "ceremony": "TODO_CLIENT: provide verified ceremony capacity",
+        "meetingRoomSeats": "TODO_CLIENT: provide verified meeting room seats",
+        "beds": "TODO_CLIENT: provide verified bed count"
+      },
+      "priceFrom": "TODO_CLIENT: provide verified starting price, currency, unit and localized note",
+      "included": "TODO_CLIENT: provide verified included services",
+      "distance": {
+        "airportMinutes": "TODO_CLIENT: provide verified airport travel time",
+        "medinaMinutes": "TODO_CLIENT: provide verified medina travel time"
+      },
+      "mapUrl": "TODO_CLIENT: provide verified map URL"
     }
   },
   {
@@ -722,6 +862,41 @@
       "fr": "Salon, Patio, Piscine",
       "en": "Lounge, Patio, Pool",
       "es": "Salón, Patio, Piscina"
+    },
+    "capacity": {
+      "seated": null,
+      "cocktail": null,
+      "ceremony": null,
+      "meetingRoomSeats": null,
+      "beds": null
+    },
+    "roomsRange": {
+      "fr": "De 5 à 10 chambres",
+      "en": "5 to 10 bedrooms",
+      "es": "De 5 a 10 habitaciones"
+    },
+    "priceFrom": null,
+    "included": [],
+    "distance": {
+      "airportMinutes": null,
+      "medinaMinutes": null
+    },
+    "mapUrl": null,
+    "todo": {
+      "capacity": {
+        "seated": "TODO_CLIENT: provide verified seated guest capacity",
+        "cocktail": "TODO_CLIENT: provide verified cocktail guest capacity",
+        "ceremony": "TODO_CLIENT: provide verified ceremony capacity",
+        "meetingRoomSeats": "TODO_CLIENT: provide verified meeting room seats",
+        "beds": "TODO_CLIENT: provide verified bed count"
+      },
+      "priceFrom": "TODO_CLIENT: provide verified starting price, currency, unit and localized note",
+      "included": "TODO_CLIENT: provide verified included services",
+      "distance": {
+        "airportMinutes": "TODO_CLIENT: provide verified airport travel time",
+        "medinaMinutes": "TODO_CLIENT: provide verified medina travel time"
+      },
+      "mapUrl": "TODO_CLIENT: provide verified map URL"
     }
   },
   {
@@ -871,6 +1046,41 @@
       "fr": "Salon, Jardin de palmiers, Piscine",
       "en": "Lounge, Palm garden, Pool",
       "es": "Salón, Jardín de palmeras, Piscina"
+    },
+    "capacity": {
+      "seated": null,
+      "cocktail": null,
+      "ceremony": null,
+      "meetingRoomSeats": null,
+      "beds": null
+    },
+    "roomsRange": {
+      "fr": "De 10 à 20 chambres",
+      "en": "10 to 20 bedrooms",
+      "es": "De 10 a 20 habitaciones"
+    },
+    "priceFrom": null,
+    "included": [],
+    "distance": {
+      "airportMinutes": null,
+      "medinaMinutes": null
+    },
+    "mapUrl": null,
+    "todo": {
+      "capacity": {
+        "seated": "TODO_CLIENT: provide verified seated guest capacity",
+        "cocktail": "TODO_CLIENT: provide verified cocktail guest capacity",
+        "ceremony": "TODO_CLIENT: provide verified ceremony capacity",
+        "meetingRoomSeats": "TODO_CLIENT: provide verified meeting room seats",
+        "beds": "TODO_CLIENT: provide verified bed count"
+      },
+      "priceFrom": "TODO_CLIENT: provide verified starting price, currency, unit and localized note",
+      "included": "TODO_CLIENT: provide verified included services",
+      "distance": {
+        "airportMinutes": "TODO_CLIENT: provide verified airport travel time",
+        "medinaMinutes": "TODO_CLIENT: provide verified medina travel time"
+      },
+      "mapUrl": "TODO_CLIENT: provide verified map URL"
     }
   }
 ]
