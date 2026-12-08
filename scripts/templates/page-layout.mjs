@@ -161,56 +161,19 @@ return function renderPage({
               <a href="${urlFor(lang, '')}" class="nav-link ${activeNav === 'home' ? 'active' : ''}" ${activeNav === 'home' ? 'aria-current="page"' : ''}>${dict.nav.home}</a>
             </li>
             <li>
-              <a href="${urlFor(lang, 'about-us')}" class="nav-link ${activeNav === 'about' ? 'active' : ''}" ${activeNav === 'about' ? 'aria-current="page"' : ''}>${dict.nav.about}</a>
-            </li>
-            <li class="dropdown-container mega-menu-wrapper">
-              <button type="button" class="dropdown-trigger ${activeNav === 'services' ? 'active' : ''}" aria-expanded="false" aria-haspopup="true" ${activeNav === 'services' ? 'aria-current="true"' : ''}>
-                ${dict.nav.services}
-                <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <!-- Morphing Mega Menu Panel -->
-              <div class="mega-menu-panel" role="menu">
-                <div class="mega-menu-grid">
-                  ${Object.keys(servicesData).map(k => {
-                    const s = servicesData[k];
-                    const svcUrl = urlFor(lang, 'nos-services/' + s.slug);
-                    const isCurrentSvc = slug === 'nos-services/' + s.slug;
-                    const icons = {
-                      'seminaires': '<path d="M2 3h20M3 3v11m18-11v11M3 14h18M12 17v4m-4 0 4-4 4 4"/>',
-                      'mariages': '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
-                      'anniversaires': '<path d="M20 11H4a2 2 0 0 0-2 2v7h20v-7a2 2 0 0 0-2-2ZM2 16c2 0 2 2 5 2s3-2 5-2 3 2 5 2 3-2 5-2M7 11V7m5 4V5m5 6V7M7 3v1m5-1v1m5-1v1"/>',
-                      'team-building': '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
-                      'fetes-de-famille': '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
-                      'lancements-de-produit': '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c1.1-.9 1.3-2.5.4-3.4s-2.6-.7-3.4.4Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.8C14.4 3.4 21 2 21 2s-1.4 6.6-6.2 10a22 22 0 0 1-3.8 2Z"/><path d="M9 12H4s.6-3 3-4h4m1 7v5s3-.6 4-3v-4"/>',
-                      'stages-de-yoga': '<path d="M12 12c-1.6-2.7-1.4-5.3.7-7.5a1 1 0 0 1 1.5 0c2.1 2.2 2.3 4.8.7 7.5 2.7-1.6 5.3-1.4 7.5.7a1 1 0 0 1 0 1.5c-2.2 2.1-4.8 2.3-7.5.7 1.6 2.7 1.4 5.3-.7 7.5a1 1 0 0 1-1.5 0c-2.1-2.2-2.3-4.8-.7-7.5-2.7 1.6-5.3 1.4-7.5-.7a1 1 0 0 1 0-1.5c2.2-2.1 4.8-2.3 7.5-.7Z"/><circle cx="12" cy="13" r="2"/>',
-                      'soirees-et-animations': '<path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>',
-                    };
-                    const icon = icons[s.slug] || '<circle cx="12" cy="12" r="10"/>';
-                    return `
-                    <a href="${svcUrl}" class="mega-menu-item" role="menuitem" ${isCurrentSvc ? 'aria-current="page"' : ''}>
-                      <span class="mega-menu-item__icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>
-                      </span>
-                      <span class="mega-menu-item__text">
-                        <strong>${s.title[lang] || s.title.fr}</strong>
-                      </span>
-                    </a>
-                    `;
-                  }).join('')}
-                </div>
-                <div class="mega-menu-footer">
-                  <a href="${urlFor(lang, 'nos-services')}" class="mega-menu-footer-link">
-                    ${lang === 'fr' ? 'Voir tous les services' : lang === 'es' ? 'Ver todos los servicios' : 'View all services'}
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
+              <a href="${urlFor(lang, 'seminaires')}" class="nav-link ${activeNav === 'seminars' ? 'active' : ''}" ${activeNav === 'seminars' ? 'aria-current="page"' : ''}>${dict.nav.seminars}</a>
             </li>
             <li>
-              <a href="${urlFor(lang, 'events')}" class="nav-link ${activeNav === 'events' ? 'active' : ''}" ${activeNav === 'events' ? 'aria-current="page"' : ''}>${dict.nav.events}</a>
+              <a href="${urlFor(lang, 'mariages-evenements')}" class="nav-link ${activeNav === 'private-events' ? 'active' : ''}" ${activeNav === 'private-events' ? 'aria-current="page"' : ''}>${dict.nav.privateEvents}</a>
             </li>
             <li>
-              <a href="${urlFor(lang, 'contact')}" class="nav-link ${activeNav === 'contact' ? 'active' : ''}" ${activeNav === 'contact' ? 'aria-current="page"' : ''}>${dict.nav.contact}</a>
+              <a href="${urlFor(lang, 'villas')}" class="nav-link ${activeNav === 'villas' ? 'active' : ''}" ${activeNav === 'villas' ? 'aria-current="page"' : ''}>${dict.nav.villas}</a>
+            </li>
+            <li>
+              <a href="${urlFor(lang, 'galerie')}" class="nav-link ${activeNav === 'gallery' ? 'active' : ''}" ${activeNav === 'gallery' ? 'aria-current="page"' : ''}>${dict.nav.gallery}</a>
+            </li>
+            <li>
+              <a href="${urlFor(lang, 'a-propos')}" class="nav-link ${activeNav === 'about' ? 'active' : ''}" ${activeNav === 'about' ? 'aria-current="page"' : ''}>${dict.nav.about}</a>
             </li>
           </ul>
         </div>
@@ -218,6 +181,7 @@ return function renderPage({
 
       <!-- Header Actions Right: lang switcher + CTA + hamburger -->
       <div class="header-actions">
+        <button type="button" class="btn-gold js-open-quote header-quote-btn">${dict.nav.quoteBtn}</button>
         <!-- EasyUI Pill Navigation: Language Switcher FR | EN | ES -->
         <div class="lang-switcher" aria-label="${dict.nav.language}" style="--language-index:${lang === 'fr' ? 0 : lang === 'en' ? 1 : 2}">
           <span class="lang-pill-indicator" aria-hidden="true"></span>
@@ -251,30 +215,22 @@ return function renderPage({
 
       <ul class="mobile-nav-list">
         <li class="mobile-nav-item">
-          <a class="sm-item" href="${urlFor(lang, '')}"><span>${dict.nav.home}</span></a>
+          <a class="sm-item ${activeNav === 'home' ? 'active' : ''}" href="${urlFor(lang, '')}" ${activeNav === 'home' ? 'aria-current="page"' : ''}><span>${dict.nav.home}</span></a>
         </li>
         <li class="mobile-nav-item">
-          <a class="sm-item" href="${urlFor(lang, 'about-us')}"><span>${dict.nav.about}</span></a>
+          <a class="sm-item ${activeNav === 'seminars' ? 'active' : ''}" href="${urlFor(lang, 'seminaires')}" ${activeNav === 'seminars' ? 'aria-current="page"' : ''}><span>${dict.nav.seminars}</span></a>
         </li>
         <li class="mobile-nav-item">
-          <button type="button" class="mobile-accordion-trigger sm-item" aria-expanded="false">
-            <span>${dict.nav.services}</span>
-            <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="mobile-accordion-content">
-            ${Object.keys(servicesData).map(k => {
-              const s = servicesData[k];
-              const svcUrl = urlFor(lang, 'nos-services/' + s.slug);
-              const isCurrentSvc = slug === 'nos-services/' + s.slug;
-              return `<a href="${svcUrl}" ${isCurrentSvc ? 'aria-current="page"' : ''}>${s.title[lang] || s.title.fr}</a>`;
-            }).join('')}
-          </div>
+          <a class="sm-item ${activeNav === 'private-events' ? 'active' : ''}" href="${urlFor(lang, 'mariages-evenements')}" ${activeNav === 'private-events' ? 'aria-current="page"' : ''}><span>${dict.nav.privateEvents}</span></a>
         </li>
         <li class="mobile-nav-item">
-          <a class="sm-item" href="${urlFor(lang, 'events')}"><span>${dict.nav.events}</span></a>
+          <a class="sm-item ${activeNav === 'villas' ? 'active' : ''}" href="${urlFor(lang, 'villas')}" ${activeNav === 'villas' ? 'aria-current="page"' : ''}><span>${dict.nav.villas}</span></a>
         </li>
         <li class="mobile-nav-item">
-          <a class="sm-item" href="${urlFor(lang, 'contact')}"><span>${dict.nav.contact}</span></a>
+          <a class="sm-item ${activeNav === 'gallery' ? 'active' : ''}" href="${urlFor(lang, 'galerie')}" ${activeNav === 'gallery' ? 'aria-current="page"' : ''}><span>${dict.nav.gallery}</span></a>
+        </li>
+        <li class="mobile-nav-item">
+          <a class="sm-item ${activeNav === 'about' ? 'active' : ''}" href="${urlFor(lang, 'a-propos')}" ${activeNav === 'about' ? 'aria-current="page"' : ''}><span>${dict.nav.about}</span></a>
         </li>
       </ul>
 
@@ -425,12 +381,10 @@ return function renderPage({
         <div>
           <p class="footer-heading">${dict.footer.linksTitle}</p>
           <ul class="footer-links">
-            <li><a href="${urlFor(lang, '')}">${dict.nav.home}</a></li>
-            <li><a href="${urlFor(lang, 'about-us')}">${dict.nav.about}</a></li>
-            <li><a href="${urlFor(lang, 'nos-services')}">${dict.nav.services}</a></li>
-            <li><a href="${urlFor(lang, 'events')}">${dict.nav.events}</a></li>
             <li><a href="${urlFor(lang, 'contact')}">${dict.nav.contact}</a></li>
             <li><a href="${urlFor(lang, 'faq')}">${demo.faq.title[lang]}</a></li>
+            <li><a href="${urlFor(lang, 'brochure')}">${demo.brochure.title[lang]}</a></li>
+            <li><a href="${urlFor(lang, 'nos-services')}">${dict.nav.services}</a></li>
           </ul>
         </div>
 
@@ -439,7 +393,7 @@ return function renderPage({
           <p class="footer-heading">${dict.footer.propertiesTitle}</p>
           <ul class="footer-links">
             ${site.properties.map(p => `
-              <li><a href="${urlFor(lang, 'product/' + p.slug)}">${p.name}</a></li>
+              <li><a href="${urlFor(lang, 'villas/' + p.slug)}">${p.name}</a></li>
             `).join('')}
           </ul>
         </div>
@@ -457,6 +411,13 @@ return function renderPage({
 
       <div class="footer-bottom">
         ${dict.footer.copyright}
+        <div class="lang-switcher" aria-label="${dict.nav.language}" style="--language-index:${lang === 'fr' ? 0 : lang === 'en' ? 1 : 2}">
+          <span class="lang-pill-indicator" aria-hidden="true"></span>
+          <a href="${urlFor('fr', localeSlug('fr'))}" class="lang-link ${lang === 'fr' ? 'is-active' : ''}" hreflang="fr">FR</a>
+          <a href="${urlFor('en', localeSlug('en'))}" class="lang-link ${lang === 'en' ? 'is-active' : ''}" hreflang="en">EN</a>
+          <a href="${urlFor('es', localeSlug('es'))}" class="lang-link ${lang === 'es' ? 'is-active' : ''}" hreflang="es">ES</a>
+        </div>
+        <a href="https://wa.me/212619918223" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
     </div>
   </footer>
@@ -487,7 +448,7 @@ return function renderPage({
   <script src="${mainScriptSrc}" defer></script>
   ${isHomePage ? '<script src="/js/home-intro.js" defer></script>' : ''}
   ${isHomePage ? `<script type="module" src="${villaIslandsScriptSrc}"></script>` : ''}
-  ${activeNav === 'events' ? `<script type="module" src="${eventsIslandsScriptSrc}"></script>` : ''}
+  ${activeNav === 'gallery' ? `<script type="module" src="${eventsIslandsScriptSrc}"></script>` : ''}
   ${extraScripts}
 </body>
 </html>`;

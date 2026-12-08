@@ -11,6 +11,10 @@ const homeBudgets = {
   js: 256 * kibibyte,
 };
 const errors = [];
+const redirectsFile = path.join(distDir, '_redirects');
+const redirectSources = new Set(statSyncSafe(redirectsFile)
+  ? readFileSync(redirectsFile, 'utf8').split(/\r?\n/).map(line => line.trim().split(/\s+/)[0]).filter(source => source && !source.startsWith('#'))
+  : []);
 
 function walkFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -143,6 +147,9 @@ for (const filePath of htmlFiles) {
     }
     if (!targetUrl) continue;
 
+    const normalizedTargetPath = targetUrl.pathname.endsWith('/') ? targetUrl.pathname : `${targetUrl.pathname}/`;
+    if (redirectSources.has(normalizedTargetPath)) addError(`${relativePath}: internal link "${attrs.href}" points to a redirected address.`);
+
     const targetPath = localFileForUrl(targetUrl);
     if (!targetPath || !statSyncSafe(targetPath)?.isFile()) {
       addError(`${relativePath}: broken internal link "${attrs.href}".`);
@@ -162,6 +169,16 @@ for (const filePath of htmlFiles) {
         .some((idMatch) => (idMatch[1] ?? idMatch[2] ?? idMatch[3]) === fragment);
       if (!hasFragment) addError(`${relativePath}: internal link "${attrs.href}" targets a missing fragment.`);
     }
+  }
+
+  for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
+    const attrs = attributes(match[0]);
+    if (!attrs.src) continue;
+    const imageUrl = resolveInternalUrl(attrs.src, pageUrl);
+    if (imageUrl === undefined) addError(`${relativePath}: invalid internal image "${attrs.src}".`);
+    if (!imageUrl) continue;
+    const imagePath = localFileForUrl(imageUrl);
+    if (!imagePath || !statSyncSafe(imagePath)?.isFile()) addError(`${relativePath}: broken internal image "${attrs.src}".`);
   }
 }
 

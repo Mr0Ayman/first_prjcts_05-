@@ -166,7 +166,17 @@ function shortServiceIntro(value) {
 
 // URL Helper
 function urlFor(lang, slug = '') {
-  const cleanSlug = slug.replace(/^\/+|\/+$/g, '');
+  let cleanSlug = slug.replace(/^\/+|\/+$/g, '');
+  const legacyServices = ['seminaires', 'team-building', 'lancements-de-produit', 'stages-de-yoga'];
+  const legacyPrivateEvents = ['mariages', 'anniversaires', 'fetes-de-famille', 'soirees-et-animations'];
+  if (cleanSlug === 'about-us') cleanSlug = 'a-propos';
+  else if (cleanSlug === 'events') cleanSlug = 'galerie';
+  else if (cleanSlug.startsWith('product/')) cleanSlug = cleanSlug.replace(/^product\//, 'villas/');
+  else if (cleanSlug.startsWith('nos-services/')) {
+    const service = cleanSlug.slice('nos-services/'.length);
+    if (legacyServices.includes(service)) cleanSlug = 'seminaires';
+    else if (legacyPrivateEvents.includes(service)) cleanSlug = 'mariages-evenements';
+  } else if (['de-5-a-10-chambres', 'de-10-a-20-chambres', 'de-20-a-40-chambres', 'de-40-a-60-chambres'].includes(cleanSlug)) cleanSlug = 'villas';
   if (lang === 'fr') {
     return cleanSlug ? `/${cleanSlug}/` : '/';
   }

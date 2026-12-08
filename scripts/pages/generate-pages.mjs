@@ -3,6 +3,15 @@ export function generatePages({ fs, path, distDir, site, villas, demo, servicesD
 // --------------------------------------------------------------------------
 const languages = ['fr', 'en', 'es'];
 const sitemapSlugs = new Set();
+const legacyPageSlugs = [
+  'about-us', 'events', 'de-5-a-10-chambres', 'de-10-a-20-chambres', 'de-20-a-40-chambres', 'de-40-a-60-chambres',
+  ...site.properties.map(property => `product/${property.slug}`),
+  ...['seminaires', 'team-building', 'lancements-de-produit', 'stages-de-yoga', 'mariages', 'anniversaires', 'fetes-de-famille', 'soirees-et-animations'].map(service => `nos-services/${service}`)
+];
+for (const language of languages) {
+  const prefix = language === 'fr' ? '' : language;
+  for (const legacySlug of legacyPageSlugs) fs.rmSync(path.join(distDir, prefix, legacySlug), { recursive: true, force: true });
+}
 
 languages.forEach(lang => {
   const dict = i18n[lang];
@@ -103,7 +112,7 @@ languages.forEach(lang => {
         <!-- Fallback only: feeds the ring its data, and shows as a plain grid if JS fails -->
         <nav class="villa-fallback" data-villa-fallback aria-label="${dict.sections.ourProperties}">
           ${site.properties.map((prop, index) => `
-          <a href="${urlFor(lang, 'product/' + prop.slug)}" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
+          <a href="${urlFor(lang, 'villas/' + prop.slug)}" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
             <span class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525"></span>
             <span class="property-body"><span><span class="property-title">${prop.name}</span><span class="villa-capacity">${prop.capacity}</span></span></span>
           </a>`).join('')}
@@ -143,7 +152,7 @@ languages.forEach(lang => {
     <section class="section section--sand demo-home-section" aria-labelledby="home-events-strip-title">
       <div class="container">
         <div class="sec-header"><span class="section-label">${homeExtra.eventsTitle[lang]}</span><h2 id="home-events-strip-title" class="sec-title">${homeExtra.eventsTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="home-event-strip">${homeEventPhotos.map(photo => { const info = getImageInfo(photo.src); return `<a href="${urlFor(lang, 'events')}" aria-label="${photo.alt[lang] || photo.alt.fr}"><img src="${info.src}"${info.srcset ? ` srcset="${info.srcset}" sizes="(max-width:700px) 45vw, 16vw"` : ''} alt="${photo.alt[lang] || photo.alt.fr}" width="${info.width}" height="${info.height}" loading="lazy" decoding="async"></a>`; }).join('')}</div>
+        <div class="home-event-strip">${homeEventPhotos.map(photo => { const info = getImageInfo(photo.src); return `<a href="${urlFor(lang, 'galerie')}" aria-label="${photo.alt[lang] || photo.alt.fr}"><img src="${info.src}"${info.srcset ? ` srcset="${info.srcset}" sizes="(max-width:700px) 45vw, 16vw"` : ''} alt="${photo.alt[lang] || photo.alt.fr}" width="${info.width}" height="${info.height}" loading="lazy" decoding="async"></a>`; }).join('')}</div>
       </div>
     </section>` : ''}
 
@@ -156,7 +165,7 @@ languages.forEach(lang => {
             <div class="sec-divider" aria-hidden="true"></div>
           </div>
           <p>${dict.sections.eventsTeaserText}</p>
-          <a href="${urlFor(lang, 'events')}" class="btn-gold">
+          <a href="${urlFor(lang, 'galerie')}" class="btn-gold">
             ${dict.sections.eventsTeaserBtn}
           </a>
         </div>
@@ -176,6 +185,14 @@ languages.forEach(lang => {
     activeNav: 'home',
     content: homeContent
   }));
+
+  const villasList = `<section class="section section--sand"><div class="container"><div class="sec-header"><span class="section-label">${dict.sections.propertiesLabel}</span><h2 class="sec-title">${dict.sections.ourProperties}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="properties-grid">${site.properties.map(prop => `<article class="property-card"><a href="${urlFor(lang, `villas/${prop.slug}`)}" class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" width="1200" height="525" loading="lazy" decoding="async"></a><div class="property-body"><div><h3 class="property-title">${prop.name}</h3><p>${prop.capacity}</p></div><div class="property-actions"><a href="${urlFor(lang, `villas/${prop.slug}`)}" class="btn-ghost glass glass--pill btn-sm">${prop.name}</a><button type="button" class="btn-gold btn-sm js-open-quote">${dict.nav.quoteBtn}</button></div></div></article>`).join('')}</div></div></section>`;
+  const villasSeo = {
+    fr: ['Nos villas à Marrakech | Marrakech Séminaire', 'Découvrez nos villas et maisons d’hôtes à Marrakech pour vos séjours et événements privés.'],
+    en: ['Our villas in Marrakech | Marrakech Séminaire', 'Explore our Marrakech villas and guest houses for private stays and events.'],
+    es: ['Villas en Marrakech | Marrakech Séminaire', 'Descubra nuestras villas y casas de huéspedes en Marrakech para estancias y eventos privados.']
+  }[lang];
+  writeHtml('villas', renderPage({ lang, slug: 'villas', title: villasSeo[0], description: villasSeo[1], heroImage: site.pages.home.hero, heroAlt: site.pages.home.heroAlt[lang] || site.pages.home.heroAlt.fr, heroTitle: dict.sections.ourProperties, heroSubtitle: dict.hero.subtitle, activeNav: 'villas', content: villasList }));
 
   // ==========================================
   // 2. ABOUT US PAGE (/about-us/)
@@ -200,9 +217,9 @@ languages.forEach(lang => {
     </section>
   `;
 
-  writeHtml('about-us', renderPage({
+  writeHtml('a-propos', renderPage({
     lang,
-    slug: 'about-us',
+    slug: 'a-propos',
     title: dict.seo.aboutTitle,
     description: dict.seo.aboutDesc,
     heroImage: site.pages.about.hero,
@@ -286,9 +303,9 @@ languages.forEach(lang => {
   // ==========================================
   // 3b. INDIVIDUAL DEDICATED SERVICE PAGES (/nos-services/<slug>/)
   // ==========================================
-  Object.keys(servicesData).forEach(k => {
+  Object.keys(servicesData).filter(k => ['seminaires', 'mariages'].includes(servicesData[k].slug)).forEach(k => {
     const svc = servicesData[k];
-    const svcSlug = 'nos-services/' + svc.slug;
+    const svcSlug = svc.slug === 'seminaires' ? 'seminaires' : 'mariages-evenements';
     const svcTitle = svc.title[lang] || svc.title.fr;
     const svcIntro = svc.intro[lang] || svc.intro.fr;
     const details = dict.serviceDetail;
@@ -383,6 +400,7 @@ languages.forEach(lang => {
           </div>
         </div>
       </div>
+      <p><a class="btn-ghost" href="${urlFor(lang, 'nos-services')}">${dict.nav.services}</a></p>
       ${seminarDemoBlocks}
       ${weddingDemoBlocks}
     `;
@@ -401,7 +419,7 @@ languages.forEach(lang => {
       heroAlt: svcTitle + ' - Marrakech Séminaire',
       heroTitle: svcTitle,
       heroSubtitle: dict.hero.subtitle,
-      activeNav: 'services',
+      activeNav: svc.slug === 'seminaires' ? 'seminars' : 'private-events',
       content: servicePageContent
     }));
   });
@@ -535,9 +553,9 @@ languages.forEach(lang => {
     </script>
   `;
 
-  writeHtml('events', renderPage({
+  writeHtml('galerie', renderPage({
     lang,
-    slug: 'events',
+    slug: 'galerie',
     title: dict.seo.eventsTitle,
     description: dict.seo.eventsDesc,
     heroImage: site.pages.events.hero,
@@ -545,7 +563,7 @@ languages.forEach(lang => {
     heroTitle: dict.eventsPage.h1,
     heroSubtitle: dict.eventsPage.subtitle,
     pageBackground: site.pages.events.pageBackground || 'full',
-    activeNav: 'events',
+    activeNav: 'gallery',
     content: eventsContent
   }));
 
@@ -638,63 +656,7 @@ languages.forEach(lang => {
   }));
 
   // ==========================================
-  // 6. ROOM-SIZE CATEGORIES (4 Pages)
-  // ==========================================
-  site.categories.forEach(cat => {
-    const matchingProps = site.properties.filter(p => p.categorySlug === cat.slug);
-    const catSeoKey = cat.slug === 'de-5-a-10-chambres' ? 'cat5_10'
-      : cat.slug === 'de-10-a-20-chambres' ? 'cat10_20'
-      : cat.slug === 'de-20-a-40-chambres' ? 'cat20_40'
-      : 'cat40_60';
-
-    const catContent = `
-      <section class="section">
-        <div class="container">
-          <div class="sec-header">
-            <h2 class="sec-title">${cat.title}</h2>
-            <div class="sec-divider" aria-hidden="true"></div>
-            <p class="sec-intro">${dict.intro.p1}</p>
-          </div>
-
-          <div class="properties-grid">
-            ${matchingProps.map(prop => `
-              <article class="property-card">
-                <div class="property-img-wrap">
-                  <img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525">
-                </div>
-                <div class="property-body">
-                  <div>
-                    <h3 class="property-title">${prop.name}</h3>
-                    <p style="color: var(--text-secondary); font-size: 13.5px; margin-top: 4px;">${prop.capacity}</p>
-                  </div>
-                  <div class="property-actions">
-                    <a href="${urlFor(lang, 'product/' + prop.slug)}" class="btn-ghost glass glass--pill btn-sm">${prop.name}</a>
-                    <button type="button" class="btn-gold btn-sm js-open-quote">${dict.nav.quoteBtn}</button>
-                  </div>
-                </div>
-              </article>
-            `).join('')}
-          </div>
-        </div>
-      </section>
-    `;
-
-    writeHtml(cat.slug, renderPage({
-      lang,
-      slug: cat.slug,
-      title: dict.seo[`${catSeoKey}Title`],
-      description: dict.seo[`${catSeoKey}Desc`],
-      heroImage: cat.image,
-      heroAlt: `${cat.title} - Marrakech Séminaire`,
-      heroTitle: cat.title,
-      heroSubtitle: dict.hero.subtitle,
-      activeNav: 'home',
-      content: catContent
-    }));
-  });
-
-  // ==========================================
-  // 7. 6 PROPERTY PAGES (/product/<slug>/)
+  // 6. 6 PROPERTY PAGES (/villas/<slug>/)
   // ==========================================
   site.properties.forEach(prop => {
     const villa = villas.find(item => item.slug === prop.slug);
@@ -821,7 +783,7 @@ languages.forEach(lang => {
             ${otherProperties.map(item => {
               const details = villas.find(v => v.slug === item.slug);
               const image = getImageInfo(item.image);
-              return `<a class="villa-other-card" href="${urlFor(lang, 'product/' + item.slug)}"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="${image.sizes}"` : ''} alt="${item.name}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"><span class="villa-other-copy"><strong>${item.name}</strong><small>${details.type[lang]}</small></span></a>`;
+              return `<a class="villa-other-card" href="${urlFor(lang, 'villas/' + item.slug)}"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="${image.sizes}"` : ''} alt="${item.name}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"><span class="villa-other-copy"><strong>${item.name}</strong><small>${details.type[lang]}</small></span></a>`;
             }).join('')}
           </div>
         </div>
@@ -841,16 +803,16 @@ languages.forEach(lang => {
       ${relatedVillaBlocks}
     `;
 
-    writeHtml(`product/${prop.slug}`, renderPage({
+    writeHtml(`villas/${prop.slug}`, renderPage({
       lang,
-      slug: `product/${prop.slug}`,
+      slug: `villas/${prop.slug}`,
       title: `${prop.name} | Marrakech Séminaire`,
       description: `${prop.name} à Marrakech. ${prop.capacity}. Contactez-nous pour préparer votre séjour.`,
       heroImage: prop.image,
       heroAlt: prop.name,
       heroTitle: prop.name,
       heroSubtitle: prop.capacity,
-      activeNav: 'home',
+      activeNav: 'villas',
       heroContentHtml: villaHeroContent,
       content: propContent
     }));
@@ -897,15 +859,19 @@ languages.forEach(lang => {
 });
 
 // --------------------------------------------------------------------------
-// Duplicate _redirects rules for each language
-// --------------------------------------------------------------------------
-const redirectsContent = `
-# Redirects for Marrakech Séminaires Maisons d'Hôtes
-/de-40-a-60-chambre /de-40-a-60-chambres 301
-/en/de-40-a-60-chambre /en/de-40-a-60-chambres 301
-/es/de-40-a-60-chambre /es/de-40-a-60-chambres 301
-`;
-fs.writeFileSync(path.join(distDir, '_redirects'), redirectsContent.trim() + '\n');
+// Permanent redirects for the previous URL structure (all locales).
+const legacyRoutePairs = [
+  ...site.properties.map(property => [`product/${property.slug}`, `villas/${property.slug}`]),
+  ['events', 'galerie'], ['about-us', 'a-propos'],
+  ...['de-5-a-10-chambres', 'de-10-a-20-chambres', 'de-20-a-40-chambres', 'de-40-a-60-chambres'].map(slug => [slug, 'villas']),
+  ...['seminaires', 'team-building', 'lancements-de-produit', 'stages-de-yoga'].map(slug => [`nos-services/${slug}`, 'seminaires']),
+  ...['mariages', 'anniversaires', 'fetes-de-famille', 'soirees-et-animations'].map(slug => [`nos-services/${slug}`, 'mariages-evenements'])
+];
+const redirectsContent = legacyRoutePairs.flatMap(([source, destination]) => languages.map(language => {
+  const prefix = language === 'fr' ? '' : `/${language}`;
+  return `${prefix}/${source}/ ${prefix}/${destination}/ 301`;
+})).join('\n');
+safeWriteFileSync(path.join(distDir, '_redirects'), `${redirectsContent}\n`);
 
 // --------------------------------------------------------------------------
 // Generate sitemap.xml

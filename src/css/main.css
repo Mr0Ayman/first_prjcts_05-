@@ -2802,7 +2802,7 @@ html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-g
 
 
 .mobile-drawer .sm-item, .mobile-drawer .mobile-accordion-trigger { color: #f5f0e8; font-family: var(--font-sans); }
-.mobile-drawer .sm-item:hover, .mobile-drawer .mobile-accordion-trigger:hover, .mobile-drawer .dropdown-chevron { color: var(--gold); }
+.mobile-drawer .sm-item:hover, .mobile-drawer .sm-item.active, .mobile-drawer .mobile-accordion-trigger:hover, .mobile-drawer .dropdown-chevron { color: var(--gold); }
 
 
 
