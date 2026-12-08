@@ -1,4 +1,4 @@
-export function generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc }) {
+export function generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, realTestimonials, hubs, renderHubPage, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc }) {
 // Build All Pages for FR, EN, ES
 // --------------------------------------------------------------------------
 const languages = ['fr', 'en', 'es'];
@@ -30,15 +30,6 @@ languages.forEach(lang => {
   // ==========================================
   const homeExtra = demo.homeExtras;
   const showHomeDemo = Boolean(site.showDemoContent && homeExtra.demo);
-  const realTestimonials = testimonials.filter(item =>
-    item.consent === true &&
-    typeof item.firstName === 'string' &&
-    item.firstName.trim() !== '' &&
-    !item.firstName.startsWith('[') &&
-    Boolean(item.company || item.eventType) &&
-    item.text && typeof item.text === 'object' &&
-    ['fr', 'en', 'es'].every(language => typeof item.text[language] === 'string' && item.text[language].trim() !== '')
-  );
   const illustrationNames = ['jemaa-el-fna.webp', 'atlas-villa.webp', 'majorelle.webp', 'riad.webp'];
   const useIllustrations = illustrationNames.every(name => fs.existsSync(path.join('images', 'marrakech-illustrations', name)));
   const homeEventPhotos = site.albums.flatMap(album => album.photos).slice(0, 6);
@@ -360,127 +351,10 @@ languages.forEach(lang => {
   }));
 
   // ==========================================
-  // 3b. INDIVIDUAL DEDICATED SERVICE PAGES (/nos-services/<slug>/)
+  // 3b. AUDIENCE HUB PAGES (/seminaires/ & /mariages-evenements/)
   // ==========================================
-  Object.keys(servicesData).filter(k => ['seminaires', 'mariages'].includes(servicesData[k].slug)).forEach(k => {
-    const svc = servicesData[k];
-    const svcSlug = svc.slug === 'seminaires' ? 'seminaires' : 'mariages-evenements';
-    const svcTitle = svc.title[lang] || svc.title.fr;
-    const svcIntro = svc.intro[lang] || svc.intro.fr;
-    const details = dict.serviceDetail;
-
-    const photosList = svc.photos && svc.photos.length > 0 ? svc.photos : [];
-    const showSeminarDemo = Boolean(site.showDemoContent && svc.slug === 'seminaires' && demo.seminar.demo);
-    const showWeddingDemo = Boolean(site.showDemoContent && svc.slug === 'mariages' && demo.weddingWeekend.demo);
-    const seminar = demo.seminar;
-    const seminarIconNames = ['wifi', 'presentation', 'volume', 'clipboard', 'door-open'];
-    const seminarDemoBlocks = showSeminarDemo ? `
-      <section class="section section--forest seminar-demo-section">
-        <div class="container">
-          <div class="sec-header"><span class="section-label">${seminar.packagesTitle[lang]}</span><h2 class="sec-title">${seminar.packagesTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-          <div class="demo-card-grid seminar-package-grid">${seminar.packages.map(item => `<article class="qwen-line-card"><h3>${item.title[lang]}</h3><p>${item.text[lang]}</p></article>`).join('')}</div>
-        </div>
-      </section>
-      <section class="section section--sand seminar-demo-section">
-        <div class="container seminar-columns">
-          <div><div class="sec-header"><span class="section-label">${seminar.equipmentTitle[lang]}</span><h2 class="sec-title">${seminar.equipmentTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div><ul class="seminar-equipment-list">${seminar.equipment[lang].map((item, index) => `<li>${inlineIcon(seminarIconNames[index])}<span>${item}</span></li>`).join('')}</ul></div>
-          <div><div class="sec-header"><span class="section-label">${seminar.cateringTitle[lang]}</span><h2 class="sec-title">${seminar.cateringTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div><ul class="seminar-catering-list">${seminar.catering[lang].map(item => `<li>${item}</li>`).join('')}</ul><p class="seminar-on-request">${seminar.onRequest[lang]}</p></div>
-        </div>
-      </section>
-      <section class="section section--forest seminar-demo-section">
-        <div class="container">
-          <div class="sec-header"><span class="section-label">${seminar.ideasTitle[lang]}</span><h2 class="sec-title">${seminar.ideasTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-          <div class="demo-card-grid seminar-ideas-grid">${seminar.ideas[lang].map(item => `<article class="qwen-line-card seminar-idea-card">${inlineIcon('sparkles')}<h3>${item}</h3></article>`).join('')}</div>
-        </div>
-      </section>
-      <section class="section section--sand seminar-demo-section">
-        <div class="container">
-          <div class="sec-header"><span class="section-label">${seminar.dayTitle[lang]}</span><h2 class="sec-title">${seminar.dayTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-          <ol class="seminar-timeline">${seminar.timeline.map(item => `<li><time>${item.time}</time><span>${item.text[lang]}</span></li>`).join('')}</ol>
-          <div class="seminar-final-actions"><button type="button" class="btn-gold js-open-quote">${dict.nav.quoteBtn}</button><a class="btn-ghost" href="${urlFor(lang, 'brochure')}">${demo.villaPage.downloadBrochure[lang]}</a></div>
-        </div>
-      </section>` : '';
-    const weddingDemoBlocks = showWeddingDemo ? `
-      <section class="section section--sand wedding-weekend-section">
-        <div class="container">
-          <div class="sec-header"><span class="section-label">${demo.weddingWeekend.title[lang]}</span><h2 class="sec-title">${demo.weddingWeekend.title[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-          <div class="wedding-weekend-grid">${demo.weddingWeekend.days.filter(day => day.demo).map(day => `<article class="wedding-day"><h3>${day.title[lang]}</h3><ol>${day.items[lang].map(item => `<li>${item}</li>`).join('')}</ol></article>`).join('')}</div>
-        </div>
-      </section>` : '';
-
-    const servicePageContent = `
-      <div class="service-page-wrap">
-        <div class="container">
-          <!-- 3. Opportunity Intro Paragraph -->
-          <div class="service-opportunity-box">
-            <p class="service-opportunity-text">${svcIntro}</p>
-          </div>
-
-          <!-- 4. H2 Pourquoi nous choisir ? -->
-          <div class="service-section-block">
-            <h2 class="service-section-title">${details.whyUsTitle}</h2>
-            <div class="service-why-box">
-              <p>${details.whyUsText}</p>
-            </div>
-          </div>
-
-          <!-- 5. H2 Ce que nous vous proposons -->
-          <div class="service-section-block">
-            <h2 class="service-section-title">${details.whatWeOfferTitle}</h2>
-            <div class="service-offers-list">
-              ${details.offers.map((offerText) => `
-                <div class="service-offer-item">
-                  <div class="service-offer-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </div>
-                  <div>${offerText}</div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          ${photosList.length > 0 ? `
-          <div class="service-photos-section">
-              <div class="service-photos-grid">
-                ${photosList.map((p, pIdx) => `
-                  <div class="service-overview-img-wrap" style="border-radius: var(--radius-md);">
-                    <img src="${p.src}" alt="${p.alt || svcTitle}" loading="lazy" decoding="async" width="600" height="450">
-                  </div>
-                `).join('')}
-              </div>
-          </div>` : ''}
-
-          <!-- 7. Closing line + CTA Button -->
-          <div class="service-closing-box">
-            <p class="service-closing-text">${details.closingCta}</p>
-            <button type="button" class="btn-clay js-open-quote" data-service="${svc.slug}">
-              ${dict.nav.quoteBtn}
-            </button>
-          </div>
-        </div>
-      </div>
-      <p><a class="btn-ghost" href="${urlFor(lang, 'nos-services')}">${dict.nav.services}</a></p>
-      ${seminarDemoBlocks}
-      ${weddingDemoBlocks}
-    `;
-
-    const seminarSeo = {
-      fr: ['Séminaires à Marrakech | Marrakech Séminaire', 'Organisation de séminaires à Marrakech. Découvrez nos services et contactez-nous pour préparer votre événement.'],
-      en: ['Seminars in Marrakech | Marrakech Séminaire', 'Seminar planning in Marrakech. Explore our services and contact us to discuss your event.'],
-      es: ['Seminarios en Marrakech | Marrakech Séminaire', 'Organización de seminarios en Marrakech. Consulte nuestros servicios y contacte para preparar su evento.']
-    }[lang];
-    writeHtml(svcSlug, renderPage({
-      lang,
-      slug: svcSlug,
-      title: svc.slug === 'seminaires' ? seminarSeo[0] : svc.metaTitle[lang] || svc.metaTitle.fr,
-      description: svc.slug === 'seminaires' ? seminarSeo[1] : svc.metaDesc[lang] || svc.metaDesc.fr,
-      heroImage: svc.image,
-      heroAlt: svcTitle + ' - Marrakech Séminaire',
-      heroTitle: svcTitle,
-      heroSubtitle: dict.hero.subtitle,
-      activeNav: svc.slug === 'seminaires' ? 'seminars' : 'private-events',
-      content: servicePageContent
-    }));
+  Object.keys(hubs).forEach(hubKey => {
+    writeHtml(hubs[hubKey].slug, renderHubPage(hubKey, lang));
   });
 
   const faqSeo = {
