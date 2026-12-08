@@ -36,7 +36,7 @@ function applyTextEffect(element, delay = 0) {
 
 export function initializeTextEffects() {
   const heroTitle = document.querySelector('.hero-title');
-  if (heroTitle && !heroTitle.closest('.hero--home') && !document.documentElement.classList.contains('intro-active')) {
+  if (heroTitle && !heroTitle.classList.contains('home-intro-title')) {
     applyTextEffect(heroTitle, 0.1);
     requestAnimationFrame(() => {
       setTimeout(() => heroTitle.classList.add('is-revealed'), 60);
