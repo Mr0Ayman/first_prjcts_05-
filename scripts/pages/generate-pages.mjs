@@ -1,4 +1,4 @@
-export function generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync }) {
+export function generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc }) {
 // Build All Pages for FR, EN, ES
 // --------------------------------------------------------------------------
 const languages = ['fr', 'en', 'es'];
@@ -186,13 +186,72 @@ languages.forEach(lang => {
     content: homeContent
   }));
 
-  const villasList = `<section class="section section--sand"><div class="container"><div class="sec-header"><span class="section-label">${dict.sections.propertiesLabel}</span><h2 class="sec-title">${dict.sections.ourProperties}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="properties-grid">${site.properties.map(prop => `<article class="property-card"><a href="${urlFor(lang, `villas/${prop.slug}`)}" class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" width="1200" height="525" loading="lazy" decoding="async"></a><div class="property-body"><div><h3 class="property-title">${prop.name}</h3><p>${prop.capacity}</p></div><div class="property-actions"><a href="${urlFor(lang, `villas/${prop.slug}`)}" class="btn-ghost glass glass--pill btn-sm">${prop.name}</a><button type="button" class="btn-gold btn-sm js-open-quote">${dict.nav.quoteBtn}</button></div></div></article>`).join('')}</div></div></section>`;
+  const villaDetails = site.properties.map(prop => ({ property: prop, details: villas.find(item => item.slug === prop.slug) })).filter(item => item.details);
+  const groupBucket = (villa, prop) => {
+    const seated = villa.capacity?.seated;
+    if (typeof seated === 'number') return seated <= 10 ? 'up-to-10' : seated <= 20 ? '11-20' : seated <= 40 ? '21-40' : '41-plus';
+    const range = villa.roomsRange?.fr || prop.capacity;
+    if (/5\s*(?:à|a|to)\s*10/i.test(range)) return 'up-to-10';
+    if (/10\s*(?:à|a|to)\s*20/i.test(range)) return '11-20';
+    if (/20\s*(?:à|a|to)\s*40/i.test(range)) return '21-40';
+    return '41-plus';
+  };
+  const allEventSlugs = [...new Set(villaDetails.flatMap(({ details }) => details.idealFor?.[lang] || []))];
+  const serviceBySlug = slug => site.services.find(service => service.slug === slug);
+  const groupOptions = [['up-to-10', 'groupUpTo10'], ['11-20', 'group11to20'], ['21-40', 'group21to40'], ['41-plus', 'group41plus']];
+  const hasSeatedCapacity = villaDetails.some(({ details }) => details.capacity?.seated != null);
+  const hasCocktailCapacity = villaDetails.some(({ details }) => details.capacity?.cocktail != null);
+  const hasFromPrice = villaDetails.some(({ details }) => details.priceFrom?.amount != null);
+  const comparisonHeaders = [dict.villaPage.villa, dict.villaPage.type, dict.villaPage.roomsRangeLabel,
+    ...(hasSeatedCapacity ? [dict.villaPage.seated] : []), ...(hasCocktailCapacity ? [dict.villaPage.cocktail] : []),
+    dict.villaPage.bestFor, ...(hasFromPrice ? [dict.villaPage.fromPrice] : []), dict.villaPage.requestPlace];
+  const villasList = `
+    <section class="section section--sand villas-directory-section">
+      <div class="container">
+        <div class="sec-header"><span class="section-label">${dict.sections.propertiesLabel}</span><h2 class="sec-title">${dict.sections.ourProperties}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+        <p class="villas-directory-intro">${dict.villaPage.introDirectory}</p>
+        <form class="villas-filters" data-villas-filters>
+          <label>${dict.villaPage.groupSize}<select name="group"><option value="">${dict.villaPage.allGroups}</option>${groupOptions.map(([value, label]) => `<option value="${value}">${dict.villaPage[label]}</option>`).join('')}</select></label>
+          <label>${dict.villaPage.eventType}<select name="event"><option value="">${dict.villaPage.allEvents}</option>${allEventSlugs.map(slug => { const service = serviceBySlug(slug); return service ? `<option value="${slug}">${service.title[lang]}</option>` : ''; }).join('')}</select></label>
+          <button type="reset" class="btn-ghost villas-filter-reset">${dict.villaPage.clearFilters}</button>
+        </form>
+        <p class="villas-no-results" data-villas-empty hidden>${dict.villaPage.noMatches}</p>
+        <div class="villas-directory-grid" data-villas-grid>
+          ${villaDetails.map(({ property: prop, details }) => {
+            const image = getImageInfo(prop.image);
+            const idealFor = details.idealFor?.[lang] || [];
+            const eventData = escapeAttribute(JSON.stringify(idealFor));
+            const range = details.roomsRange?.[lang] || prop.capacity;
+            const price = details.priceFrom?.amount != null ? `${details.priceFrom.amount} ${details.priceFrom.currency || ''}`.trim() : '';
+            return `<article class="villa-directory-card" data-villa-card data-group="${groupBucket(details, prop)}" data-events="${eventData}" data-capacity-seated="${details.capacity?.seated ?? ''}">
+              <a class="villa-directory-photo" href="${urlFor(lang, `villas/${prop.slug}`)}"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw"` : ''} alt="${escapeAttribute(prop.name)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"></a>
+              <div class="villa-directory-body"><p class="villa-directory-type">${details.type[lang]}</p><h2><a href="${urlFor(lang, `villas/${prop.slug}`)}">${prop.name}</a></h2><p class="villa-directory-tagline">${details.tagline[lang]}</p><p class="villa-directory-rooms">${range}</p>
+                ${idealFor.length ? `<div class="villa-directory-tags" aria-label="${dict.villaPage.bestFor}">${idealFor.map(slug => { const service = serviceBySlug(slug); return service ? `<a href="${urlFor(lang, `nos-services/${slug}`)}">${service.title[lang]}</a>` : ''; }).join('')}</div>` : ''}
+                ${price ? `<p class="villa-directory-price">${dict.villaPage.fromPrice} ${price}</p>` : ''}
+                <div class="villa-directory-actions"><a class="btn-ghost" href="${urlFor(lang, `villas/${prop.slug}`)}">${dict.villaPage.viewVilla}</a><button class="btn-gold js-open-quote" type="button" data-villa-slug="${prop.slug}" data-villa-name="${escapeAttribute(prop.name)}">${dict.villaPage.requestPlace}</button></div>
+              </div>
+            </article>`;
+          }).join('')}
+        </div>
+        <section class="villa-comparison-section" aria-labelledby="villa-comparison-title">
+          <h2 id="villa-comparison-title" class="villa-comparison-title">${dict.villaPage.comparison}</h2>
+          <div class="villa-comparison-scroll" tabindex="0" role="region" aria-label="${dict.villaPage.comparison}"><table class="villa-comparison-table"><thead><tr>${comparisonHeaders.map(header => `<th scope="col">${header}</th>`).join('')}</tr></thead><tbody>
+            ${villaDetails.map(({ property: prop, details }) => {
+              const range = details.roomsRange?.[lang] || prop.capacity;
+              const bestFor = (details.idealFor?.[lang] || []).map(slug => serviceBySlug(slug)?.title[lang]).filter(Boolean).join(', ');
+              const price = details.priceFrom?.amount != null ? `${details.priceFrom.amount} ${details.priceFrom.currency || ''}`.trim() : '';
+              return `<tr><th scope="row"><a href="${urlFor(lang, `villas/${prop.slug}`)}">${prop.name}</a></th><td>${details.type[lang]}</td><td>${range}</td>${hasSeatedCapacity ? `<td>${details.capacity?.seated ?? ''}</td>` : ''}${hasCocktailCapacity ? `<td>${details.capacity?.cocktail ?? ''}</td>` : ''}<td>${bestFor}</td>${hasFromPrice ? `<td>${price}</td>` : ''}<td><button class="btn-gold btn-sm js-open-quote" type="button" data-villa-slug="${prop.slug}" data-villa-name="${escapeAttribute(prop.name)}">${dict.villaPage.requestPlace}</button></td></tr>`;
+            }).join('')}
+          </tbody></table></div>
+        </section>
+      </div>
+    </section>`;
   const villasSeo = {
     fr: ['Nos villas à Marrakech | Marrakech Séminaire', 'Découvrez nos villas et maisons d’hôtes à Marrakech pour vos séjours et événements privés.'],
     en: ['Our villas in Marrakech | Marrakech Séminaire', 'Explore our Marrakech villas and guest houses for private stays and events.'],
     es: ['Villas en Marrakech | Marrakech Séminaire', 'Descubra nuestras villas y casas de huéspedes en Marrakech para estancias y eventos privados.']
   }[lang];
-  writeHtml('villas', renderPage({ lang, slug: 'villas', title: villasSeo[0], description: villasSeo[1], heroImage: site.pages.home.hero, heroAlt: site.pages.home.heroAlt[lang] || site.pages.home.heroAlt.fr, heroTitle: dict.sections.ourProperties, heroSubtitle: dict.hero.subtitle, activeNav: 'villas', content: villasList }));
+  writeHtml('villas', renderPage({ lang, slug: 'villas', title: villasSeo[0], description: villasSeo[1], heroImage: site.pages.home.hero, heroAlt: site.pages.home.heroAlt[lang] || site.pages.home.heroAlt.fr, heroTitle: dict.sections.ourProperties, heroSubtitle: dict.hero.subtitle, activeNav: 'villas', content: villasList, extraScripts: `<script type="module" src="${villasScriptSrc}"></script>` }));
 
   // ==========================================
   // 2. ABOUT US PAGE (/about-us/)
@@ -664,11 +723,11 @@ languages.forEach(lang => {
     const villaImage = getImageInfo(prop.image);
     const nameParts = prop.name.split(/\s+/);
     const emphasizedName = nameParts.pop();
-    const idealServices = showVillaDemo
-      ? villa.idealFor[lang].map(serviceSlug => site.services.find(service => service.slug === serviceSlug)).filter(Boolean)
-      : [];
-    const otherProperties = site.properties.filter(item => item.slug !== prop.slug);
-    const productDescription = showVillaDemo ? villa.description[lang] : `${prop.capacity} — ${dict.intro.p1}`;
+    const idealServices = (villa.idealFor?.[lang] || []).map(serviceSlug => site.services.find(service => service.slug === serviceSlug)).filter(Boolean);
+    const otherProperties = site.properties.filter(item => item.slug !== prop.slug).map(item => ({ item, details: villas.find(entry => entry.slug === item.slug) }))
+      .map(entry => ({ ...entry, score: entry.details?.idealFor?.[lang]?.filter(slug => villa.idealFor?.[lang]?.includes(slug)).length || 0 }))
+      .sort((a, b) => b.score - a.score).slice(0, 2);
+    const productDescription = villa.description?.[lang] || '';
     const highlightIcons = [
       '<path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="M5 3v4m-2-2h4m12 9v5m-2.5-2.5h5"/>',
       '<path d="M11 20A8 8 0 0 1 3 12c0-5 4-8 18-9-1 14-4 17-10 17Z"/><path d="M9 15c2-2 5-5 9-8"/>',
@@ -680,12 +739,12 @@ languages.forEach(lang => {
           <img src="${villaImage.src}"${villaImage.srcset ? ` srcset="${villaImage.srcset}" sizes="${villaImage.sizes}"` : ''} alt="${prop.name}" width="${villaImage.width}" height="${villaImage.height}" fetchpriority="high" decoding="async">
         </figure>
         <div class="villa-hero-copy">
-          ${showVillaDemo ? `<p class="villa-type">${villa.type[lang]}</p>` : ''}
+          ${villa.type?.[lang] ? `<p class="villa-type">${villa.type[lang]}</p>` : ''}
           <h1 class="villa-hero-title">${nameParts.join(' ')} <em>${emphasizedName}</em></h1>
-          ${showVillaDemo ? `<p class="villa-tagline">${villa.tagline[lang]}</p>` : ''}
-          <p class="villa-capacity">${prop.capacity}</p>
+          ${villa.tagline?.[lang] ? `<p class="villa-tagline">${villa.tagline[lang]}</p>` : ''}
+          ${villa.roomsRange?.[lang] ? `<p class="villa-capacity">${villa.roomsRange[lang]}</p>` : ''}
           <div class="villa-hero-actions">
-            <button type="button" class="btn-gold js-open-quote">${dict.hero.cta}</button>
+            <button type="button" class="btn-gold js-open-quote" data-villa-slug="${prop.slug}" data-villa-name="${escapeAttribute(prop.name)}">${dict.hero.cta}</button>
             <a class="btn-ghost villa-whatsapp" href="https://wa.me/${site.business.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
@@ -789,18 +848,35 @@ languages.forEach(lang => {
         </div>
       </section>
     ` : '';
+    const villaPrice = villa.priceFrom?.amount != null
+      ? `${villa.priceFrom.amount} ${villa.priceFrom.currency || ''} ${villa.priceFrom.note?.[lang] || ''}`.trim()
+      : '';
+    const villaFacts = [
+      villa.roomsRange?.[lang] ? `<div><dt>${dict.villaPage.rooms}</dt><dd>${villa.roomsRange[lang]}</dd></div>` : '',
+      villa.capacity?.seated != null ? `<div><dt>${dict.villaPage.seated}</dt><dd>${villa.capacity.seated}</dd></div>` : '',
+      villa.capacity?.cocktail != null ? `<div><dt>${dict.villaPage.cocktail}</dt><dd>${villa.capacity.cocktail}</dd></div>` : '',
+      idealServices.length ? `<div><dt>${dict.villaPage.bestFor}</dt><dd>${idealServices.map(service => service.title[lang]).join(', ')}</dd></div>` : '',
+      villaPrice ? `<div><dt>${dict.villaPage.fromPrice}</dt><dd>${villaPrice}</dd></div>` : ''
+    ].filter(Boolean);
+    const realSpaces = (villa.spaces || []).filter(space => !space.demo);
+    const galleryTiles = villa.gallery?.tiles || [];
+    const locationFacts = [
+      villa.distance?.airportMinutes != null ? `<p>${demo.villaPage.airport[lang]} : ${villa.distance.airportMinutes} ${demo.villaPage.minutes[lang]}</p>` : '',
+      villa.distance?.medinaMinutes != null ? `<p>${demo.villaPage.medina[lang]} : ${villa.distance.medinaMinutes} ${demo.villaPage.minutes[lang]}</p>` : '',
+      villa.mapUrl ? `<a class="btn-ghost villa-map-link" href="${escapeAttribute(villa.mapUrl)}" target="_blank" rel="noopener noreferrer">${demo.villaPage.map[lang]}</a>` : ''
+    ].filter(Boolean);
+    const villaFactsAndContent = `
+      ${villaFacts.length ? `<section class="section section--forest villa-facts-section"><div class="container"><dl class="villa-facts-grid">${villaFacts.join('')}</dl></div></section>` : ''}
+      ${productDescription || villa.highlights?.length ? `<section class="section section--sand villa-description-section"><div class="container villa-content-narrow"><div class="sec-header" data-label="${dict.villaPage.property}"><h2 class="sec-title">${prop.name}</h2><div class="sec-divider" aria-hidden="true"></div></div>${productDescription ? `<p class="villa-description">${productDescription}</p>` : ''}${villa.highlights?.length ? `<section class="villa-highlights-section"><h3>${dict.villaPage.highlights}</h3><div class="villa-highlight-grid">${villa.highlights.map((highlight, index) => `<article class="villa-highlight-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${highlightIcons[index] || highlightIcons[0]}</svg><p>${highlight[lang]}</p></article>`).join('')}</div></section>` : ''}</div></section>` : ''}
+      ${villa.included?.length ? `<section class="section section--forest villa-included-section"><div class="container"><div class="sec-header"><h2 class="sec-title">${dict.villaPage.included}</h2><div class="sec-divider" aria-hidden="true"></div></div><ul class="villa-included-list">${villa.included.map(item => `<li>${item[lang]}</li>`).join('')}</ul></div></section>` : ''}
+      ${realSpaces.length ? `<section class="section section--sand villa-spaces-section"><div class="container"><div class="sec-header"><h2 class="sec-title">${demo.villaPage.spaces[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="villa-space-grid">${realSpaces.map(space => `<article class="villa-space-card"><h3>${space.name[lang]}</h3><dl><div><dt>${demo.villaPage.seated[lang]}</dt><dd>${space.seated}</dd></div><div><dt>${demo.villaPage.cocktail[lang]}</dt><dd>${space.cocktail}</dd></div></dl></article>`).join('')}</div></div></section>` : ''}
+      ${galleryTiles.length ? `<section class="section section--forest villa-gallery-section" data-villa-gallery><div class="container"><div class="sec-header"><h2 class="sec-title">${demo.villaPage.gallery[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="villa-gallery-grid">${galleryTiles.map(tile => `<button class="villa-gallery-tile" type="button" data-gallery-open data-src="${villaImage.src}" data-alt="${escapeAttribute(prop.name)}" aria-label="${escapeAttribute(`${demo.villaPage.gallery[lang]} — ${prop.name}`)}"><img src="${villaImage.src}" alt="${escapeAttribute(prop.name)}" width="${villaImage.width}" height="${villaImage.height}" loading="lazy" decoding="async" style="object-position:${tile.position} center;transform:scale(${tile.scale})"></button>`).join('')}</div><dialog class="villa-gallery-dialog" aria-label="${demo.villaPage.gallery[lang]}"><form method="dialog"><button class="villa-gallery-close" aria-label="${dict.nav.close}">×</button></form><img src="${villaImage.src}" alt="${escapeAttribute(prop.name)}" width="${villaImage.width}" height="${villaImage.height}" loading="lazy"></dialog></div></section>` : ''}
+      ${villa.distance?.airportMinutes != null || villa.distance?.medinaMinutes != null || villa.mapUrl ? `<section class="section section--sand villa-access-section"><div class="container villa-access-content"><div class="sec-header"><h2 class="sec-title">${demo.villaPage.access[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>${locationFacts.join('')}</div></section>` : ''}
+      <section class="section section--sand villa-other-properties"><div class="container"><div class="sec-header"><h2 class="sec-title">${dict.villaPage.otherProperties}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="villa-other-grid">${otherProperties.map(({ item, details }) => { const image = getImageInfo(item.image); return `<a class="villa-other-card" href="${urlFor(lang, `villas/${item.slug}`)}"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="${image.sizes}"` : ''} alt="${escapeAttribute(item.name)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"><span class="villa-other-copy"><strong>${item.name}</strong><small>${details?.type?.[lang] || ''}</small></span></a>`; }).join('')}</div></div></section>
+      <section class="section section--deep villa-cta-section"><div class="container villa-cta-actions"><button type="button" class="btn-gold js-open-quote" data-villa-slug="${prop.slug}" data-villa-name="${escapeAttribute(prop.name)}">${dict.villaPage.closingQuote}</button></div></section>
+    `;
     const propContent = `
-      <section class="section section--sand villa-description-section">
-        <div class="container villa-content-narrow">
-          <div class="sec-header" data-label="${dict.villaPage.property}">
-            <h2 class="sec-title">${prop.name}</h2>
-            <div class="sec-divider" aria-hidden="true"></div>
-          </div>
-          <p class="villa-description">${productDescription}</p>
-        </div>
-      </section>
-      ${villaDemoBlocks}
-      ${relatedVillaBlocks}
+      ${villaFactsAndContent}
     `;
 
     writeHtml(`villas/${prop.slug}`, renderPage({
@@ -814,7 +890,16 @@ languages.forEach(lang => {
       heroSubtitle: prop.capacity,
       activeNav: 'villas',
       heroContentHtml: villaHeroContent,
-      content: propContent
+      content: propContent,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'EventVenue',
+        name: prop.name,
+        description: productDescription || villa.tagline?.[lang],
+        image: `https://marrakechseminairesmaisondhotes.com${villaImage.src}`,
+        url: `https://marrakechseminairesmaisondhotes.com${urlFor(lang, `villas/${prop.slug}`)}`,
+        ...(villa.mapUrl ? { hasMap: villa.mapUrl } : {})
+      }
     }));
   });
 

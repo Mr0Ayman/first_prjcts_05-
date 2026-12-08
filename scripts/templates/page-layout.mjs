@@ -14,6 +14,7 @@ return function renderPage({
   heroClass = '',
   hideHeroImage = false,
   content,
+  jsonLd = null,
   heroContentHtml = '',
   noindex = false,
   bodyClass = '',
@@ -130,6 +131,7 @@ return function renderPage({
   <script type="application/ld+json">
   ${JSON.stringify(schemaData, null, 2)}
   </script>
+  ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}</script>` : ''}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
   <svg class="glass-filter-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -307,6 +309,7 @@ return function renderPage({
         <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 14.5px;">${dict.quoteModal.intro}</p>
         
         <form id="quote-form">
+          <input type="hidden" id="q-villa" name="villa" value="">
           <div class="form-group">
             <label class="form-label" for="q-name">${dict.quoteModal.fullName} *</label>
             <input type="text" id="q-name" name="fullName" class="form-input" required autocomplete="name">

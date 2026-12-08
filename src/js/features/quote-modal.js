@@ -6,10 +6,14 @@ export function initializeQuoteModal() {
   const quoteCloseBtns = document.querySelectorAll('.js-close-quote');
   const quoteForm = document.getElementById('quote-form');
   const eventSelect = document.getElementById('q-event');
+  const villaField = document.getElementById('q-villa');
   let lastActiveElement = null;
 
-  const openQuoteModal = (preselectedService = null) => {
+  const openQuoteModal = (trigger) => {
     lastActiveElement = document.activeElement;
+    const preselectedService = trigger.getAttribute('data-service');
+    const villaName = trigger.getAttribute('data-villa-name') || '';
+    if (villaField) villaField.value = villaName;
     if (eventSelect && preselectedService) {
       for (let index = 0; index < eventSelect.options.length; index += 1) {
         const option = eventSelect.options[index];
@@ -39,7 +43,7 @@ export function initializeQuoteModal() {
   quoteTriggers.forEach(button => {
     button.addEventListener('click', event => {
       event.preventDefault();
-      openQuoteModal(button.getAttribute('data-service') || null);
+      openQuoteModal(button);
     });
   });
   quoteCloseBtns.forEach(button => button.addEventListener('click', closeQuoteModal));
@@ -77,7 +81,8 @@ export function initializeQuoteModal() {
     const guests = formData.get('guests') || '';
     const dates = formData.get('dates') || '';
     const notes = formData.get('notes') || '';
-    const message = `Bonjour Nadia, je souhaite un devis pour Marrakech Séminaires Maisons d'Hôtes :\n- Nom : ${name}\n- Téléphone : ${phone}\n- Événement : ${eventType}\n- Invités/Chambres : ${guests}\n- Période : ${dates}\n- Précisions : ${notes}`;
+    const villa = formData.get('villa') || '';
+    const message = `Bonjour Nadia, je souhaite un devis pour Marrakech Séminaires Maisons d'Hôtes :${villa ? `\n- Lieu : ${villa}` : ''}\n- Nom : ${name}\n- Téléphone : ${phone}\n- Événement : ${eventType}\n- Invités/Chambres : ${guests}\n- Période : ${dates}\n- Précisions : ${notes}`;
     window.open(`https://wa.me/212619918223?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     closeQuoteModal();
   });

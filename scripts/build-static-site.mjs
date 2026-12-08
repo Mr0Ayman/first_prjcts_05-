@@ -71,6 +71,7 @@ async function buildHashedScript(entryPoint, format, external = []) {
 }
 
 const mainScriptSrc = await buildHashedScript('src/js/main.js', 'iife');
+const villasScriptSrc = await buildHashedScript('src/js/villas.js', 'esm');
 const villaIslandsScriptSrc = await buildHashedScript(
   'src/js/villa-islands.js',
   'esm',
@@ -104,7 +105,7 @@ function withoutDemoContent(value) {
     .map(([key, item]) => [key, withoutDemoContent(item)])
     .filter(([, item]) => item !== undefined));
 }
-const villas = site.showDemoContent ? rawVillas : withoutDemoContent(rawVillas);
+const villas = site.showDemoContent ? rawVillas : rawVillas.map(villa => ({ ...villa, demo: false, spaces: (villa.spaces || []).filter(space => space.demo !== true) }));
 const servicesData = site.showDemoContent ? rawServicesData : withoutDemoContent(rawServicesData);
 const manifest = fs.existsSync('public/img/images-manifest.json') 
   ? JSON.parse(fs.readFileSync('public/img/images-manifest.json', 'utf8')) 
@@ -198,4 +199,4 @@ const renderPage = createPageRenderer({
   eventsIslandsScriptSrc
 });
 
-generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync });
+generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc });
