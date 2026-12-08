@@ -244,11 +244,11 @@
       ]
     },
     {
-      "slug": "soiree-a-confirmer",
+      "slug": "soirees",
       "name": {
-        "fr": "Soirée [NOM À CONFIRMER]",
-        "en": "Evening [NAME TO BE CONFIRMED]",
-        "es": "Velada [NOMBRE A CONFIRMAR]"
+        "fr": "Soirées",
+        "en": "Evenings",
+        "es": "Veladas"
       },
       "cover": "/img/event-soiree-dj.webp",
       "photos": [
@@ -481,9 +481,9 @@
         "es": "Team Building"
       },
       "text": {
-        "fr": "[DESCRIPTION À CONFIRMER]",
-        "en": "[DESCRIPTION TO BE CONFIRMED]",
-        "es": "[DESCRIPCIÓN A CONFIRMAR]"
+        "fr": "",
+        "en": "",
+        "es": ""
       },
       "image": "/img/majestic-luxury-piscine.webp"
     },
@@ -548,7 +548,10 @@
       "image": "/img/event-fire-eater.webp"
     }
   ],
-  "showPhotoPlaceholders": true,
-  "showDemoContent": true,
-  "showDemoNotice": true
+  "TODO_CLIENT": [
+    "TODO_CLIENT: confirmed response time",
+    "TODO_CLIENT: confirm key figures (10+ years, 500+ events, 6 venues, 3 languages)",
+    "TODO_CLIENT: team-building service description"
+  ],
+  "showDemoContent": false
 }

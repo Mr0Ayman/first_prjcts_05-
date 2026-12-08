@@ -1,5 +1,6 @@
 [
   {
+    "TODO_CLIENT": "TODO_CLIENT: real testimonials with name and company or event",
     "firstName": "[TÉMOIGNAGE À CONFIRMER 1]",
     "eventType": "Séminaire d'entreprise",
     "date": "2025",
@@ -8,6 +9,7 @@
     "consent": false
   },
   {
+    "TODO_CLIENT": "TODO_CLIENT: real testimonials with name and company or event",
     "firstName": "[TÉMOIGNAGE À CONFIRMER 2]",
     "eventType": "Mariage d'exception",
     "date": "2025",
@@ -16,6 +18,7 @@
     "consent": false
   },
   {
+    "TODO_CLIENT": "TODO_CLIENT: real testimonials with name and company or event",
     "firstName": "[TÉMOIGNAGE À CONFIRMER 3]",
     "eventType": "Fête de famille",
     "date": "2025",
