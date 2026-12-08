@@ -1,3 +1,5 @@
+const INTRO_SAFETY_TIMEOUT_MS = 10_000;
+
 export function createPageRenderer({ fs, site, demo, i18n, getImageInfo, urlFor, servicesData, stylesheetHref, mainScriptSrc, villaIslandsScriptSrc, eventsIslandsScriptSrc }) {
 return function renderPage({
   lang = 'fr',
@@ -85,7 +87,7 @@ return function renderPage({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  ${isHomePage ? `<script>try{if(!sessionStorage.getItem('intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!new URLSearchParams(location.search).has('nointro')){document.documentElement.classList.add('intro-active');setTimeout(()=>{document.documentElement.classList.remove('intro-active');const h=document.querySelector('.hero');h?.getAnimations({subtree:true}).forEach(a=>a.cancel());h?.querySelectorAll('.home-hero-intro,.home-hero-reveal-frame,.home-intro-skip').forEach(e=>e.remove());h?.querySelectorAll('[class*="home-"]').forEach(e=>e.className=e.className.replace(/(?:^|\\s)home-[\\w-]+/g,'').trim());h?.classList.remove('hero--home-reveal');try{sessionStorage.setItem('intro_seen','1')}catch{}},9500)}}catch{}</script>` : ''}
+  ${isHomePage ? `<script>try{if(!sessionStorage.getItem('intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!new URLSearchParams(location.search).has('nointro')){document.documentElement.classList.add('intro-active');setTimeout(()=>{document.documentElement.classList.remove('intro-active');const h=document.querySelector('.hero');h?.getAnimations({subtree:true}).forEach(a=>a.cancel());h?.querySelectorAll('.home-hero-intro,.home-hero-reveal-frame,.home-intro-skip').forEach(e=>e.remove());h?.querySelectorAll('[class*="home-intro-"]').forEach(e=>e.className=e.className.replace(/(?:^|\\s)home-intro-[\\w-]+/g,'').trim());h?.classList.remove('hero--home-reveal');try{sessionStorage.setItem('intro_seen','1')}catch{}},${INTRO_SAFETY_TIMEOUT_MS})}}catch{}</script>` : ''}
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow'}">
   <title>${safeTitle}</title>
   <meta name="description" content="${safeDesc}">
