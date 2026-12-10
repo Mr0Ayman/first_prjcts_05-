@@ -71,6 +71,7 @@ async function buildHashedScript(entryPoint, format, external = []) {
 }
 
 const mainScriptSrc = await buildHashedScript('src/js/main.js', 'iife');
+const villasScriptSrc = await buildHashedScript('src/js/villas.js', 'esm');
 const villaIslandsScriptSrc = await buildHashedScript(
   'src/js/villa-islands.js',
   'esm',
@@ -95,6 +96,16 @@ const rawVillas = JSON.parse(fs.readFileSync('data/villas.json', 'utf8'));
 const demo = JSON.parse(fs.readFileSync('data/demo.json', 'utf8'));
 const rawServicesData = JSON.parse(fs.readFileSync('data/services.json', 'utf8'));
 const testimonials = JSON.parse(fs.readFileSync('data/testimonials.json', 'utf8'));
+const hubs = JSON.parse(fs.readFileSync('data/hubs.json', 'utf8'));
+const realTestimonials = testimonials.filter(item =>
+  item.consent === true &&
+  typeof item.firstName === 'string' &&
+  item.firstName.trim() !== '' &&
+  !item.firstName.startsWith('[') &&
+  Boolean(item.company || item.eventType) &&
+  item.text && typeof item.text === 'object' &&
+  ['fr', 'en', 'es'].every(language => typeof item.text[language] === 'string' && item.text[language].trim() !== '')
+);
 function withoutDemoContent(value) {
   if (Array.isArray(value)) return value.map(withoutDemoContent).filter(item => item !== undefined);
   if (!value || typeof value !== 'object') return value;
@@ -104,7 +115,7 @@ function withoutDemoContent(value) {
     .map(([key, item]) => [key, withoutDemoContent(item)])
     .filter(([, item]) => item !== undefined));
 }
-const villas = site.showDemoContent ? rawVillas : withoutDemoContent(rawVillas);
+const villas = site.showDemoContent ? rawVillas : rawVillas.map(villa => ({ ...villa, demo: false, spaces: (villa.spaces || []).filter(space => space.demo !== true) }));
 const servicesData = site.showDemoContent ? rawServicesData : withoutDemoContent(rawServicesData);
 const manifest = fs.existsSync('public/img/images-manifest.json') 
   ? JSON.parse(fs.readFileSync('public/img/images-manifest.json', 'utf8')) 
@@ -166,7 +177,17 @@ function shortServiceIntro(value) {
 
 // URL Helper
 function urlFor(lang, slug = '') {
-  const cleanSlug = slug.replace(/^\/+|\/+$/g, '');
+  let cleanSlug = slug.replace(/^\/+|\/+$/g, '');
+  const legacyServices = ['seminaires', 'team-building', 'lancements-de-produit', 'stages-de-yoga'];
+  const legacyPrivateEvents = ['mariages', 'anniversaires', 'fetes-de-famille', 'soirees-et-animations'];
+  if (cleanSlug === 'about-us') cleanSlug = 'a-propos';
+  else if (cleanSlug === 'events') cleanSlug = 'galerie';
+  else if (cleanSlug.startsWith('product/')) cleanSlug = cleanSlug.replace(/^product\//, 'villas/');
+  else if (cleanSlug.startsWith('nos-services/')) {
+    const service = cleanSlug.slice('nos-services/'.length);
+    if (legacyServices.includes(service)) cleanSlug = 'seminaires';
+    else if (legacyPrivateEvents.includes(service)) cleanSlug = 'mariages-evenements';
+  } else if (['de-5-a-10-chambres', 'de-10-a-20-chambres', 'de-20-a-40-chambres', 'de-40-a-60-chambres'].includes(cleanSlug)) cleanSlug = 'villas';
   if (lang === 'fr') {
     return cleanSlug ? `/${cleanSlug}/` : '/';
   }
@@ -188,4 +209,260 @@ const renderPage = createPageRenderer({
   eventsIslandsScriptSrc
 });
 
-generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync });
+function localizedText(value, lang, fallback = '') {
+  if (!value) return fallback;
+  if (typeof value === 'string') return value;
+  return value[lang] || value.fr || fallback;
+}
+
+function renderHubHeader(section, headingId, lang) {
+  const label = localizedText(section.label, lang);
+  const title = localizedText(section.title, lang);
+  return `<div class="sec-header" data-label="${escapeAttribute(label)}"><h2 id="${headingId}" class="sec-title">${title}</h2><div class="sec-divider" aria-hidden="true"></div></div>`;
+}
+
+function renderHubExtraField(field, lang) {
+  const fieldId = `hub-q-${field.name}`;
+  const label = localizedText(field.label, lang);
+  if (field.type === 'select' && Array.isArray(field.options)) {
+    return `<div class="form-group"><label class="form-label" for="${fieldId}">${label}</label><select id="${fieldId}" name="${escapeAttribute(field.name)}" class="form-select">${field.options.map(opt => { const value = localizedText(opt.label, lang, opt.value); return `<option value="${escapeAttribute(value)}">${value}</option>`; }).join('')}</select></div>`;
+  }
+  const placeholder = localizedText(field.placeholder, lang);
+  const minAttr = field.min != null ? ` min="${escapeAttribute(field.min)}"` : '';
+  return `<div class="form-group"><label class="form-label" for="${fieldId}">${label}</label><input type="${escapeAttribute(field.type || 'text')}" id="${fieldId}" name="${escapeAttribute(field.name)}" class="form-input"${minAttr}${placeholder ? ` placeholder="${escapeAttribute(placeholder)}"` : ''}></div>`;
+}
+
+function renderHubSection(section, { hub, lang, dict, headingId, surfaceClass }) {
+  const wrap = (inner) => `<section class="section ${surfaceClass} hub-section hub-section--${section.type}" aria-labelledby="${headingId}"><div class="container">${inner}</div></section>`;
+
+  if (section.type === 'included') {
+    const items = (section.items || []).filter(item => localizedText(item.title, lang) && localizedText(item.text, lang));
+    if (!items.length) return '';
+    const intro = localizedText(section.intro, lang);
+    return wrap(`
+      ${renderHubHeader(section, headingId, lang)}
+      ${intro ? `<p class="hub-lead">${intro}</p>` : ''}
+      <ul class="hub-included-grid">
+        ${items.map(item => `<li class="hub-included-card"><span class="hub-card-icon">${inlineIcon(item.icon)}</span><h3 class="hub-card-title">${localizedText(item.title, lang)}</h3><p class="hub-card-text">${localizedText(item.text, lang)}</p></li>`).join('')}
+      </ul>
+    `);
+  }
+
+  if (section.type === 'programme') {
+    const days = (section.days || []).map(day => ({ title: localizedText(day.title, lang), items: day.items || [] })).filter(day => day.items.length > 0);
+    if (!days.length) return '';
+    const note = localizedText(section.note, lang);
+    return wrap(`
+      ${renderHubHeader(section, headingId, lang)}
+      ${note ? `<p class="hub-lead">${note}</p>` : ''}
+      <div class="hub-programme-grid">
+        ${days.map(day => `<article class="hub-programme-day"><h3 class="hub-card-title">${day.title}</h3><ol class="seminar-timeline">${day.items.map(item => `<li><time>${escapeAttribute(item.time)}</time><span>${localizedText(item.text, lang)}</span></li>`).join('')}</ol></article>`).join('')}
+      </div>
+    `);
+  }
+
+  if (section.type === 'concept') {
+    const paragraphs = (section.paragraphs || []).map(p => localizedText(p, lang)).filter(Boolean);
+    const album = site.albums.find(a => a.slug === section.albumSlug);
+    const photos = album?.photos || [];
+    if (!paragraphs.length && !photos.length) return '';
+    const albumName = album ? localizedText(album.name, lang) : '';
+    const galleryLinkLabel = localizedText(section.galleryLinkLabel, lang);
+    return wrap(`
+      ${renderHubHeader(section, headingId, lang)}
+      ${paragraphs.length ? `<div class="hub-prose">${paragraphs.map(p => `<p>${p}</p>`).join('')}</div>` : ''}
+      ${photos.length ? `<div class="hub-photo-strip" role="region" aria-label="${escapeAttribute(albumName)}">${photos.map(photo => {
+        const info = getImageInfo(photo.src);
+        const alt = localizedText(photo.alt, lang, albumName);
+        return `<a class="hub-photo-strip-item" href="${urlFor(lang, 'galerie')}" aria-label="${escapeAttribute(alt)}"><img src="${info.src}"${info.srcset ? ` srcset="${info.srcset}" sizes="(max-width: 639px) 46vw, 24vw"` : ''} alt="${escapeAttribute(alt)}" width="${info.width}" height="${info.height}" loading="lazy" decoding="async"></a>`;
+      }).join('')}</div>` : ''}
+      ${galleryLinkLabel ? `<div class="hub-section-actions"><a class="btn-ghost" href="${urlFor(lang, 'galerie')}">${galleryLinkLabel}</a></div>` : ''}
+    `);
+  }
+
+  if (section.type === 'organiser') {
+    const text = localizedText(section.text, lang);
+    if (!text) return '';
+    const highlights = (section.highlights || []).map(item => localizedText(item, lang)).filter(Boolean);
+    const contactCta = localizedText(section.contactCta, lang, dict.hero.cta);
+    return wrap(`
+      ${renderHubHeader(section, headingId, lang)}
+      <article class="hub-organiser-card">
+        <span class="hub-card-icon">${inlineIcon('user-round')}</span>
+        <div class="hub-organiser-body">
+          <p class="hub-organiser-text">${text}</p>
+          ${highlights.length ? `<ul class="hub-organiser-list">${highlights.map(item => `<li>${item}</li>`).join('')}</ul>` : ''}
+          <div class="hub-organiser-actions">
+            <button type="button" class="btn-gold js-open-quote" data-service="${escapeAttribute(hub.quoteServiceSlug)}">${contactCta}</button>
+            <a class="btn-ghost" href="https://wa.me/${site.business.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </article>
+    `);
+  }
+
+  if (section.type === 'venues') {
+    const matchingVillas = site.properties
+      .map(prop => ({ prop, details: villas.find(v => v.slug === prop.slug) }))
+      .filter(({ details }) => details?.idealFor?.[lang]?.includes(section.filterEvent));
+    if (!matchingVillas.length) return '';
+    const intro = localizedText(section.intro, lang);
+    const ctaLabel = localizedText(section.ctaLabel, lang);
+    return wrap(`
+      ${renderHubHeader(section, headingId, lang)}
+      ${intro ? `<p class="hub-lead">${intro}</p>` : ''}
+      <div class="hub-venues-grid">
+        ${matchingVillas.map(({ prop, details }) => {
+          const image = getImageInfo(prop.image);
+          const range = details.roomsRange?.[lang] || prop.capacity;
+          return `<article class="villa-directory-card hub-venue-card">
+            <a class="villa-directory-photo" href="${urlFor(lang, `villas/${prop.slug}`)}"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="(max-width: 699px) 100vw, 48vw"` : ''} alt="${escapeAttribute(prop.name)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"></a>
+            <div class="villa-directory-body">
+              <p class="villa-directory-type">${details.type[lang]}</p>
+              <h3><a href="${urlFor(lang, `villas/${prop.slug}`)}">${prop.name}</a></h3>
+              <p class="villa-directory-tagline">${details.tagline[lang]}</p>
+              <p class="villa-directory-rooms">${range}</p>
+              <div class="villa-directory-actions">
+                <a class="btn-ghost" href="${urlFor(lang, `villas/${prop.slug}`)}">${dict.villaPage.viewVilla}</a>
+                <button class="btn-gold js-open-quote" type="button" data-villa-slug="${prop.slug}" data-villa-name="${escapeAttribute(prop.name)}" data-service="${escapeAttribute(hub.quoteServiceSlug)}">${dict.villaPage.requestPlace}</button>
+              </div>
+            </div>
+          </article>`;
+        }).join('')}
+      </div>
+      ${ctaLabel ? `<div class="hub-section-actions"><a class="btn-gold" href="${urlFor(lang, 'villas')}?event=${encodeURIComponent(section.filterEvent)}">${ctaLabel}</a></div>` : ''}
+    `);
+  }
+
+  if (section.type === 'addons') {
+    const cards = (section.serviceSlugs || []).map(slug => servicesData[slug]).filter(Boolean);
+    if (!cards.length) return '';
+    const intro = localizedText(section.intro, lang);
+    const cardCta = localizedText(section.cardCta, lang, dict.hero.cta);
+    const allLabel = localizedText(section.allServicesLabel, lang);
+    return wrap(`
+      ${renderHubHeader(section, headingId, lang)}
+      ${intro ? `<p class="hub-lead">${intro}</p>` : ''}
+      <div class="hub-addons-grid" data-count="${cards.length}">
+        ${cards.map(svc => {
+          const title = localizedText(svc.title, lang);
+          const summary = shortServiceIntro(localizedText(svc.intro, lang));
+          const img = getImageInfo(svc.image);
+          return `<article class="hub-addon-card">
+            <div class="hub-addon-media"><img src="${img.src}"${img.srcset ? ` srcset="${img.srcset}" sizes="(max-width: 699px) 100vw, 25vw"` : ''} alt="${escapeAttribute(title)}" width="${img.width}" height="${img.height}" loading="lazy" decoding="async"></div>
+            <div class="hub-addon-body">
+              <h3 class="hub-card-title">${title}</h3>
+              <p class="hub-card-text">${summary}</p>
+              <button type="button" class="btn-ghost btn-sm js-open-quote hub-addon-btn" data-service="${escapeAttribute(svc.slug)}">${cardCta}</button>
+            </div>
+          </article>`;
+        }).join('')}
+      </div>
+      ${allLabel && section.allServicesSlug ? `<div class="hub-section-actions"><a class="btn-ghost" href="${urlFor(lang, section.allServicesSlug)}">${allLabel}</a></div>` : ''}
+    `);
+  }
+
+  if (section.type === 'proof') {
+    const logos = (section.clientLogos || []).filter(logo => logo && logo.src && logo.name);
+    if (!realTestimonials.length && !logos.length) return '';
+    return wrap(`
+      ${renderHubHeader(section, headingId, lang)}
+      ${realTestimonials.length ? `<div class="demo-card-grid demo-card-grid--three">${realTestimonials.map(item => `<article class="qwen-line-card testimonial-card"><h3>${item.firstName}</h3><p class="testimonial-role">${item.company || item.eventType?.[lang] || item.eventType}</p><blockquote>${item.text[lang]}</blockquote></article>`).join('')}</div>` : ''}
+      ${logos.length ? `<ul class="hub-logos-grid">${logos.map(logo => `<li><img src="${escapeAttribute(logo.src)}" alt="${escapeAttribute(logo.name)}" loading="lazy" decoding="async"></li>`).join('')}</ul>` : ''}
+    `);
+  }
+
+  if (section.type === 'quote') {
+    const intro = localizedText(section.intro, lang);
+    const extraFields = section.extraFields || [];
+    return wrap(`
+      ${renderHubHeader(section, headingId, lang)}
+      ${intro ? `<p class="hub-lead">${intro}</p>` : ''}
+      <div class="hub-quote-card">
+        <form class="hub-quote-form" data-hub-quote-form>
+          <div class="hub-quote-grid">
+            <div class="form-group">
+              <label class="form-label" for="hub-q-name">${dict.quoteModal.fullName} *</label>
+              <input type="text" id="hub-q-name" name="fullName" class="form-input" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="hub-q-phone">${dict.quoteModal.phone} *</label>
+              <input type="tel" id="hub-q-phone" name="phone" class="form-input" required autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="hub-q-event">${dict.quoteModal.eventType}</label>
+              <select id="hub-q-event" name="eventType" class="form-select">
+                ${site.services.map(s => {
+                  const sName = s.title[lang] || s.title.fr;
+                  const selected = s.slug === section.defaultEventSlug ? ' selected' : '';
+                  return `<option value="${escapeAttribute(sName)}" data-slug="${s.slug}"${selected}>${sName}</option>`;
+                }).join('\n                ')}
+                <option value="${lang === 'fr' ? 'Autre événement' : (lang === 'es' ? 'Otro evento' : 'Other event')}" data-slug="autre">${lang === 'fr' ? 'Autre événement' : (lang === 'es' ? 'Otro evento' : 'Other event')}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="hub-q-guests">${dict.quoteModal.guests}</label>
+              <input type="text" id="hub-q-guests" name="guests" class="form-input" placeholder="${escapeAttribute(dict.quoteModal.guestsPlaceholder)}">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="hub-q-dates">${dict.quoteModal.dates}</label>
+              <input type="text" id="hub-q-dates" name="dates" class="form-input" placeholder="${escapeAttribute(dict.quoteModal.datesPlaceholder || 'ex. Printemps')}">
+            </div>
+            ${extraFields.map(field => renderHubExtraField(field, lang)).join('')}
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hub-q-notes">${dict.quoteModal.notes}</label>
+            <textarea id="hub-q-notes" name="notes" class="form-textarea" placeholder="${escapeAttribute(dict.quoteModal.notes)}"></textarea>
+          </div>
+          <button type="submit" class="btn-clay hub-quote-submit">${dict.quoteModal.whatsappSubmit}</button>
+          <p class="hub-quote-disclaimer">${dict.quoteModal.disclaimer}</p>
+        </form>
+      </div>
+    `);
+  }
+
+  return '';
+}
+
+function renderHubPage(hubKey, lang) {
+  const hub = hubs[hubKey];
+  if (!hub) throw new Error(`Unknown hub key: ${hubKey}`);
+  const dict = i18n[lang];
+  let renderedIndex = 0;
+  const content = (hub.sections || []).map(section => {
+    const surfaceClass = renderedIndex % 2 === 0 ? 'section--sand' : 'section--forest';
+    const html = renderHubSection(section, {
+      hub,
+      lang,
+      dict,
+      headingId: `hub-${hub.slug}-${section.type}-title`,
+      surfaceClass
+    });
+    if (html) renderedIndex += 1;
+    return html;
+  }).filter(Boolean).join('\n');
+
+  const quoteCta = localizedText(hub.hero.quoteCta, lang, dict.hero.cta);
+  const waLabel = localizedText(hub.hero.whatsappLabel, lang, 'WhatsApp');
+  const heroActionsHtml = `
+    <button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote" data-service="${escapeAttribute(hub.quoteServiceSlug)}">${quoteCta}</button>
+    <a href="https://wa.me/${site.business.whatsapp}" target="_blank" rel="noopener noreferrer" class="btn-ghost hero-btn-wa">${waLabel}</a>
+  `;
+
+  return renderPage({
+    lang,
+    slug: hub.slug,
+    title: localizedText(hub.seo.title, lang),
+    description: localizedText(hub.seo.description, lang),
+    heroImage: hub.hero.image,
+    heroAlt: localizedText(hub.hero.alt, lang),
+    heroTitle: localizedText(hub.hero.title, lang),
+    heroTagline: localizedText(hub.hero.promise, lang),
+    heroClass: 'hero--hub',
+    heroActionsHtml,
+    activeNav: hub.activeNav,
+    content
+  });
+}
+
+generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, realTestimonials, hubs, renderHubPage, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc });
