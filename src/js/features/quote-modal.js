@@ -74,23 +74,17 @@ export function initializeQuoteModal() {
 
   const submitWhatsAppQuote = (form) => {
     const formData = new FormData(form);
-    const lines = [
-      `Bonjour Nadia, je souhaite un devis pour Marrakech Séminaires Maisons d'Hôtes :`
-    ];
-    const fields = [
-      ['villa', 'Lieu'],
-      ['fullName', 'Nom'],
-      ['phone', 'Téléphone'],
-      ['eventType', 'Événement'],
-      ['guests', 'Invités/Chambres'],
-      ['guestCount', "Nombre d'invités"],
-      ['dates', 'Période'],
-      ['season', 'Saison souhaitée'],
-      ['nights', 'Nombre de nuits'],
-      ['budget', 'Budget estimé'],
-      ['notes', 'Précisions']
-    ];
-    fields.forEach(([key, label]) => {
+    const language = document.documentElement.lang;
+    const copy = {
+      fr: { intro: 'Bonjour, je souhaite un devis pour Marrakech Séminaire :', fields: [['villa', 'Lieu'], ['fullName', 'Nom'], ['phone', 'Téléphone'], ['eventType', 'Événement'], ['guests', 'Invités/Chambres'], ['guestCount', "Nombre d'invités"], ['dates', 'Période'], ['season', 'Saison souhaitée'], ['nights', 'Nombre de nuits'], ['budget', 'Fourchette budgétaire'], ['notes', 'Précisions']] },
+      en: { intro: 'Hello, I would like a quote from Marrakech Séminaire:', fields: [['villa', 'Venue'], ['fullName', 'Name'], ['phone', 'Phone'], ['eventType', 'Event'], ['guests', 'Guests/Bedrooms'], ['guestCount', 'Guest count'], ['dates', 'Dates'], ['season', 'Preferred season'], ['nights', 'Number of nights'], ['budget', 'Budget range'], ['notes', 'Details']] },
+      es: { intro: 'Hola, quisiera solicitar un presupuesto a Marrakech Séminaire:', fields: [['villa', 'Lugar'], ['fullName', 'Nombre'], ['phone', 'Teléfono'], ['eventType', 'Evento'], ['guests', 'Invitados/Habitaciones'], ['guestCount', 'Número de invitados'], ['dates', 'Fechas'], ['season', 'Temporada deseada'], ['nights', 'Número de noches'], ['budget', 'Presupuesto estimado'], ['notes', 'Detalles']] }
+    }[language] || {
+      intro: 'Bonjour, je souhaite un devis pour Marrakech Séminaire:',
+      fields: [['villa', 'Lieu'], ['fullName', 'Nom'], ['phone', 'Téléphone'], ['eventType', 'Événement'], ['guests', 'Invités/Chambres'], ['guestCount', "Nombre d'invités"], ['dates', 'Période'], ['season', 'Saison souhaitée'], ['nights', 'Nombre de nuits'], ['budget', 'Fourchette budgétaire'], ['notes', 'Précisions']]
+    };
+    const lines = [copy.intro];
+    copy.fields.forEach(([key, label]) => {
       const val = String(formData.get(key) || '').trim();
       if (val) lines.push(`- ${label} : ${val}`);
     });

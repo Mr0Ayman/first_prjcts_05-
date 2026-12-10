@@ -107,6 +107,7 @@
     "phone": "Phone Number",
     "eventType": "Event Type",
     "guests": "Number of guests / bedrooms",
+    "guestsPlaceholder": "e.g. 30 guests / 15 bedrooms",
     "dates": "Desired dates",
     "notes": "Specific requests or details",
     "submit": "Submit Request",

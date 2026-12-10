@@ -38,9 +38,9 @@
         "es": "Seminarios en Marrakech | Marrakech Séminaire"
       },
       "description": {
-        "fr": "Organisez votre séminaire d'entreprise à Marrakech dans une villa privatisée de 5 à 60 chambres avec l'accompagnement de Nadia.",
-        "en": "Host your corporate seminar in Marrakech in an exclusive 5 to 60 bedroom villa with coordination by Nadia.",
-        "es": "Organice su seminario de empresa en Marrakech en una villa privada de 5 a 60 habitaciones con coordinación de Nadia."
+        "fr": "Organisez votre séminaire à Marrakech dans un lieu privatisé avec l'accompagnement de Nadia.",
+        "en": "Plan your seminar in a private Marrakech venue with support from Nadia.",
+        "es": "Organice su seminario en un espacio privado de Marrakech con el acompañamiento de Nadia."
       }
     },
     "sections": [
@@ -96,9 +96,9 @@
               "es": "Las comidas"
             },
             "text": {
-              "fr": "Cuisine marocaine et dégustations orientales préparées par nos équipes, avec prise en compte des allergies et régimes.",
-              "en": "Moroccan cuisine and oriental tastings prepared by our kitchen teams, with allergies and diets accommodated.",
-              "es": "Cocina marroquí y degustaciones orientales preparadas por nuestros equipos, atendiendo alergias y dietas."
+              "fr": "Cuisine marocaine et dégustations orientales pour les repas de votre équipe.",
+              "en": "Moroccan cuisine and oriental tastings for your team's meals.",
+              "es": "Cocina marroquí y degustaciones orientales para las comidas de su equipo."
             }
           },
           {
@@ -109,9 +109,9 @@
               "es": "El traslado al aeropuerto"
             },
             "text": {
-              "fr": "La prise en charge dès l'aéroport avec nos prestataires de transport.",
-              "en": "Airport pickup coordinated with our transport partners.",
-              "es": "Recogida en el aeropuerto con nuestros proveedores de transporte."
+              "fr": "Accueil de votre équipe dès son arrivée à l'aéroport.",
+              "en": "A welcome for your team on arrival at the airport.",
+              "es": "Recepción de su equipo a su llegada al aeropuerto."
             }
           },
           {
@@ -122,9 +122,9 @@
               "es": "Organizadora dedicada"
             },
             "text": {
-              "fr": "Nadia est votre interlocutrice unique et supervise nos équipes sur place durant tout le séjour.",
-              "en": "Nadia is your single contact and supervises our on-site teams throughout your stay.",
-              "es": "Nadia es su única interlocutora y supervisa a nuestros equipos durante toda la estancia."
+              "fr": "Nadia est votre organisatrice dédiée et votre interlocutrice principale.",
+              "en": "Nadia is your dedicated organiser and main point of contact.",
+              "es": "Nadia es su organizadora dedicada y su principal interlocutora."
             }
           },
           {
@@ -159,7 +159,6 @@
           "en": "Across two days — every slot adapts to your goals and schedule.",
           "es": "En dos días — cada franja se adapta a sus objetivos y horarios."
         },
-        "reuseDemoTimeline": true,
         "days": [
           {
             "title": {
@@ -167,17 +166,79 @@
               "en": "Day 1",
               "es": "Día 1"
             },
-            "useDemoSeminarTimeline": true,
             "items": [
-              { "time": "08:30", "text": { "fr": "Accueil et café", "en": "Welcome and coffee", "es": "Bienvenida y café" } },
-              { "time": "09:00", "text": { "fr": "Première session de travail", "en": "First working session", "es": "Primera sesión de trabajo" } },
-              { "time": "10:30", "text": { "fr": "Pause café", "en": "Coffee break", "es": "Pausa de café" } },
-              { "time": "11:00", "text": { "fr": "Ateliers et échanges", "en": "Workshops and discussion", "es": "Talleres e intercambio" } },
-              { "time": "12:30", "text": { "fr": "Déjeuner", "en": "Lunch", "es": "Almuerzo" } },
-              { "time": "14:00", "text": { "fr": "Reprise des sessions", "en": "Afternoon sessions", "es": "Reanudación de las sesiones" } },
-              { "time": "16:00", "text": { "fr": "Pause et activité d'équipe", "en": "Break and team activity", "es": "Pausa y actividad de equipo" } },
-              { "time": "19:30", "text": { "fr": "Dîner", "en": "Dinner", "es": "Cena" } },
-              { "time": "22:00", "text": { "fr": "Fin de journée", "en": "End of day", "es": "Fin de la jornada" } }
+              {
+                "time": "08:30",
+                "text": {
+                  "fr": "Accueil et café",
+                  "en": "Welcome and coffee",
+                  "es": "Bienvenida y café"
+                }
+              },
+              {
+                "time": "09:00",
+                "text": {
+                  "fr": "Première session de travail",
+                  "en": "First working session",
+                  "es": "Primera sesión de trabajo"
+                }
+              },
+              {
+                "time": "10:30",
+                "text": {
+                  "fr": "Pause café",
+                  "en": "Coffee break",
+                  "es": "Pausa de café"
+                }
+              },
+              {
+                "time": "11:00",
+                "text": {
+                  "fr": "Ateliers et échanges",
+                  "en": "Workshops and discussion",
+                  "es": "Talleres e intercambio"
+                }
+              },
+              {
+                "time": "12:30",
+                "text": {
+                  "fr": "Déjeuner",
+                  "en": "Lunch",
+                  "es": "Almuerzo"
+                }
+              },
+              {
+                "time": "14:00",
+                "text": {
+                  "fr": "Reprise des sessions",
+                  "en": "Afternoon sessions",
+                  "es": "Reanudación de las sesiones"
+                }
+              },
+              {
+                "time": "16:00",
+                "text": {
+                  "fr": "Pause et activité d'équipe",
+                  "en": "Break and team activity",
+                  "es": "Pausa y actividad de equipo"
+                }
+              },
+              {
+                "time": "19:30",
+                "text": {
+                  "fr": "Dîner",
+                  "en": "Dinner",
+                  "es": "Cena"
+                }
+              },
+              {
+                "time": "22:00",
+                "text": {
+                  "fr": "Fin de journée",
+                  "en": "End of day",
+                  "es": "Fin de la jornada"
+                }
+              }
             ]
           },
           {
@@ -187,12 +248,54 @@
               "es": "Día 2"
             },
             "items": [
-              { "time": "09:00", "text": { "fr": "Session de travail matinale", "en": "Morning working session", "es": "Sesión de trabajo matinal" } },
-              { "time": "10:30", "text": { "fr": "Pause café", "en": "Coffee break", "es": "Pausa de café" } },
-              { "time": "11:00", "text": { "fr": "Ateliers et synthèse", "en": "Workshops and wrap-up", "es": "Talleres y síntesis" } },
-              { "time": "12:30", "text": { "fr": "Déjeuner oriental", "en": "Oriental lunch", "es": "Almuerzo oriental" } },
-              { "time": "14:30", "text": { "fr": "Activité d'équipe ou excursion dans le désert d'Agafay", "en": "Team activity or excursion in the Agafay desert", "es": "Actividad de equipo o excursión al desierto de Agafay" } },
-              { "time": "17:30", "text": { "fr": "Transfert vers l'aéroport", "en": "Airport transfer", "es": "Traslado al aeropuerto" } }
+              {
+                "time": "09:00",
+                "text": {
+                  "fr": "Session de travail matinale",
+                  "en": "Morning working session",
+                  "es": "Sesión de trabajo matinal"
+                }
+              },
+              {
+                "time": "10:30",
+                "text": {
+                  "fr": "Pause café",
+                  "en": "Coffee break",
+                  "es": "Pausa de café"
+                }
+              },
+              {
+                "time": "11:00",
+                "text": {
+                  "fr": "Ateliers et synthèse",
+                  "en": "Workshops and wrap-up",
+                  "es": "Talleres y síntesis"
+                }
+              },
+              {
+                "time": "12:30",
+                "text": {
+                  "fr": "Déjeuner oriental",
+                  "en": "Oriental lunch",
+                  "es": "Almuerzo oriental"
+                }
+              },
+              {
+                "time": "14:30",
+                "text": {
+                  "fr": "Activité d'équipe ou excursion dans le désert d'Agafay",
+                  "en": "Team activity or excursion in the Agafay desert",
+                  "es": "Actividad de equipo o excursión al desierto de Agafay"
+                }
+              },
+              {
+                "time": "17:30",
+                "text": {
+                  "fr": "Transfert vers l'aéroport",
+                  "en": "Airport transfer",
+                  "es": "Traslado al aeropuerto"
+                }
+              }
             ]
           }
         ],
@@ -323,9 +426,7 @@
       }
     ],
     "todo": {
-      "programme": "TODO_CLIENT: validate programme",
-      "proof": "TODO_CLIENT: real client testimonials (consent: true) and client logos",
-      "equipmentSpecs": "TODO_CLIENT: verify meeting room audio-visual equipment per property"
+      "proof": "TODO_CLIENT: real client testimonials (consent: true) and client logos"
     }
   },
   "mariages-evenements": {
@@ -345,9 +446,9 @@
         "es": "Bodas Mil y Una Noches y Eventos Privados"
       },
       "promise": {
-        "fr": "Votre mariage Mille et Une Nuits et vos célébrations jusqu'à 60 couchages en exclusivité à Marrakech.",
-        "en": "Your Arabian Nights wedding and private celebrations up to 60 beds in exclusive Marrakech villas.",
-        "es": "Su boda de Las Mil y Una Noches y celebraciones privadas de hasta 60 camas en exclusiva en Marrakech."
+        "fr": "Célébrez votre mariage Mille et Une Nuits dans un lieu privatisé à Marrakech.",
+        "en": "Celebrate your Arabian Nights wedding in a private Marrakech venue.",
+        "es": "Celebre su boda de Las Mil y Una Noches en un espacio privado de Marrakech."
       },
       "quoteCta": {
         "fr": "Demander un devis",
@@ -367,9 +468,9 @@
         "es": "Bodas y Eventos en Marrakech | Marrakech Séminaire"
       },
       "description": {
-        "fr": "Célébrez votre mariage Mille et Une Nuits, anniversaire ou fête de famille à Marrakech jusqu'à 60 couchages avec Nadia.",
-        "en": "Celebrate your Arabian Nights wedding, birthday or family party in Marrakech up to 60 beds with Nadia.",
-        "es": "Celebre su boda Mil y Una Noches, cumpleaños o fiesta familiar en Marrakech con hasta 60 camas con Nadia."
+        "fr": "Célébrez votre mariage, anniversaire ou fête de famille à Marrakech dans un lieu privatisé avec Nadia.",
+        "en": "Celebrate your wedding, birthday or family gathering in a private Marrakech venue with Nadia.",
+        "es": "Celebre su boda, cumpleaños o reunión familiar en un espacio privado de Marrakech con Nadia."
       }
     },
     "sections": [
@@ -387,14 +488,14 @@
         },
         "paragraphs": [
           {
-            "fr": "Votre mariage ne se vit qu'une fois. C'est l'occasion de réunir ceux que vous aimez dans un lieu à la hauteur de votre histoire, avec une soirée mille et une nuit dont chacun se souviendra. Que vous ayez besoin de 60 couchages ou d'une villa plus intimiste, nous avons la propriété adaptée.",
-            "en": "Your wedding is a once-in-a-lifetime milestone. It is your opportunity to bring together those you cherish most in a venue worthy of your love story, celebrating with an Arabian Nights evening that everyone will cherish. Whether you require accommodations for 60 guests or a more intimate private riad, we provide the tailor-made estate.",
-            "es": "Su boda se vive solo una vez. Es la ocasión de reunir a quienes más ama en un lugar a la altura de su historia, con una noche de mil y una noches que todos recordarán. Ya sea que necesite 60 camas o una villa más íntima, disponemos de la propiedad idónea."
+            "fr": "Votre mariage Mille et Une Nuits réunit vos proches dans un lieu privatisé à Marrakech. Nous vous accompagnons dans la préparation d'une célébration pensée autour de vos envies.",
+            "en": "An Arabian Nights wedding brings your loved ones together in a private Marrakech venue. We help you plan a celebration shaped around your wishes.",
+            "es": "Una boda de Las Mil y Una Noches reúne a sus seres queridos en un espacio privado de Marrakech. Le acompañamos para preparar una celebración a su gusto."
           },
           {
-            "fr": "Accueil de vos invités dès l'aéroport, dégustations orientales préparées par nos équipes cuisines avec prise en compte des régimes et allergies, et soirée animée par nos DJ, cracheur de feu et groupe folklorique : chaque instant se déroule dans une villa privatisée rien que pour vous.",
-            "en": "Airport pickup for your guests, oriental tastings prepared by our kitchen teams with dietary needs accommodated, and evening celebrations with our DJs, fire performer and folklore troupe: every moment unfolds in a villa privatised solely for you.",
-            "es": "Recogida de sus invitados en el aeropuerto, degustaciones orientales preparadas por nuestros equipos de cocina atendiendo alergias y dietas, y velada con DJ, tragafuegos y grupo folclórico: cada instante se vive en una villa privatizada solo para ustedes."
+            "fr": "Accueil à l'aéroport, cuisine orientale et animations avec DJ, cracheur de feu ou groupe folklorique : Nadia coordonne les services choisis pour votre réception.",
+            "en": "Airport welcome, oriental cuisine and entertainment with a DJ, fire performer or folklore group: Nadia coordinates the services chosen for your celebration.",
+            "es": "Recepción en el aeropuerto, cocina oriental y animación con DJ, tragafuegos o grupo folclórico: Nadia coordina los servicios elegidos para su celebración."
           }
         ],
         "albumSlug": "mariages",
@@ -417,9 +518,9 @@
           "es": "Nadia, su organizadora dedicada"
         },
         "text": {
-          "fr": "Avec nous, vous n'avez qu'un seul interlocuteur et nous nous occupons de tout. Notre équipe professionnelle sur place est supervisée par Nadia, votre organisatrice d'événements, qui reste votre relais privilégié tout au long de votre séjour pour que vous puissiez profiter pleinement de votre famille et de vos amis.",
-          "en": "With us, you have a single dedicated contact and we take care of everything. Our professional on-site team is supervised by Nadia, your event organiser, who remains your trusted point of contact throughout your stay so you can fully enjoy your family and friends.",
-          "es": "Con nosotros cuenta con un único interlocutor y nos encargamos de todo. Nuestro equipo profesional en el lugar está supervisado por Nadia, su organizadora de eventos, quien será su enlace privilegiado durante toda su estancia para que disfrute plenamente de su familia y amigos."
+          "fr": "Nadia est votre organisatrice dédiée et votre interlocutrice principale pour préparer votre célébration.",
+          "en": "Nadia is your dedicated organiser and main point of contact as you plan your celebration.",
+          "es": "Nadia es su organizadora dedicada y su principal interlocutora para preparar su celebración."
         },
         "highlights": [
           {
@@ -428,14 +529,9 @@
             "es": "Un único interlocutor desde la preparación hasta la estancia"
           },
           {
-            "fr": "Coordination des transferts, de la cuisine et des animations sur place",
-            "en": "On-site coordination of transfers, catering and entertainment",
-            "es": "Coordinación in situ de traslados, cocina y animaciones"
-          },
-          {
-            "fr": "Prise en compte des allergies et régimes alimentaires sur demande",
-            "en": "Allergies and dietary requirements accommodated on request",
-            "es": "Atención a alergias y dietas especiales bajo petición"
+            "fr": "Coordination des services retenus pour votre célébration",
+            "en": "Coordination of the services selected for your celebration",
+            "es": "Coordinación de los servicios elegidos para su celebración"
           }
         ],
         "contactCta": {
@@ -598,8 +694,7 @@
       }
     ],
     "todo": {
-      "proof": "TODO_CLIENT: real wedding and private event testimonials (consent: true) and client logos",
-      "organiserPhoto": "TODO_CLIENT: portrait photo of Nadia (optional)"
+      "proof": "TODO_CLIENT: real wedding and private event testimonials (consent: true) and client logos"
     }
   }
 }
