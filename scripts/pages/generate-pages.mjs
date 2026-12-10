@@ -33,137 +33,84 @@ languages.forEach(lang => {
   const illustrationNames = ['jemaa-el-fna.webp', 'atlas-villa.webp', 'majorelle.webp', 'riad.webp'];
   const useIllustrations = illustrationNames.every(name => fs.existsSync(path.join('images', 'marrakech-illustrations', name)));
   const homeEventPhotos = site.albums.flatMap(album => album.photos).slice(0, 6);
+  const homeLabels = dict.homeSections;
+  const villaDetailBySlug = new Map(villas.map(item => [item.slug, item]));
   const homeContent = `
+    <section class="section section--deep home-paths" aria-label="${homeLabels.pathsLabel}">
+      <div class="container home-path-grid">
+        ${[
+          { title: homeLabels.seminarPath, text: homeLabels.seminarPathText, href: 'seminaires', property: site.properties.find(item => item.slug === 'palais-paradis-hotel') },
+          { title: homeLabels.weddingPath, text: homeLabels.weddingPathText, href: 'mariages-evenements', property: site.properties.find(item => item.slug === 'les-lys-magiques') }
+        ].map(pathway => {
+          const image = getImageInfo(pathway.property.image);
+          return `<a class="home-path-card" href="${urlFor(lang, pathway.href)}"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="(max-width: 700px) 100vw, 50vw"` : ''} alt="${escapeAttribute(pathway.property.alt[lang] || pathway.property.alt.fr)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"><span class="home-path-copy"><strong>${pathway.title}</strong><span>${pathway.text}</span></span></a>`;
+        }).join('')}
+      </div>
+    </section>
+
+    <section class="home-proof-strip" aria-label="${homeLabels.keyFigures}">
+      <div class="container home-proof-grid">
+        <div class="home-proof-item"><strong>${site.properties.length}</strong><span>${lang === 'fr' ? 'établissements' : lang === 'es' ? 'establecimientos' : 'venues'}</span></div>
+        <div class="home-proof-item"><strong>${languages.length}</strong><span>${lang === 'fr' ? 'langues parlées' : lang === 'es' ? 'idiomas disponibles' : 'languages'}</span></div>
+      </div>
+    </section>
+
     <section class="section section--sand home-intro" aria-labelledby="intro-title">
       <div class="container">
-        <div class="sec-header" data-label="${dict.intro.label}">
-          <h2 id="intro-title" class="sec-title">${dict.intro.title}</h2>
-          <div class="sec-divider" aria-hidden="true"></div>
-        </div>
-        <div class="intro-lead">
-          <p>${dict.intro.p1}</p>
-          <p>${dict.intro.p2}</p>
+        <div class="sec-header" data-label="${dict.intro.label}"><h2 id="intro-title" class="sec-title">${dict.intro.title}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+        <div class="intro-lead"><p>${dict.intro.p1}</p><p>${dict.intro.p2}</p></div>
+      </div>
+    </section>
+
+    <section class="section section--sand home-process" aria-labelledby="home-process-title">
+      <div class="container">
+        <div class="sec-header" data-label="${homeLabels.howLabel}"><h2 id="home-process-title" class="sec-title">${homeLabels.howTitle}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+        <div class="home-process-grid">
+          <article class="home-process-card"><span>01</span><h3>${homeLabels.stepOneTitle}</h3><p>${homeLabels.stepOneText}</p></article>
+          <article class="home-process-card"><span>02</span><h3>${homeLabels.stepTwoTitle}</h3><p>${homeLabels.stepTwoText}</p></article>
+          <article class="home-process-card"><span>03</span><h3>${homeLabels.stepThreeTitle}</h3><p>${homeLabels.stepThreeText}</p></article>
         </div>
       </div>
     </section>
 
-    <section class="section section--deep home-metrics-section" aria-labelledby="home-metrics-title">
+    <section id="nos-villas" class="section section--sand home-villas-grid-section" aria-labelledby="home-villas-title">
       <div class="container">
-        <div class="sec-header"><span class="section-label">${lang === 'fr' ? 'Repères' : lang === 'es' ? 'En cifras' : 'At a glance'}</span><h2 id="home-metrics-title" class="sec-title">${lang === 'fr' ? 'Chiffres clés' : lang === 'es' ? 'Cifras clave' : 'Key figures'}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="home-metrics-grid">
-          ${demo.homeMetrics.items.map(item => `<div class="home-metric"><strong>${item.value}</strong><span>${item.label[lang]}</span></div>`).join('')}
-          <div class="home-metric"><strong>${site.properties.length}</strong><span>${lang === 'fr' ? 'établissements' : lang === 'es' ? 'establecimientos' : 'properties'}</span></div>
-          <div class="home-metric"><strong>${languages.length}</strong><span>${lang === 'fr' ? 'langues parlées' : lang === 'es' ? 'idiomas hablados' : 'languages spoken'}</span></div>
+        <div class="sec-header" data-label="${dict.sections.propertiesLabel}"><h2 id="home-villas-title" class="sec-title">${homeLabels.venues}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+        <div class="home-villas-grid">
+          ${site.properties.map(prop => {
+            const details = villaDetailBySlug.get(prop.slug);
+            const image = getImageInfo(prop.image);
+            const bestFor = showHomeDemo ? (details?.idealFor?.[lang] || []).map(slug => servicesData[slug]?.title?.[lang]).filter(Boolean) : [];
+            const price = details?.priceFrom?.amount ? `${details.priceFrom.amount} ${details.priceFrom.currency || ''}`.trim() : '';
+            return `<article class="home-villa-card"><a href="${urlFor(lang, `villas/${prop.slug}`)}" class="home-villa-media"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw"` : ''} alt="${escapeAttribute(prop.alt[lang] || prop.alt.fr)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"></a><div class="home-villa-copy"><h3><a href="${urlFor(lang, `villas/${prop.slug}`)}">${prop.name}</a></h3><p class="home-villa-rooms">${prop.capacity}</p>${bestFor.length ? `<div class="home-villa-tags"><span>${homeLabels.bestFor}:</span> ${bestFor.join(' · ')}</div>` : ''}${price ? `<p class="home-villa-price">${price}</p>` : ''}<a class="btn-ghost home-villa-link" href="${urlFor(lang, `villas/${prop.slug}`)}">${lang === 'fr' ? 'Voir la villa' : lang === 'es' ? 'Ver la villa' : 'View villa'}</a></div></article>`;
+          }).join('')}
         </div>
+        <a class="btn-gold home-all-villas" href="${urlFor(lang, 'villas')}">${homeLabels.allVillas}</a>
       </div>
     </section>
 
     <section class="section section--forest home-services" aria-labelledby="home-services-title">
       <div class="container">
-        <div class="sec-header" data-label="${dict.intro.servicesLabel}">
-          <h2 id="home-services-title" class="sec-title">${dict.intro.servicesTitle}</h2>
-          <div class="sec-divider" aria-hidden="true"></div>
-        </div>
+        <div class="sec-header" data-label="${homeLabels.serviceLabel}"><h2 id="home-services-title" class="sec-title">${homeLabels.includedServices}</h2><div class="sec-divider" aria-hidden="true"></div></div>
         <div class="services-grid">
-          <div class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17.8 19.2-1.6-8.2 3.5-3.5a2.1 2.1 0 0 0-3-3L13.2 8l-8.2-1.8a1 1 0 0 0-1.1.5l-.3.5a1 1 0 0 0 .3 1.4L9 12l-2 3H4l-1 2 5 1 1 5 2-1v-3l3-2 3.8 5.5a1 1 0 0 0 1.4.3l.5-.3a1 1 0 0 0 .1-1.3Z"/></svg>
-            <h3 class="service-card-title">${dict.intro.s1Title}</h3>
-            <p class="service-card-text">${dict.intro.s1}</p>
-          </div>
-          <div class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 2-2.3 2.3a3 3 0 0 0 4.2 4.2L20.2 6"/><path d="m15 5 4 4M2 22l9.6-9.6M5.5 8.5l4 4M2 2l8 8M14 14l8 8M3 3l5 5"/><path d="M7.5 12.5 4 16l4 4 3.5-3.5"/></svg>
-            <h3 class="service-card-title">${dict.intro.s2Title}</h3>
-            <p class="service-card-text">${dict.intro.s2}</p>
-          </div>
-          <div class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
-            <h3 class="service-card-title">${dict.intro.s3Title}</h3>
-            <p class="service-card-text">${dict.intro.s3}</p>
-          </div>
-          <div class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
-            <h3 class="service-card-title">${dict.intro.s4Title}</h3>
-            <p class="service-card-text">${dict.intro.s4}</p>
-          </div>
+          <article class="service-card"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12 22 3 14 22l-3-8-9-2Z"/><path d="m11 14 5-5"/></svg><h3 class="service-card-title">${dict.intro.s1Title}</h3><p class="service-card-text">${dict.intro.s1}</p></article>
+          <article class="service-card"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M21 2v20M21 2c-4 3-4 9 0 11"/></svg><h3 class="service-card-title">${dict.intro.s2Title}</h3><p class="service-card-text">${dict.intro.s2}</p></article>
+          <article class="service-card"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg><h3 class="service-card-title">${dict.intro.s3Title}</h3><p class="service-card-text">${dict.intro.s3}</p></article>
+          <article class="service-card"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><h3 class="service-card-title">${dict.intro.s4Title}</h3><p class="service-card-text">${dict.intro.s4}</p></article>
+          <article class="service-card"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></svg><h3 class="service-card-title">${homeLabels.exclusiveTitle}</h3><p class="service-card-text">${homeLabels.exclusiveText}</p></article>
         </div>
+        <a class="btn-ghost home-services-link" href="${urlFor(lang, 'nos-services')}">${homeLabels.viewServices}</a>
       </div>
     </section>
-
-    <!-- Establishments — SAND section -->
-    <section id="nos-villas" class="section section--sand" aria-labelledby="properties-title">
-      <div class="container">
-        <div class="sec-header" data-label="${dict.sections.propertiesLabel}">
-          <h2 id="properties-title" class="sec-title">${dict.sections.ourProperties}</h2>
-          <div class="sec-divider" aria-hidden="true"></div>
-        </div>
-      </div>
-
-      <div class="villa-display" data-villa-display>
-        <div class="villa-carousel-island-root" data-villa-carousel-island aria-label="${dict.sections.ourProperties}"></div>
-        <!-- Fallback only: feeds the ring its data, and shows as a plain grid if JS fails -->
-        <nav class="villa-fallback" data-villa-fallback aria-label="${dict.sections.ourProperties}">
-          ${site.properties.map((prop, index) => `
-          <a href="${urlFor(lang, 'villas/' + prop.slug)}" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
-            <span class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525"></span>
-            <span class="property-body"><span><span class="property-title">${prop.name}</span><span class="villa-capacity">${prop.capacity}</span></span></span>
-          </a>`).join('')}
-        </nav>
-      </div>
-    </section>
-
-    ${showHomeDemo ? `
-    <section class="section section--forest demo-home-section" aria-labelledby="why-choose-title">
-      <div class="container">
-        <div class="sec-header"><span class="section-label">${homeExtra.why[lang]}</span><h2 id="why-choose-title" class="sec-title">${homeExtra.why[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="demo-card-grid demo-card-grid--four">${homeExtra.whyCards.filter(card => card.demo !== false).map(card => `<article class="qwen-line-card"><span class="demo-card-icon">${inlineIcon(card.icon)}</span><h3>${card.title[lang]}</h3><p>${card.text[lang]}</p></article>`).join('')}</div>
-      </div>
-    </section>
-
-    <section class="section section--sand demo-home-section" aria-labelledby="experiences-title">
-      <div class="container">
-        <div class="sec-header"><span class="section-label">${homeExtra.experiencesTitle[lang]}</span><h2 id="experiences-title" class="sec-title">${homeExtra.experiencesTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="demo-card-grid demo-card-grid--experiences">${homeExtra.experiences.filter(item => item.demo !== false).map((item, index) => {
-          const imagePath = item.image ? path.join('images', 'marrakech-illustrations', item.image) : '';
-          const imageSrc = useIllustrations && index < 4 && fs.existsSync(imagePath) ? `/images/marrakech-illustrations/${item.image}` : '';
-          const image = imageSrc ? getImageInfo(imageSrc) : null;
-          return `<article class="qwen-line-card experience-card">${image ? `<img class="experience-image" src="${image.src}" alt="" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">` : `<span class="demo-card-icon">${inlineIcon(item.icon)}</span>`}<span class="demo-request-label">${homeExtra.request[lang]}</span><h3>${item.title[lang]}</h3><p>${item.text[lang]}</p></article>`;
-        }).join('')}</div>
-      </div>
-    </section>` : ''}
 
     ${realTestimonials.length ? `
-    <section class="section section--forest" aria-labelledby="testimonials-title">
-      <div class="container">
-        <div class="sec-header"><span class="section-label">${i18n[lang].sections.testimonials}</span><h2 id="testimonials-title" class="sec-title">${i18n[lang].sections.testimonials}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="demo-card-grid demo-card-grid--three">${realTestimonials.map(item => `<article class="qwen-line-card testimonial-card"><h3>${item.firstName}</h3><p class="testimonial-role">${item.company || item.eventType?.[lang] || item.eventType}</p><blockquote>${item.text[lang]}</blockquote></article>`).join('')}</div>
-      </div>
-    </section>` : ''}
+    <section class="section section--forest" aria-labelledby="testimonials-title"><div class="container"><div class="sec-header"><span class="section-label">${i18n[lang].sections.testimonials}</span><h2 id="testimonials-title" class="sec-title">${i18n[lang].sections.testimonials}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="demo-card-grid demo-card-grid--three">${realTestimonials.map(item => `<article class="qwen-line-card testimonial-card"><h3>${item.firstName}</h3><p class="testimonial-role">${item.company || item.eventType?.[lang] || item.eventType}</p><blockquote>${item.text[lang]}</blockquote></article>`).join('')}</div></div></section>` : ''}
 
     ${homeEventPhotos.length ? `
-    <section class="section section--sand demo-home-section" aria-labelledby="home-events-strip-title">
-      <div class="container">
-        <div class="sec-header"><span class="section-label">${homeExtra.eventsTitle[lang]}</span><h2 id="home-events-strip-title" class="sec-title">${homeExtra.eventsTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="home-event-strip">${homeEventPhotos.map(photo => { const info = getImageInfo(photo.src); return `<a href="${urlFor(lang, 'galerie')}" aria-label="${photo.alt[lang] || photo.alt.fr}"><img src="${info.src}"${info.srcset ? ` srcset="${info.srcset}" sizes="(max-width:700px) 45vw, 16vw"` : ''} alt="${photo.alt[lang] || photo.alt.fr}" width="${info.width}" height="${info.height}" loading="lazy" decoding="async"></a>`; }).join('')}</div>
-      </div>
-    </section>` : ''}
+    <section class="section section--sand home-events" aria-labelledby="home-events-title"><div class="container"><div class="sec-header" data-label="${homeLabels.eventsLabel}"><h2 id="home-events-title" class="sec-title">${homeLabels.eventsTitle}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="home-event-strip">${homeEventPhotos.map(photo => { const info = getImageInfo(photo.src); return `<a href="${urlFor(lang, 'galerie')}" aria-label="${photo.alt[lang] || photo.alt.fr}"><img src="${info.src}"${info.srcset ? ` srcset="${info.srcset}" sizes="(max-width:700px) 45vw, 16vw"` : ''} alt="${photo.alt[lang] || photo.alt.fr}" width="${info.width}" height="${info.height}" loading="lazy" decoding="async"></a>`; }).join('')}</div><div class="events-teaser-box"><p>${dict.sections.eventsTeaserText}</p><a href="${urlFor(lang, 'galerie')}" class="btn-gold">${dict.sections.eventsTeaserBtn}</a></div></div></section>` : ''}
 
-    <!-- Events Gallery Teaser Banner — FOREST section -->
-    <section class="section section--forest" style="padding-top: 20px;">
-      <div class="container">
-        <div class="events-teaser-box">
-          <div class="sec-header" data-label="${dict.sections.eventsLabel}">
-            <h2 class="sec-title">${dict.sections.eventsTeaser}</h2>
-            <div class="sec-divider" aria-hidden="true"></div>
-          </div>
-          <p>${dict.sections.eventsTeaserText}</p>
-          <a href="${urlFor(lang, 'galerie')}" class="btn-gold">
-            ${dict.sections.eventsTeaserBtn}
-          </a>
-        </div>
-      </div>
-    </section>
+    <section class="section section--deep home-closing" aria-labelledby="home-closing-title"><div class="container"><div class="sec-header"><h2 id="home-closing-title" class="sec-title">${homeLabels.closingTitle}</h2><div class="sec-divider" aria-hidden="true"></div></div><p>${homeLabels.closingText}</p><div class="home-closing-actions"><button type="button" class="btn-gold js-open-quote">${homeLabels.quote}</button><a class="btn-ghost" href="https://wa.me/${site.business.whatsapp}">${homeLabels.whatsapp}</a></div><div class="home-closing-phones"><span>${homeLabels.phoneLabel}:</span>${site.business.telephones.map(phone => `<a href="tel:${phone}">${phone}</a>`).join('')}</div></div></section>
   `;
-
   writeHtml('', renderPage({
     lang,
     slug: '',
@@ -321,6 +268,18 @@ languages.forEach(lang => {
         </div>
       </div>
     </div>`;
+  const servicesExperiences = showHomeDemo ? `
+    <section class="section section--sand demo-home-section" aria-labelledby="experiences-title">
+      <div class="container">
+        <div class="sec-header"><span class="section-label">${homeExtra.experiencesTitle[lang]}</span><h2 id="experiences-title" class="sec-title">${homeExtra.experiencesTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+        <div class="demo-card-grid demo-card-grid--experiences">${homeExtra.experiences.filter(item => item.demo !== false).map((item, index) => {
+          const imagePath = item.image ? path.join('images', 'marrakech-illustrations', item.image) : '';
+          const imageSrc = useIllustrations && index < 4 && fs.existsSync(imagePath) ? `/images/marrakech-illustrations/${item.image}` : '';
+          const image = imageSrc ? getImageInfo(imageSrc) : null;
+          return `<article class="qwen-line-card experience-card">${image ? `<img class="experience-image" src="${image.src}" alt="" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">` : `<span class="demo-card-icon">${inlineIcon(item.icon)}</span>`}<span class="demo-request-label">${homeExtra.request[lang]}</span><h3>${item.title[lang]}</h3><p>${item.text[lang]}</p></article>`;
+        }).join('')}</div>
+      </div>
+    </section>` : '';
   const servicesOverviewContent = `<section class="section section--sand services-landing-section">
     <div class="container services-landing-intro">
       <div class="sec-header" data-label="${dict.sections.ourServices}"><h2 class="sec-title">${landing.title}</h2><div class="sec-divider" aria-hidden="true"></div></div>
@@ -328,7 +287,7 @@ languages.forEach(lang => {
     </div>
     <div class="container">${movingCards}</div>
     <div class="container services-landing-close"><p>${landing.closing}</p><button type="button" class="btn-gold js-open-quote">${dict.hero.cta}</button></div>
-  </section>`;
+  </section>${servicesExperiences}`;
   const serviceWallHero = `<div class="services-photo-wall-layout">
     <div class="services-photo-wall" data-service-photo-wall role="group" aria-label="${landing.heroTitle}">${serviceWallHtml}</div>
     <div class="services-photo-wall-copy"><h1>${landing.heroTitle}</h1><p>${landing.heroLine}</p><button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">${dict.hero.cta}</button></div>
