@@ -3340,8 +3340,7 @@ html.intro-active .site-header, html.intro-active .top-bar { opacity: 0; }
 .hub-section.section--sand .hub-prose p { color: var(--text-on-light); }
 .hub-photo-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .hub-photo-strip-item { display: block; overflow: hidden; border: 1px solid rgba(201, 169, 110, .45); border-radius: var(--radius-md); aspect-ratio: 4 / 3; }
-.hub-photo-strip-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-smooth); }
-.hub-photo-strip-item:hover img { transform: scale(1.04); }
+.hub-photo-strip-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .hub-organiser-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 780px; margin: 0 auto; padding: clamp(24px, 4vw, 38px); border: 1px solid rgba(201, 169, 110, .4); border-radius: var(--radius-lg); background: rgba(255, 255, 255, .04); color: #f5f0e8; }
 .hub-organiser-body { display: grid; gap: 18px; }
@@ -3359,14 +3358,12 @@ html.intro-active .site-header, html.intro-active .top-bar { opacity: 0; }
 .hub-section.section--forest .hub-venue-card .villa-directory-tagline { color: rgba(245, 240, 232, .82); }
 
 .hub-addons-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.hub-addon-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-md); transition: transform var(--transition-fast), border-color var(--transition-fast); }
+.hub-addon-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-md); }
 .hub-section.section--sand .hub-addon-card { border: 1px solid rgba(10, 22, 40, .16); background: rgba(255, 255, 255, .52); color: var(--text-on-light); }
 .hub-section.section--forest .hub-addon-card { border: 1px solid rgba(201, 169, 110, .38); background: rgba(255, 255, 255, .04); color: #f5f0e8; }
-.hub-addon-card:hover { transform: translateY(-3px); border-color: var(--gold); }
 .hub-addon-card:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
 .hub-addon-media { aspect-ratio: 16 / 10; overflow: hidden; }
-.hub-addon-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-smooth); }
-.hub-addon-card:hover .hub-addon-media img { transform: scale(1.04); }
+.hub-addon-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hub-addon-body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 12px; padding: 20px; }
 .hub-addon-btn { align-self: flex-start; margin-top: auto; }
 .hub-addon-btn::after { content: ""; position: absolute; inset: 0; }

@@ -225,7 +225,7 @@ function renderHubExtraField(field, lang) {
   const fieldId = `hub-q-${field.name}`;
   const label = localizedText(field.label, lang);
   if (field.type === 'select' && Array.isArray(field.options)) {
-    return `<div class="form-group"><label class="form-label" for="${fieldId}">${label}</label><select id="${fieldId}" name="${escapeAttribute(field.name)}" class="form-select">${field.options.map(opt => `<option value="${escapeAttribute(opt.value)}">${localizedText(opt.label, lang)}</option>`).join('')}</select></div>`;
+    return `<div class="form-group"><label class="form-label" for="${fieldId}">${label}</label><select id="${fieldId}" name="${escapeAttribute(field.name)}" class="form-select">${field.options.map(opt => { const value = localizedText(opt.label, lang, opt.value); return `<option value="${escapeAttribute(value)}">${value}</option>`; }).join('')}</select></div>`;
   }
   const placeholder = localizedText(field.placeholder, lang);
   const minAttr = field.min != null ? ` min="${escapeAttribute(field.min)}"` : '';
@@ -249,12 +249,7 @@ function renderHubSection(section, { hub, lang, dict, headingId, surfaceClass })
   }
 
   if (section.type === 'programme') {
-    const days = (section.days || []).map(day => {
-      const items = day.useDemoSeminarTimeline && section.reuseDemoTimeline && Array.isArray(demo?.seminar?.timeline) && demo.seminar.timeline.length
-        ? demo.seminar.timeline
-        : (day.items || []);
-      return { title: localizedText(day.title, lang), items };
-    }).filter(day => day.items.length > 0);
+    const days = (section.days || []).map(day => ({ title: localizedText(day.title, lang), items: day.items || [] })).filter(day => day.items.length > 0);
     if (!days.length) return '';
     const note = localizedText(section.note, lang);
     return wrap(`
@@ -407,7 +402,7 @@ function renderHubSection(section, { hub, lang, dict, headingId, surfaceClass })
             </div>
             <div class="form-group">
               <label class="form-label" for="hub-q-guests">${dict.quoteModal.guests}</label>
-              <input type="text" id="hub-q-guests" name="guests" class="form-input" placeholder="ex. 30 personnes / 15 chambres">
+              <input type="text" id="hub-q-guests" name="guests" class="form-input" placeholder="${escapeAttribute(dict.quoteModal.guestsPlaceholder)}">
             </div>
             <div class="form-group">
               <label class="form-label" for="hub-q-dates">${dict.quoteModal.dates}</label>

@@ -331,7 +331,7 @@ return function renderPage({
           </div>
           <div class="form-group">
             <label class="form-label" for="q-guests">${dict.quoteModal.guests}</label>
-            <input type="text" id="q-guests" name="guests" class="form-input" placeholder="ex. 30 personnes / 15 chambres">
+            <input type="text" id="q-guests" name="guests" class="form-input" placeholder="${dict.quoteModal.guestsPlaceholder || dict.quoteModal.guests}">
           </div>
           <div class="form-group">
             <label class="form-label" for="q-dates">${dict.quoteModal.dates}</label>
