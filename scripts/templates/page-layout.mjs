@@ -19,6 +19,7 @@ return function renderPage({
   noindex = false,
   bodyClass = '',
   extraScripts = '',
+  heroActionsHtml = '',
   singleLocale = false
 }) {
   const dict = i18n[lang];
@@ -284,8 +285,8 @@ return function renderPage({
       ${isHomePage ? `<h1 class="hero-title home-intro-title"><span class="home-hero-mask"><span class="home-hero-line">Marrakech</span></span> <span class="home-hero-mask"><span class="home-hero-line">Séminaire</span></span> <span class="home-hero-mask"><em class="home-hero-line">Maison d'Hôtes</em></span></h1>` : `<h1 class="hero-title text-effect-title">${heroTitle}</h1>`}
       ${heroTagline ? `<span class="hero-tagline${isHomePage ? ' home-intro-tagline' : ''}">${heroTagline}</span>` : ''}
       <div class="hero-actions${isHomePage ? ' home-intro-actions' : ''}">
-        <button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">${dict.hero.cta}</button>
-        ${isHomePage ? `<a href="#nos-villas" class="hero-btn-villas">${dict.hero.villas}</a>` : ''}
+        ${heroActionsHtml || `<button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">${dict.hero.cta}</button>
+        ${isHomePage ? `<a href="#nos-villas" class="hero-btn-villas">${dict.hero.villas}</a>` : ''}`}
       </div>
       ${isHomePage ? `<a class="hero-scroll-indicator home-intro-scroll" href="#main-content"><span>${dict.hero.scroll}</span><i aria-hidden="true"></i></a>` : ''}
       `}
@@ -330,7 +331,7 @@ return function renderPage({
           </div>
           <div class="form-group">
             <label class="form-label" for="q-guests">${dict.quoteModal.guests}</label>
-            <input type="text" id="q-guests" name="guests" class="form-input" placeholder="ex. 30 personnes / 15 chambres">
+            <input type="text" id="q-guests" name="guests" class="form-input" placeholder="${dict.quoteModal.guestsPlaceholder || dict.quoteModal.guests}">
           </div>
           <div class="form-group">
             <label class="form-label" for="q-dates">${dict.quoteModal.dates}</label>

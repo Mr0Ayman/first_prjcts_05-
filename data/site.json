@@ -551,7 +551,8 @@
   "TODO_CLIENT": [
     "TODO_CLIENT: confirmed response time",
     "TODO_CLIENT: confirm key figures (10+ years, 500+ events, 6 venues, 3 languages)",
-    "TODO_CLIENT: team-building service description"
+    "TODO_CLIENT: team-building service description",
+    "TODO_CLIENT: validate home process steps and response time"
   ],
   "showDemoContent": false
 }
