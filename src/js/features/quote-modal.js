@@ -1,5 +1,36 @@
+function sendQuoteToWhatsApp(form) {
+  const formData = new FormData(form);
+  const labels = {
+    fr: { greeting: 'Bonjour Nadia, je souhaite un devis pour Marrakech Séminaires Maisons d’Hôtes :', villa: 'Lieu', name: 'Nom', phone: 'Téléphone', event: 'Événement', guests: 'Invités/Chambres', dates: 'Période', notes: 'Précisions' },
+    en: { greeting: 'Hello Nadia, I would like a quote from Marrakech Séminaire Maison d’Hôtes:', villa: 'Property', name: 'Name', phone: 'Phone', event: 'Event', guests: 'Guests/Bedrooms', dates: 'Dates', notes: 'Details' },
+    es: { greeting: 'Hola Nadia, quisiera solicitar un presupuesto a Marrakech Séminaire Maison d’Hôtes:', villa: 'Establecimiento', name: 'Nombre', phone: 'Teléfono', event: 'Evento', guests: 'Invitados/Habitaciones', dates: 'Fechas', notes: 'Detalles' }
+  }[form.dataset.lang] || null;
+  if (!labels) throw new Error(`Unsupported quote form language: ${form.dataset.lang}`);
+
+  const fields = [
+    ['villa', labels.villa],
+    ['fullName', labels.name],
+    ['phone', labels.phone],
+    ['eventType', labels.event],
+    ['guests', labels.guests],
+    ['dates', labels.dates],
+    ['notes', labels.notes]
+  ];
+  const lines = fields.flatMap(([field, label]) => {
+    const value = String(formData.get(field) || '').trim();
+    return value ? [`- ${label}: ${value}`] : [];
+  });
+  const whatsapp = String(form.dataset.whatsapp || '').replace(/\D/g, '');
+  if (!whatsapp) throw new Error('Missing WhatsApp number on quote form');
+  window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent([labels.greeting, ...lines].join('\n'))}`, '_blank', 'noopener,noreferrer');
+}
+
 export function initializeQuoteModal() {
   const quoteModal = document.getElementById('quote-modal');
+  document.getElementById('contact-quote-form')?.addEventListener('submit', event => {
+    event.preventDefault();
+    sendQuoteToWhatsApp(event.currentTarget);
+  });
   if (!quoteModal) return;
 
   const quoteTriggers = document.querySelectorAll('.js-open-quote');
@@ -74,16 +105,7 @@ export function initializeQuoteModal() {
 
   quoteForm?.addEventListener('submit', event => {
     event.preventDefault();
-    const formData = new FormData(quoteForm);
-    const name = formData.get('fullName') || '';
-    const phone = formData.get('phone') || '';
-    const eventType = formData.get('eventType') || '';
-    const guests = formData.get('guests') || '';
-    const dates = formData.get('dates') || '';
-    const notes = formData.get('notes') || '';
-    const villa = formData.get('villa') || '';
-    const message = `Bonjour Nadia, je souhaite un devis pour Marrakech Séminaires Maisons d'Hôtes :${villa ? `\n- Lieu : ${villa}` : ''}\n- Nom : ${name}\n- Téléphone : ${phone}\n- Événement : ${eventType}\n- Invités/Chambres : ${guests}\n- Période : ${dates}\n- Précisions : ${notes}`;
-    window.open(`https://wa.me/212619918223?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    sendQuoteToWhatsApp(quoteForm);
     closeQuoteModal();
   });
 }

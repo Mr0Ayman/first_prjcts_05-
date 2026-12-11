@@ -3082,6 +3082,45 @@ html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-g
 .faq-item summary { padding: 18px 20px; cursor: pointer; font-family: var(--font-serif); font-size: 20px; font-weight: 600; }
 .faq-item summary::marker { color: #7a5c24; }
 .faq-item p { margin: 0; padding: 0 20px 18px; font-family: var(--font-body); font-size: 18px; line-height: 1.55; }
+.faq-topic + .faq-topic { margin-top: 40px; }
+.faq-topic > h2 { margin: 0 0 16px; font-family: var(--font-serif); }
+.about-content { display: grid; gap: 42px; }
+.about-block > h2 { margin: 0 0 18px; color: var(--gold-light); font-family: var(--font-serif); font-size: clamp(1.7rem,3vw,2.4rem); }
+.about-team p { margin: 0; color: var(--text-primary); font-family: var(--font-serif); font-size: 1.35rem; }
+.about-team img { display: block; width: min(100%,240px); aspect-ratio: 1; margin-bottom: 12px; border-radius: 50%; object-fit: cover; }
+.about-figures-grid { display: flex; flex-wrap: wrap; gap: 36px; margin: 0; }
+.about-figures-grid div { display: grid; gap: 4px; }
+.about-figures-grid dt { color: var(--gold-light); font-family: var(--font-serif); font-size: 2.8rem; }
+.about-figures-grid dd { margin: 0; color: var(--text-primary); }
+.about-actions { display: flex; }
+.contact-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; }
+.contact-title { text-align: left; font-size: 2rem; margin-bottom: 12px; }
+.contact-subtitle { margin: 0 0 24px; color: var(--text-secondary); }
+.contact-whatsapp { display: inline-flex; margin-bottom: 28px; }
+.contact-details a:not(.btn-gold), .contact-map-link { color: var(--gold-light); overflow-wrap: anywhere; }
+.contact-details .contact-item p { margin: 0 0 5px; color: var(--text-primary); }
+.contact-details .contact-label { color: var(--text-secondary) !important; }
+.contact-quote .modal-title { margin: 0 0 20px; font-size: clamp(1.5rem,3vw,2rem); }
+.contact-submit { width: 100%; }
+.quote-consent { margin: 14px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 1.5; text-align: center; }
+.quote-consent a { color: var(--gold-light); text-decoration: underline; }
+.contact-next-steps { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(201,169,110,.35); }
+.contact-next-steps h3 { margin: 0 0 10px; color: var(--gold-light); font-family: var(--font-serif); font-size: 1.25rem; }
+.contact-next-steps ul { display: grid; gap: 7px; margin: 0; padding-left: 20px; color: var(--text-primary); }
+.brochure-download-card { padding: clamp(22px,5vw,44px); border: 1px solid rgba(201,169,110,.5); border-radius: var(--radius-lg); background: var(--forest-card); }
+.brochure-download-card h2 { margin: 0 0 12px; color: var(--gold-light); font-family: var(--font-serif); font-size: clamp(1.8rem,4vw,2.5rem); }
+.brochure-download-card p { color: var(--text-primary); }
+.brochure-download-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.legal-section { min-height: 30vh; }
+.legal-status { color: var(--text-primary); font-size: 1.1rem; line-height: 1.7; }
+.legal-fields { display: grid; gap: 18px; margin: 28px 0 0; }
+.legal-fields dt { color: var(--gold-light); font-weight: 600; }
+.legal-fields dd { margin: 4px 0 0; color: var(--text-primary); overflow-wrap: anywhere; }
+@media (max-width: 799px) {
+  .contact-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .contact-card { min-width: 0; padding: 26px 20px; }
+  .contact-item > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+}
 @media (min-width: 700px) {
   .demo-home-section, .seminar-demo-section, .faq-section { padding-block: 90px; }
   .demo-card-grid--four { grid-template-columns: repeat(2,minmax(0,1fr)); }

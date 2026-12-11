@@ -1,0 +1,160 @@
+{
+  "mentions-legales": {
+    "published": false,
+    "title": { "fr": "Mentions légales", "en": "Legal notices", "es": "Aviso legal" },
+    "description": {
+      "fr": "Informations légales relatives au site Marrakech Séminaire Maison d'Hôtes.",
+      "en": "Legal information about the Marrakech Séminaire Maison d'Hôtes website.",
+      "es": "Información legal sobre el sitio web de Marrakech Séminaire Maison d'Hôtes."
+    },
+    "requiredFields": [
+      "companyName",
+      "legalForm",
+      "registrationNumber",
+      "address",
+      "publisher",
+      "host",
+      "contact"
+    ],
+    "fields": {
+      "companyName": "Marrakech Séminaires Maison d'Hôtes",
+      "legalForm": "TODO_CLIENT: legal form",
+      "registrationNumber": "TODO_CLIENT: registration number",
+      "address": "Route de l'Ourika, Canal de Zaraba, 40 000 Marrakech",
+      "publisher": "TODO_CLIENT: publisher identity",
+      "host": "Netlify",
+      "contact": [
+        "contact.luxurymanoir@gmail.com",
+        "nadiastrass@gmail.com"
+      ]
+    },
+    "labels": {
+      "fr": {
+        "companyName": "Dénomination",
+        "legalForm": "Forme juridique",
+        "registrationNumber": "Numéro d'immatriculation",
+        "address": "Adresse",
+        "publisher": "Directeur de publication",
+        "host": "Hébergeur",
+        "contact": "Contact"
+      },
+      "en": {
+        "companyName": "Company name",
+        "legalForm": "Legal form",
+        "registrationNumber": "Registration number",
+        "address": "Address",
+        "publisher": "Publisher",
+        "host": "Hosting provider",
+        "contact": "Contact"
+      },
+      "es": {
+        "companyName": "Razón social",
+        "legalForm": "Forma jurídica",
+        "registrationNumber": "Número de registro",
+        "address": "Dirección",
+        "publisher": "Responsable de publicación",
+        "host": "Alojamiento",
+        "contact": "Contacto"
+      }
+    },
+    "content": {
+      "fr": "Cette page est en préparation. Certaines informations légales doivent être confirmées avant sa publication.",
+      "en": "This page is being prepared. Some legal information must be confirmed before it can be published.",
+      "es": "Esta página está en preparación. Hay que confirmar algunos datos legales antes de publicarla."
+    }
+  },
+  "confidentialite": {
+    "published": false,
+    "title": { "fr": "Politique de confidentialité", "en": "Privacy policy", "es": "Política de privacidad" },
+    "description": {
+      "fr": "Informations sur les données transmises par le formulaire de demande de devis.",
+      "en": "Information about data submitted through the quote request form.",
+      "es": "Información sobre los datos enviados mediante el formulario de presupuesto."
+    },
+    "requiredFields": [
+      "retentionPeriod",
+      "legalBasis",
+      "userRights"
+    ],
+    "labels": {
+      "fr": {
+        "retentionPeriod": "Durée de conservation",
+        "legalBasis": "Base juridique",
+        "userRights": "Droits des personnes"
+      },
+      "en": {
+        "retentionPeriod": "Retention period",
+        "legalBasis": "Legal basis",
+        "userRights": "Individual rights"
+      },
+      "es": {
+        "retentionPeriod": "Plazo de conservación",
+        "legalBasis": "Base jurídica",
+        "userRights": "Derechos de las personas"
+      }
+    },
+    "fields": {
+      "dataCollected": "The quote form collects name, phone number, event type, number of guests, dates, and a message.",
+      "transmission": "Form submissions are sent through WhatsApp.",
+      "retentionPeriod": "TODO_CLIENT: legal review (Moroccan law 09-08 and the CNDP; confirm with a lawyer)",
+      "legalBasis": "TODO_CLIENT: legal review (Moroccan law 09-08 and the CNDP; confirm with a lawyer)",
+      "userRights": "TODO_CLIENT: legal review (Moroccan law 09-08 and the CNDP; confirm with a lawyer)"
+    },
+    "content": {
+      "fr": "Cette page n'est pas encore publiée. Le formulaire de demande de devis recueille le nom, le numéro de téléphone, le type d'événement, le nombre d'invités, les dates, un message et, si un lieu est présélectionné, le nom de cet établissement. La demande est transmise par WhatsApp. Les informations sur la durée de conservation, la base juridique et les droits des personnes sont en attente d'une revue juridique.",
+      "en": "This page is not yet published. The quote form collects a name, phone number, event type, number of guests, dates, a message, and the selected property when one is preselected. The request is sent through WhatsApp. Information about retention, legal basis, and individual rights is pending legal review.",
+      "es": "Esta página aún no está publicada. El formulario de presupuesto recopila el nombre, el número de teléfono, el tipo de evento, el número de invitados, las fechas, un mensaje y el establecimiento seleccionado cuando se preselecciona uno. La solicitud se envía por WhatsApp. La información sobre conservación, base jurídica y derechos está pendiente de revisión legal."
+    },
+    "publishedContent": {
+      "fr": "Le formulaire de demande de devis recueille le nom, le numéro de téléphone, le type d'événement, le nombre d'invités, les dates, un message et, si un lieu est présélectionné, le nom de cet établissement. La demande est transmise par WhatsApp.",
+      "en": "The quote form collects a name, phone number, event type, number of guests, dates, a message, and the selected property when one is preselected. The request is sent through WhatsApp.",
+      "es": "El formulario de presupuesto recopila el nombre, el número de teléfono, el tipo de evento, el número de invitados, las fechas, un mensaje y el establecimiento seleccionado cuando se preselecciona uno. La solicitud se envía por WhatsApp."
+    }
+  },
+  "conditions": {
+    "published": false,
+    "title": { "fr": "Conditions de réservation", "en": "Booking terms", "es": "Condiciones de reserva" },
+    "description": {
+      "fr": "Conditions de réservation de Marrakech Séminaire Maison d'Hôtes.",
+      "en": "Booking terms for Marrakech Séminaire Maison d'Hôtes.",
+      "es": "Condiciones de reserva de Marrakech Séminaire Maison d'Hôtes."
+    },
+    "requiredFields": [
+      "deposit",
+      "paymentSchedule",
+      "cancellation",
+      "rescheduling"
+    ],
+    "labels": {
+      "fr": {
+        "deposit": "Acompte",
+        "paymentSchedule": "Échéancier de paiement",
+        "cancellation": "Annulation",
+        "rescheduling": "Report"
+      },
+      "en": {
+        "deposit": "Deposit",
+        "paymentSchedule": "Payment schedule",
+        "cancellation": "Cancellation",
+        "rescheduling": "Rescheduling"
+      },
+      "es": {
+        "deposit": "Anticipo",
+        "paymentSchedule": "Calendario de pagos",
+        "cancellation": "Cancelación",
+        "rescheduling": "Cambio de fechas"
+      }
+    },
+    "fields": {
+      "deposit": "TODO_CLIENT: deposit terms",
+      "paymentSchedule": "TODO_CLIENT: payment schedule",
+      "cancellation": "TODO_CLIENT: cancellation terms",
+      "rescheduling": "TODO_CLIENT: rescheduling terms"
+    },
+    "content": {
+      "fr": "Les conditions de réservation sont en préparation et seront publiées après confirmation des modalités.",
+      "en": "Booking terms are being prepared and will be published once the terms have been confirmed.",
+      "es": "Las condiciones de reserva están en preparación y se publicarán cuando se hayan confirmado las condiciones."
+    }
+  }
+}

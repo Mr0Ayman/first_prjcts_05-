@@ -94,8 +94,21 @@ if (fs.existsSync('src/js/title-garden.js')) {
 const site = JSON.parse(fs.readFileSync('data/site.json', 'utf8'));
 const rawVillas = JSON.parse(fs.readFileSync('data/villas.json', 'utf8'));
 const demo = JSON.parse(fs.readFileSync('data/demo.json', 'utf8'));
+const legal = JSON.parse(fs.readFileSync('data/legal.json', 'utf8'));
+const faq = JSON.parse(fs.readFileSync('data/faq.json', 'utf8'));
 const rawServicesData = JSON.parse(fs.readFileSync('data/services.json', 'utf8'));
 const testimonials = JSON.parse(fs.readFileSync('data/testimonials.json', 'utf8'));
+const legalStatus = Object.fromEntries(Object.entries(legal).map(([slug, page]) => {
+  const requiredFieldsWithMarkers = page.requiredFields.filter(field => {
+    const value = page.fields[field];
+    return JSON.stringify(value).includes('TODO_CLIENT:');
+  });
+  const published = page.published && requiredFieldsWithMarkers.length === 0;
+  if (!published) {
+    console.warn(`WARN: Legal page /${slug}/ is unpublished; required fields with TODO_CLIENT: ${requiredFieldsWithMarkers.join(', ') || 'none'}${page.published ? ' (publication blocked)' : ''}`);
+  }
+  return [slug, { published, requiredFieldsWithMarkers }];
+}));
 function withoutDemoContent(value) {
   if (Array.isArray(value)) return value.map(withoutDemoContent).filter(item => item !== undefined);
   if (!value || typeof value !== 'object') return value;
@@ -189,6 +202,9 @@ const renderPage = createPageRenderer({
   fs,
   site,
   demo,
+  legal,
+  legalStatus,
+  faq,
   i18n,
   getImageInfo,
   urlFor,
@@ -199,4 +215,4 @@ const renderPage = createPageRenderer({
   eventsIslandsScriptSrc
 });
 
-generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc });
+generatePages({ fs, path, distDir, site, villas, demo, legal, legalStatus, faq, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc });

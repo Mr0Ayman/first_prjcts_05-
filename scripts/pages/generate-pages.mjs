@@ -1,4 +1,4 @@
-export function generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc }) {
+export function generatePages({ fs, path, distDir, site, villas, demo, legal, legalStatus, faq, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc }) {
 // Build All Pages for FR, EN, ES
 // --------------------------------------------------------------------------
 const languages = ['fr', 'en', 'es'];
@@ -15,6 +15,7 @@ for (const language of languages) {
 
 languages.forEach(lang => {
   const dict = i18n[lang];
+  const support = dict.supportPages;
 
   // Helper to write file into dist
   function writeHtml(slug, htmlContent, includeInSitemap = true) {
@@ -256,25 +257,17 @@ languages.forEach(lang => {
   // ==========================================
   // 2. ABOUT US PAGE (/about-us/)
   // ==========================================
-  const aboutContent = `
-    <section class="section">
-      <div class="container-narrow">
-        <div class="about-prose">
-          <p>${dict.about.p1}</p>
-          <p>${dict.about.p2}</p>
-          <p>${dict.about.p3}</p>
-          <p>${dict.about.p4}</p>
-          <p>${dict.about.p5}</p>
-          <p style="color: var(--gold); font-weight: 600;">${dict.about.p6}</p>
-
-          <div style="margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap;">
-            <button type="button" class="btn-gold js-open-quote">${dict.nav.quoteBtn}</button>
-            <a href="tel:+212619918223" class="btn-ghost glass glass--pill">${dict.nav.call} : +212 619 918 223</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  `;
+  const aboutStory = `<section class="about-block about-story"><h2>${support.storyTitle}</h2><div class="about-prose"><p>${dict.about.p1}</p><p>${dict.about.p2}</p></div></section>`;
+  const aboutTeamImage = fs.existsSync(path.join('images', 'nadia.webp'))
+    ? '<img src="/images/nadia.webp" alt="Nadia" width="640" height="640" loading="lazy" decoding="async">'
+    : '';
+  const aboutTeam = `<section class="about-block about-team"><h2>${support.teamTitle}</h2>${aboutTeamImage}<p>Nadia</p></section>`;
+  const aboutWhatWeDo = `<section class="about-block about-what-we-do"><h2>${support.whatWeDoTitle}</h2><div class="about-prose"><p>${dict.about.p3}</p><p>${dict.about.p4}</p><p>${dict.about.p5}</p><p>${dict.about.p6}</p></div></section>`;
+  const aboutFigures = `<section class="about-block about-figures"><h2>${support.figuresTitle}</h2><dl class="about-figures-grid"><div><dt>${site.properties.length}</dt><dd>${support.properties}</dd></div><div><dt>${languages.length}</dt><dd>${support.languages}</dd></div></dl></section>`;
+  const aboutLegalIdentity = legalStatus['mentions-legales'].published
+    ? `<section class="about-block about-legal-identity"><h2>${support.legalIdentity}</h2><a href="${urlFor(lang, 'mentions-legales')}">${legal['mentions-legales'].title[lang]}</a></section>`
+    : '';
+  const aboutContent = `<section class="section"><div class="container-narrow about-content">${aboutStory}${aboutTeam}${aboutWhatWeDo}${aboutFigures}${aboutLegalIdentity}<div class="about-actions"><button type="button" class="btn-gold js-open-quote">${dict.nav.quoteBtn}</button></div></div></section>`;
 
   writeHtml('a-propos', renderPage({
     lang,
@@ -483,30 +476,34 @@ languages.forEach(lang => {
     }));
   });
 
-  const faqSeo = {
-    fr: ['Questions fréquentes | Marrakech Séminaire', 'Informations pratiques sur l’organisation d’événements et l’accès à Marrakech Séminaire.'],
-    en: ['Frequently asked questions | Marrakech Séminaire', 'Practical information about events and getting to Marrakech Séminaire in Marrakech.'],
-    es: ['Preguntas frecuentes | Marrakech Séminaire', 'Información práctica sobre eventos y cómo llegar a Marrakech Séminaire en Marrakech.']
-  }[lang];
-  const faqContent = `
-    <section class="section section--sand faq-section">
-      <div class="container container-narrow">
-        <div class="sec-header"><span class="section-label">${demo.faq.title[lang]}</span><h2 class="sec-title">${demo.faq.title[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        ${site.showDemoContent && demo.faq.demo ? `<div class="faq-list">${demo.faq.items.map(item => `<details class="faq-item"><summary>${item.q[lang]}</summary><p>${item.a[lang]}</p></details>`).join('')}</div>` : `<p>${lang === 'fr' ? 'Contactez-nous pour toute question sur votre événement à Marrakech.' : lang === 'es' ? 'Contáctenos si tiene preguntas sobre su evento en Marrakech.' : 'Contact us with any questions about your event in Marrakech.'}</p>`}
-      </div>
-    </section>`;
+  const renderedFaqItems = faq.items.filter(item => item.validated === true);
+  const faqContent = renderedFaqItems.length ? `<section class="section section--sand faq-section"><div class="container container-narrow">${Object.entries(faq.topics).map(([topic, labels]) => {
+    const topicItems = renderedFaqItems.filter(item => item.topic === topic);
+    if (!topicItems.length) return '';
+    return `<section class="faq-topic"><h2>${labels[lang]}</h2><div class="faq-list">${topicItems.map(item => `<details class="faq-item"><summary>${item.q[lang]}</summary><p>${item.a[lang]}</p></details>`).join('')}</div></section>`;
+  }).join('')}</div></section>` : '';
   writeHtml('faq', renderPage({
     lang,
     slug: 'faq',
-    title: faqSeo[0],
-    description: faqSeo[1],
+    title: support.faqTitle,
+    description: support.faqTitle,
     heroImage: site.pages.contact.hero,
     heroAlt: site.pages.contact.heroAlt[lang] || site.pages.contact.heroAlt.fr,
-    heroTitle: demo.faq.title[lang],
+    heroTitle: support.faqTitle,
     heroSubtitle: dict.hero.subtitle,
     activeNav: 'contact',
-    content: faqContent
-  }));
+    content: faqContent,
+    noindex: renderedFaqItems.length === 0,
+    jsonLd: renderedFaqItems.length ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: renderedFaqItems.map(item => ({
+        '@type': 'Question',
+        name: item.q[lang],
+        acceptedAnswer: { '@type': 'Answer', text: item.a[lang] }
+      }))
+    } : null
+  }), renderedFaqItems.length > 0);
 
   // ==========================================
   // 4. EVENTS PAGE (/events/)
@@ -629,77 +626,29 @@ languages.forEach(lang => {
   // ==========================================
   // 5. CONTACT PAGE (/contact/)
   // ==========================================
-  const contactContent = `
-    <section class="section">
-      <div class="container">
-        <div class="contact-grid">
-          <!-- Contact Info -->
-          <div class="contact-card">
-            <h2 class="sec-title" style="text-align: left; font-size: 2rem; margin-bottom: 24px;">
-              ${dict.contactPage.h1}
-            </h2>
-            <p style="color: var(--text-secondary); margin-bottom: 32px;">${dict.contactPage.subtitle}</p>
-
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">📍</div>
-              <div>
-                <p class="contact-label">${dict.contactPage.addressTitle}</p>
-                <p style="color: var(--text-white);">${site.business.address}</p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">📞</div>
-              <div>
-                <p class="contact-label">${dict.contactPage.phoneTitle}</p>
-                <p><a href="tel:+212619918223" style="color: var(--gold); font-weight: 600;">+(212) 619 918 223</a></p>
-                <p><a href="tel:+212669719938" style="color: var(--text-secondary);">+(212) 669 719 938</a></p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">✉️</div>
-              <div>
-                <p class="contact-label">${dict.contactPage.emailTitle}</p>
-                <p><a href="mailto:${site.business.emails[0]}" style="color: var(--text-secondary);">${site.business.emails[0]}</a></p>
-                <p><a href="mailto:${site.business.emails[1]}" style="color: var(--text-secondary);">${site.business.emails[1]}</a></p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">⏱️</div>
-              <div>
-                <p class="contact-label">${dict.contactPage.hoursTitle}</p>
-                <p style="color: var(--text-secondary);">${dict.contactPage.hoursText}</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Direct Form -->
-          <div class="contact-card">
-            <h3 class="modal-title" style="margin-bottom: 20px;">${dict.quoteModal.title}</h3>
-            <form action="https://wa.me/212619918223" method="get" target="_blank" rel="noopener noreferrer">
-              <div class="form-group">
-                <label class="form-label" for="c-name">${dict.quoteModal.fullName} *</label>
-                <input type="text" id="c-name" name="name" class="form-input" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="c-phone">${dict.quoteModal.phone} *</label>
-                <input type="tel" id="c-phone" name="phone" class="form-input" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="c-notes">${dict.quoteModal.notes}</label>
-                <textarea id="c-notes" name="notes" class="form-textarea"></textarea>
-              </div>
-              <button type="submit" class="btn-gold" style="width: 100%;">
-                ${dict.quoteModal.whatsappSubmit}
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  `;
+  const contactContent = `<section class="section"><div class="container"><div class="contact-grid">
+    <div class="contact-card contact-details">
+      <h2 class="sec-title contact-title">${dict.contactPage.h1}</h2><p class="contact-subtitle">${dict.contactPage.subtitle}</p>
+      <a class="btn-gold contact-whatsapp" href="https://wa.me/${site.business.whatsapp}" target="_blank" rel="noopener noreferrer">${support.whatsapp}</a>
+      <div class="contact-item"><div class="contact-icon" aria-hidden="true">📍</div><div><p class="contact-label">${dict.contactPage.addressTitle}</p><p>${site.business.address}</p><a class="contact-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(site.business.address)}" target="_blank" rel="noopener noreferrer">${support.openMaps}</a></div></div>
+      <div class="contact-item"><div class="contact-icon" aria-hidden="true">📞</div><div><p class="contact-label">${dict.contactPage.phoneTitle}</p>${site.business.telephones.map(phone => `<p><a href="tel:${phone}">${phone}</a></p>`).join('')}</div></div>
+      <div class="contact-item"><div class="contact-icon" aria-hidden="true">✉️</div><div><p class="contact-label">${dict.contactPage.emailTitle}</p>${site.business.emails.filter(email => !email.includes('TODO_CLIENT:')).map(email => `<p><a href="mailto:${email}">${email}</a></p>`).join('')}</div></div>
+    </div>
+    <div class="contact-card contact-quote">
+      <h2 class="modal-title">${dict.quoteModal.title}</h2>
+      <form id="contact-quote-form" data-lang="${lang}" data-whatsapp="${site.business.whatsapp}">
+        <div class="form-group"><label class="form-label" for="c-name">${dict.quoteModal.fullName} *</label><input type="text" id="c-name" name="fullName" class="form-input" required autocomplete="name"></div>
+        <div class="form-group"><label class="form-label" for="c-phone">${dict.quoteModal.phone} *</label><input type="tel" id="c-phone" name="phone" class="form-input" required autocomplete="tel"></div>
+        <div class="form-group"><label class="form-label" for="c-event">${dict.quoteModal.eventType}</label><select id="c-event" name="eventType" class="form-select">${site.services.map(service => `<option value="${service.title[lang] || service.title.fr}">${service.title[lang] || service.title.fr}</option>`).join('')}<option value="${lang === 'fr' ? 'Autre événement' : lang === 'es' ? 'Otro evento' : 'Other event'}">${lang === 'fr' ? 'Autre événement' : lang === 'es' ? 'Otro evento' : 'Other event'}</option></select></div>
+        <div class="form-group"><label class="form-label" for="c-guests">${dict.quoteModal.guests}</label><input type="text" id="c-guests" name="guests" class="form-input"></div>
+        <div class="form-group"><label class="form-label" for="c-dates">${dict.quoteModal.dates}</label><input type="text" id="c-dates" name="dates" class="form-input"></div>
+        <div class="form-group"><label class="form-label" for="c-notes">${dict.quoteModal.notes}</label><textarea id="c-notes" name="notes" class="form-textarea"></textarea></div>
+        <button type="submit" class="btn-gold contact-submit">${dict.quoteModal.whatsappSubmit}</button>
+      </form>
+      ${legalStatus.confidentialite.published ? `<p class="quote-consent">${support.consentBefore}<a href="${urlFor(lang, 'confidentialite')}">${support.consentLink}</a>${support.consentAfter}</p>` : ''}
+      <div class="contact-next-steps"><h3>${support.afterFormTitle}</h3><ul>${support.afterForm.map(step => `<li>${step}</li>`).join('')}</ul></div>
+    </div>
+  </div></div></section>`;
 
   writeHtml('contact', renderPage({
     lang,
@@ -713,6 +662,32 @@ languages.forEach(lang => {
     activeNav: 'contact',
     content: contactContent
   }));
+
+  Object.entries(legal).forEach(([legalSlug, page]) => {
+    const status = legalStatus[legalSlug];
+    const labels = page.labels?.[lang] || {};
+    const fieldRows = status.published
+      ? page.requiredFields.map(field => {
+        const value = page.fields[field];
+        const displayValue = Array.isArray(value) ? value.map(item => `<a href="mailto:${item}">${item}</a>`).join('<br>') : escapeAttribute(value);
+        return `<div><dt>${labels[field] || field}</dt><dd>${displayValue}</dd></div>`;
+      }).join('')
+      : '';
+    const legalText = status.published ? page.publishedContent?.[lang] || '' : page.content[lang];
+    const legalContent = `<section class="section legal-section"><div class="container container-narrow">${legalText ? `<p class="legal-status">${legalText}</p>` : ''}${fieldRows ? `<dl class="legal-fields">${fieldRows}</dl>` : ''}</div></section>`;
+    writeHtml(legalSlug, renderPage({
+      lang,
+      slug: legalSlug,
+      title: page.title[lang],
+      description: page.description[lang],
+      heroImage: '',
+      heroAlt: page.title[lang],
+      heroTitle: page.title[lang],
+      activeNav: 'contact',
+      content: legalContent,
+      noindex: !status.published
+    }), false);
+  });
 
   // ==========================================
   // 6. 6 PROPERTY PAGES (/villas/<slug>/)
@@ -903,39 +878,16 @@ languages.forEach(lang => {
     }));
   });
 
-  const brochureContent = `
-    <section class="brochure-page">
-      <header class="brochure-heading">
-        <img src="/img/logo-marrakech-seminaire.png" alt="${site.business.name}" width="160" height="160">
-        <div><p>${site.business.name}</p><h2>${demo.brochure.title[lang]}</h2></div>
-        <button type="button" class="btn-gold brochure-print-button" onclick="window.print()">${demo.brochure.print[lang]}</button>
-      </header>
-      <div class="brochure-villas">
-        ${site.properties.map(item => {
-          const details = villas.find(v => v.slug === item.slug);
-          const image = getImageInfo(item.image);
-          return `<article class="brochure-villa"><img src="${image.src}" alt="${item.name}" width="${image.width}" height="${image.height}" decoding="async"><div><h2>${item.name}</h2>${site.showDemoContent && details.demo ? `<p class="brochure-type">${details.type[lang]}</p>` : ''}<p>${item.capacity}</p>${site.showDemoContent && details.demo ? `<p class="brochure-space-summary"><strong>${demo.brochure.spacesSummary[lang]} :</strong> ${details.spaceSummary[lang]}</p>` : ''}</div></article>`;
-        }).join('')}
-      </div>
-      <section class="brochure-section">
-        <h2>${demo.brochure.services[lang]}</h2>
-        <ul>${site.services.map(service => `<li><strong>${service.title[lang]}</strong>${service.text[lang] ? `<span>${service.text[lang]}</span>` : ''}</li>`).join('')}</ul>
-      </section>
-      <section class="brochure-section brochure-contact">
-        <h2>${demo.brochure.contact[lang]}</h2>
-        <p>${site.business.address}</p>
-        <p>${site.business.telephones.join(' · ')}</p>
-        <p>${site.business.emails.join(' · ')}</p>
-      </section>
-    </section>`;
+  const brochurePdfHref = `/brochure/${lang}.pdf`;
+  const brochureContent = `<section class="section brochure-download-section"><div class="container container-narrow brochure-download-card"><h2>${support.brochureTitle}</h2><p>${support.brochureIntro}</p><div class="brochure-download-actions"><a class="btn-gold" href="${brochurePdfHref}" download>${support.downloadPdf}</a><button type="button" class="btn-ghost js-open-quote">${dict.nav.quoteBtn}</button></div></div></section>`;
   writeHtml('brochure', renderPage({
     lang,
     slug: 'brochure',
     title: `${site.business.name} | Brochure`,
-    description: `${site.business.name} : propriétés, services et coordonnées à Marrakech.`,
+    description: support.brochureIntro,
     heroImage: '',
     heroAlt: site.business.name,
-    heroTitle: demo.brochure.title[lang],
+    heroTitle: support.brochureTitle,
     activeNav: 'contact',
     content: brochureContent,
     noindex: true,
