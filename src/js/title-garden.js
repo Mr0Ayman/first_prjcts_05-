@@ -9,7 +9,7 @@
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = window.matchMedia('(max-width: 799px)');
-  const wantsGarden = () => /\/mariages\/?$/.test(link.getAttribute('href') || '');
+  const wantsGarden = () => /\/mariages(-evenements)?\/?$/.test(link.getAttribute('href') || '');
 
   const canvas = document.createElement('canvas');
   canvas.className = 'title-garden';

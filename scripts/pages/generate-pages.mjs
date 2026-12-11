@@ -299,7 +299,8 @@ languages.forEach(lang => {
     heroClass: 'services-photo-wall-hero',
     hideHeroImage: true,
     activeNav: 'services',
-    content: servicesOverviewContent
+    content: servicesOverviewContent,
+    extraScripts: '<script src="/js/title-garden.js" defer></script>'
   }));
 
   // ==========================================
