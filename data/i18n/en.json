@@ -111,6 +111,26 @@
     "p5": "So ask yourself one single question: do you want to organize just another event, or the one your guests will remember for years to come?",
     "p6": "Do not let this date slip away. Request your quote today."
   },
+  "supportPages": {
+    "faqTitle": "Frequently asked questions",
+    "brochureTitle": "Brochure",
+    "brochureIntro": "Discover our six properties in Marrakech in our brochure.",
+    "downloadPdf": "Download the brochure (PDF)",
+    "storyTitle": "Our story",
+    "teamTitle": "Our team",
+    "whatWeDoTitle": "What we do",
+    "figuresTitle": "Key figures",
+    "properties": "properties",
+    "languages": "languages",
+    "legalIdentity": "Legal identity",
+    "whatsapp": "Message us on WhatsApp",
+    "openMaps": "Open in Google Maps",
+    "afterFormTitle": "After you send your request",
+    "afterForm": ["We read your request.", "Nadia contacts you.", "We send you a proposal."],
+    "consentBefore": "By submitting this form, you agree to our ",
+    "consentLink": "privacy policy",
+    "consentAfter": "."
+  },
   "eventsPage": {
     "h1": "EVENTS GALLERY",
     "subtitle": "Precious moments and atmospheres from our receptions in Marrakech",

@@ -111,6 +111,26 @@
     "p5": "Así que hágase una sola pregunta: ¿quiere organizar un evento más, o aquel del que sus invitados se acordarán durante mucho tiempo?",
     "p6": "No deje escapar esta fecha. Solicite su presupuesto hoy mismo."
   },
+  "supportPages": {
+    "faqTitle": "Preguntas frecuentes",
+    "brochureTitle": "Folleto",
+    "brochureIntro": "Descubra nuestros seis establecimientos en Marrakech en nuestro folleto.",
+    "downloadPdf": "Descargar el folleto (PDF)",
+    "storyTitle": "Nuestra historia",
+    "teamTitle": "Nuestro equipo",
+    "whatWeDoTitle": "Qué hacemos",
+    "figuresTitle": "Cifras clave",
+    "properties": "establecimientos",
+    "languages": "idiomas",
+    "legalIdentity": "Identidad legal",
+    "whatsapp": "Escríbanos por WhatsApp",
+    "openMaps": "Abrir en Google Maps",
+    "afterFormTitle": "Después de enviar su solicitud",
+    "afterForm": ["Leemos su solicitud.", "Nadia se pone en contacto con usted.", "Le enviamos una propuesta."],
+    "consentBefore": "Al enviar este formulario, acepta nuestra ",
+    "consentLink": "política de privacidad",
+    "consentAfter": "."
+  },
   "eventsPage": {
     "h1": "GALERÍA DE EVENTOS",
     "subtitle": "Momentos preciados y atmósferas de nuestras recepciones en Marrakech",
