@@ -1,4 +1,4 @@
-export function generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc }) {
+export function generatePages({ fs, path, distDir, site, villas, demo, legal, legalStatus, faq, servicesData, testimonials, realTestimonials, hubs, renderHubPage, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc }) {
 // Build All Pages for FR, EN, ES
 // --------------------------------------------------------------------------
 const languages = ['fr', 'en', 'es'];
@@ -15,6 +15,7 @@ for (const language of languages) {
 
 languages.forEach(lang => {
   const dict = i18n[lang];
+  const support = dict.supportPages;
 
   // Helper to write file into dist
   function writeHtml(slug, htmlContent, includeInSitemap = true) {
@@ -30,149 +31,87 @@ languages.forEach(lang => {
   // ==========================================
   const homeExtra = demo.homeExtras;
   const showHomeDemo = Boolean(site.showDemoContent && homeExtra.demo);
-  const realTestimonials = testimonials.filter(item =>
-    item.consent === true &&
-    typeof item.firstName === 'string' &&
-    item.firstName.trim() !== '' &&
-    !item.firstName.startsWith('[') &&
-    Boolean(item.company || item.eventType) &&
-    item.text && typeof item.text === 'object' &&
-    ['fr', 'en', 'es'].every(language => typeof item.text[language] === 'string' && item.text[language].trim() !== '')
-  );
   const illustrationNames = ['jemaa-el-fna.webp', 'atlas-villa.webp', 'majorelle.webp', 'riad.webp'];
   const useIllustrations = illustrationNames.every(name => fs.existsSync(path.join('images', 'marrakech-illustrations', name)));
   const homeEventPhotos = site.albums.flatMap(album => album.photos).slice(0, 6);
+  const homeLabels = dict.homeSections;
+  const villaDetailBySlug = new Map(villas.map(item => [item.slug, item]));
   const homeContent = `
+    <section class="section section--deep home-paths" aria-label="${homeLabels.pathsLabel}">
+      <div class="container home-path-grid">
+        ${[
+          { title: homeLabels.seminarPath, text: homeLabels.seminarPathText, href: 'seminaires', property: site.properties.find(item => item.slug === 'palais-paradis-hotel') },
+          { title: homeLabels.weddingPath, text: homeLabels.weddingPathText, href: 'mariages-evenements', property: site.properties.find(item => item.slug === 'les-lys-magiques') }
+        ].map(pathway => {
+          const image = getImageInfo(pathway.property.image);
+          return `<a class="home-path-card" href="${urlFor(lang, pathway.href)}"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="(max-width: 700px) 100vw, 50vw"` : ''} alt="${escapeAttribute(pathway.property.alt[lang] || pathway.property.alt.fr)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"><span class="home-path-copy"><strong>${pathway.title}</strong><span>${pathway.text}</span></span></a>`;
+        }).join('')}
+      </div>
+    </section>
+
+    <section class="home-proof-strip" aria-label="${homeLabels.keyFigures}">
+      <div class="container home-proof-grid">
+        <div class="home-proof-item"><strong>${site.properties.length}</strong><span>${lang === 'fr' ? 'établissements' : lang === 'es' ? 'establecimientos' : 'venues'}</span></div>
+        <div class="home-proof-item"><strong>${languages.length}</strong><span>${lang === 'fr' ? 'langues parlées' : lang === 'es' ? 'idiomas disponibles' : 'languages'}</span></div>
+      </div>
+    </section>
+
     <section class="section section--sand home-intro" aria-labelledby="intro-title">
       <div class="container">
-        <div class="sec-header" data-label="${dict.intro.label}">
-          <h2 id="intro-title" class="sec-title">${dict.intro.title}</h2>
-          <div class="sec-divider" aria-hidden="true"></div>
-        </div>
-        <div class="intro-lead">
-          <p>${dict.intro.p1}</p>
-          <p>${dict.intro.p2}</p>
+        <div class="sec-header" data-label="${dict.intro.label}"><h2 id="intro-title" class="sec-title">${dict.intro.title}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+        <div class="intro-lead"><p>${dict.intro.p1}</p><p>${dict.intro.p2}</p></div>
+      </div>
+    </section>
+
+    <section class="section section--sand home-process" aria-labelledby="home-process-title">
+      <div class="container">
+        <div class="sec-header" data-label="${homeLabels.howLabel}"><h2 id="home-process-title" class="sec-title">${homeLabels.howTitle}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+        <div class="home-process-grid">
+          <article class="home-process-card"><span>01</span><h3>${homeLabels.stepOneTitle}</h3><p>${homeLabels.stepOneText}</p></article>
+          <article class="home-process-card"><span>02</span><h3>${homeLabels.stepTwoTitle}</h3><p>${homeLabels.stepTwoText}</p></article>
+          <article class="home-process-card"><span>03</span><h3>${homeLabels.stepThreeTitle}</h3><p>${homeLabels.stepThreeText}</p></article>
         </div>
       </div>
     </section>
 
-    <section class="section section--deep home-metrics-section" aria-labelledby="home-metrics-title">
+    <section id="nos-villas" class="section section--sand home-villas-grid-section" aria-labelledby="home-villas-title">
       <div class="container">
-        <div class="sec-header"><span class="section-label">${lang === 'fr' ? 'Repères' : lang === 'es' ? 'En cifras' : 'At a glance'}</span><h2 id="home-metrics-title" class="sec-title">${lang === 'fr' ? 'Chiffres clés' : lang === 'es' ? 'Cifras clave' : 'Key figures'}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="home-metrics-grid">
-          ${demo.homeMetrics.items.map(item => `<div class="home-metric"><strong>${item.value}</strong><span>${item.label[lang]}</span></div>`).join('')}
-          <div class="home-metric"><strong>${site.properties.length}</strong><span>${lang === 'fr' ? 'établissements' : lang === 'es' ? 'establecimientos' : 'properties'}</span></div>
-          <div class="home-metric"><strong>${languages.length}</strong><span>${lang === 'fr' ? 'langues parlées' : lang === 'es' ? 'idiomas hablados' : 'languages spoken'}</span></div>
+        <div class="sec-header" data-label="${dict.sections.propertiesLabel}"><h2 id="home-villas-title" class="sec-title">${homeLabels.venues}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+        <div class="home-villas-grid">
+          ${site.properties.map(prop => {
+            const details = villaDetailBySlug.get(prop.slug);
+            const image = getImageInfo(prop.image);
+            const bestFor = showHomeDemo ? (details?.idealFor?.[lang] || []).map(slug => servicesData[slug]?.title?.[lang]).filter(Boolean) : [];
+            const price = details?.priceFrom?.amount ? `${details.priceFrom.amount} ${details.priceFrom.currency || ''}`.trim() : '';
+            return `<article class="home-villa-card"><a href="${urlFor(lang, `villas/${prop.slug}`)}" class="home-villa-media"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw"` : ''} alt="${escapeAttribute(prop.alt[lang] || prop.alt.fr)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"></a><div class="home-villa-copy"><h3><a href="${urlFor(lang, `villas/${prop.slug}`)}">${prop.name}</a></h3><p class="home-villa-rooms">${prop.capacity}</p>${bestFor.length ? `<div class="home-villa-tags"><span>${homeLabels.bestFor}:</span> ${bestFor.join(' · ')}</div>` : ''}${price ? `<p class="home-villa-price">${price}</p>` : ''}<a class="btn-ghost home-villa-link" href="${urlFor(lang, `villas/${prop.slug}`)}">${lang === 'fr' ? 'Voir la villa' : lang === 'es' ? 'Ver la villa' : 'View villa'}</a></div></article>`;
+          }).join('')}
         </div>
+        <a class="btn-gold home-all-villas" href="${urlFor(lang, 'villas')}">${homeLabels.allVillas}</a>
       </div>
     </section>
 
     <section class="section section--forest home-services" aria-labelledby="home-services-title">
       <div class="container">
-        <div class="sec-header" data-label="${dict.intro.servicesLabel}">
-          <h2 id="home-services-title" class="sec-title">${dict.intro.servicesTitle}</h2>
-          <div class="sec-divider" aria-hidden="true"></div>
-        </div>
+        <div class="sec-header" data-label="${homeLabels.serviceLabel}"><h2 id="home-services-title" class="sec-title">${homeLabels.includedServices}</h2><div class="sec-divider" aria-hidden="true"></div></div>
         <div class="services-grid">
-          <div class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17.8 19.2-1.6-8.2 3.5-3.5a2.1 2.1 0 0 0-3-3L13.2 8l-8.2-1.8a1 1 0 0 0-1.1.5l-.3.5a1 1 0 0 0 .3 1.4L9 12l-2 3H4l-1 2 5 1 1 5 2-1v-3l3-2 3.8 5.5a1 1 0 0 0 1.4.3l.5-.3a1 1 0 0 0 .1-1.3Z"/></svg>
-            <h3 class="service-card-title">${dict.intro.s1Title}</h3>
-            <p class="service-card-text">${dict.intro.s1}</p>
-          </div>
-          <div class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 2-2.3 2.3a3 3 0 0 0 4.2 4.2L20.2 6"/><path d="m15 5 4 4M2 22l9.6-9.6M5.5 8.5l4 4M2 2l8 8M14 14l8 8M3 3l5 5"/><path d="M7.5 12.5 4 16l4 4 3.5-3.5"/></svg>
-            <h3 class="service-card-title">${dict.intro.s2Title}</h3>
-            <p class="service-card-text">${dict.intro.s2}</p>
-          </div>
-          <div class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
-            <h3 class="service-card-title">${dict.intro.s3Title}</h3>
-            <p class="service-card-text">${dict.intro.s3}</p>
-          </div>
-          <div class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
-            <h3 class="service-card-title">${dict.intro.s4Title}</h3>
-            <p class="service-card-text">${dict.intro.s4}</p>
-          </div>
+          <article class="service-card"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12 22 3 14 22l-3-8-9-2Z"/><path d="m11 14 5-5"/></svg><h3 class="service-card-title">${dict.intro.s1Title}</h3><p class="service-card-text">${dict.intro.s1}</p></article>
+          <article class="service-card"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M21 2v20M21 2c-4 3-4 9 0 11"/></svg><h3 class="service-card-title">${dict.intro.s2Title}</h3><p class="service-card-text">${dict.intro.s2}</p></article>
+          <article class="service-card"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg><h3 class="service-card-title">${dict.intro.s3Title}</h3><p class="service-card-text">${dict.intro.s3}</p></article>
+          <article class="service-card"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><h3 class="service-card-title">${dict.intro.s4Title}</h3><p class="service-card-text">${dict.intro.s4}</p></article>
+          <article class="service-card"><svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></svg><h3 class="service-card-title">${homeLabels.exclusiveTitle}</h3><p class="service-card-text">${homeLabels.exclusiveText}</p></article>
         </div>
+        <a class="btn-ghost home-services-link" href="${urlFor(lang, 'nos-services')}">${homeLabels.viewServices}</a>
       </div>
     </section>
-
-    <!-- Establishments — SAND section -->
-    <section id="nos-villas" class="section section--sand" aria-labelledby="properties-title">
-      <div class="container">
-        <div class="sec-header" data-label="${dict.sections.propertiesLabel}">
-          <h2 id="properties-title" class="sec-title">${dict.sections.ourProperties}</h2>
-          <div class="sec-divider" aria-hidden="true"></div>
-        </div>
-      </div>
-
-      <div class="villa-display" data-villa-display>
-        <div class="villa-carousel-island-root" data-villa-carousel-island aria-label="${dict.sections.ourProperties}"></div>
-        <!-- Fallback only: feeds the ring its data, and shows as a plain grid if JS fails -->
-        <nav class="villa-fallback" data-villa-fallback aria-label="${dict.sections.ourProperties}">
-          ${site.properties.map((prop, index) => `
-          <a href="${urlFor(lang, 'villas/' + prop.slug)}" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
-            <span class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525"></span>
-            <span class="property-body"><span><span class="property-title">${prop.name}</span><span class="villa-capacity">${prop.capacity}</span></span></span>
-          </a>`).join('')}
-        </nav>
-      </div>
-    </section>
-
-    ${showHomeDemo ? `
-    <section class="section section--forest demo-home-section" aria-labelledby="why-choose-title">
-      <div class="container">
-        <div class="sec-header"><span class="section-label">${homeExtra.why[lang]}</span><h2 id="why-choose-title" class="sec-title">${homeExtra.why[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="demo-card-grid demo-card-grid--four">${homeExtra.whyCards.filter(card => card.demo !== false).map(card => `<article class="qwen-line-card"><span class="demo-card-icon">${inlineIcon(card.icon)}</span><h3>${card.title[lang]}</h3><p>${card.text[lang]}</p></article>`).join('')}</div>
-      </div>
-    </section>
-
-    <section class="section section--sand demo-home-section" aria-labelledby="experiences-title">
-      <div class="container">
-        <div class="sec-header"><span class="section-label">${homeExtra.experiencesTitle[lang]}</span><h2 id="experiences-title" class="sec-title">${homeExtra.experiencesTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="demo-card-grid demo-card-grid--experiences">${homeExtra.experiences.filter(item => item.demo !== false).map((item, index) => {
-          const imagePath = item.image ? path.join('images', 'marrakech-illustrations', item.image) : '';
-          const imageSrc = useIllustrations && index < 4 && fs.existsSync(imagePath) ? `/images/marrakech-illustrations/${item.image}` : '';
-          const image = imageSrc ? getImageInfo(imageSrc) : null;
-          return `<article class="qwen-line-card experience-card">${image ? `<img class="experience-image" src="${image.src}" alt="" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">` : `<span class="demo-card-icon">${inlineIcon(item.icon)}</span>`}<span class="demo-request-label">${homeExtra.request[lang]}</span><h3>${item.title[lang]}</h3><p>${item.text[lang]}</p></article>`;
-        }).join('')}</div>
-      </div>
-    </section>` : ''}
 
     ${realTestimonials.length ? `
-    <section class="section section--forest" aria-labelledby="testimonials-title">
-      <div class="container">
-        <div class="sec-header"><span class="section-label">${i18n[lang].sections.testimonials}</span><h2 id="testimonials-title" class="sec-title">${i18n[lang].sections.testimonials}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="demo-card-grid demo-card-grid--three">${realTestimonials.map(item => `<article class="qwen-line-card testimonial-card"><h3>${item.firstName}</h3><p class="testimonial-role">${item.company || item.eventType?.[lang] || item.eventType}</p><blockquote>${item.text[lang]}</blockquote></article>`).join('')}</div>
-      </div>
-    </section>` : ''}
+    <section class="section section--forest" aria-labelledby="testimonials-title"><div class="container"><div class="sec-header"><span class="section-label">${i18n[lang].sections.testimonials}</span><h2 id="testimonials-title" class="sec-title">${i18n[lang].sections.testimonials}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="demo-card-grid demo-card-grid--three">${realTestimonials.map(item => `<article class="qwen-line-card testimonial-card"><h3>${item.firstName}</h3><p class="testimonial-role">${item.company || item.eventType?.[lang] || item.eventType}</p><blockquote>${item.text[lang]}</blockquote></article>`).join('')}</div></div></section>` : ''}
 
     ${homeEventPhotos.length ? `
-    <section class="section section--sand demo-home-section" aria-labelledby="home-events-strip-title">
-      <div class="container">
-        <div class="sec-header"><span class="section-label">${homeExtra.eventsTitle[lang]}</span><h2 id="home-events-strip-title" class="sec-title">${homeExtra.eventsTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="home-event-strip">${homeEventPhotos.map(photo => { const info = getImageInfo(photo.src); return `<a href="${urlFor(lang, 'galerie')}" aria-label="${photo.alt[lang] || photo.alt.fr}"><img src="${info.src}"${info.srcset ? ` srcset="${info.srcset}" sizes="(max-width:700px) 45vw, 16vw"` : ''} alt="${photo.alt[lang] || photo.alt.fr}" width="${info.width}" height="${info.height}" loading="lazy" decoding="async"></a>`; }).join('')}</div>
-      </div>
-    </section>` : ''}
+    <section class="section section--sand home-events" aria-labelledby="home-events-title"><div class="container"><div class="sec-header" data-label="${homeLabels.eventsLabel}"><h2 id="home-events-title" class="sec-title">${homeLabels.eventsTitle}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="home-event-strip">${homeEventPhotos.map(photo => { const info = getImageInfo(photo.src); return `<a href="${urlFor(lang, 'galerie')}" aria-label="${photo.alt[lang] || photo.alt.fr}"><img src="${info.src}"${info.srcset ? ` srcset="${info.srcset}" sizes="(max-width:700px) 45vw, 16vw"` : ''} alt="${photo.alt[lang] || photo.alt.fr}" width="${info.width}" height="${info.height}" loading="lazy" decoding="async"></a>`; }).join('')}</div><div class="events-teaser-box"><p>${dict.sections.eventsTeaserText}</p><a href="${urlFor(lang, 'galerie')}" class="btn-gold">${dict.sections.eventsTeaserBtn}</a></div></div></section>` : ''}
 
-    <!-- Events Gallery Teaser Banner — FOREST section -->
-    <section class="section section--forest" style="padding-top: 20px;">
-      <div class="container">
-        <div class="events-teaser-box">
-          <div class="sec-header" data-label="${dict.sections.eventsLabel}">
-            <h2 class="sec-title">${dict.sections.eventsTeaser}</h2>
-            <div class="sec-divider" aria-hidden="true"></div>
-          </div>
-          <p>${dict.sections.eventsTeaserText}</p>
-          <a href="${urlFor(lang, 'galerie')}" class="btn-gold">
-            ${dict.sections.eventsTeaserBtn}
-          </a>
-        </div>
-      </div>
-    </section>
+    <section class="section section--deep home-closing" aria-labelledby="home-closing-title"><div class="container"><div class="sec-header"><h2 id="home-closing-title" class="sec-title">${homeLabels.closingTitle}</h2><div class="sec-divider" aria-hidden="true"></div></div><p>${homeLabels.closingText}</p><div class="home-closing-actions"><button type="button" class="btn-gold js-open-quote">${homeLabels.quote}</button><a class="btn-ghost" href="https://wa.me/${site.business.whatsapp}">${homeLabels.whatsapp}</a></div><div class="home-closing-phones"><span>${homeLabels.phoneLabel}:</span>${site.business.telephones.map(phone => `<a href="tel:${phone}">${phone}</a>`).join('')}</div></div></section>
   `;
-
   writeHtml('', renderPage({
     lang,
     slug: '',
@@ -256,25 +195,17 @@ languages.forEach(lang => {
   // ==========================================
   // 2. ABOUT US PAGE (/about-us/)
   // ==========================================
-  const aboutContent = `
-    <section class="section">
-      <div class="container-narrow">
-        <div class="about-prose">
-          <p>${dict.about.p1}</p>
-          <p>${dict.about.p2}</p>
-          <p>${dict.about.p3}</p>
-          <p>${dict.about.p4}</p>
-          <p>${dict.about.p5}</p>
-          <p style="color: var(--gold); font-weight: 600;">${dict.about.p6}</p>
-
-          <div style="margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap;">
-            <button type="button" class="btn-gold js-open-quote">${dict.nav.quoteBtn}</button>
-            <a href="tel:+212619918223" class="btn-ghost glass glass--pill">${dict.nav.call} : +212 619 918 223</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  `;
+  const aboutStory = `<section class="about-block about-story"><h2>${support.storyTitle}</h2><div class="about-prose"><p>${dict.about.p1}</p><p>${dict.about.p2}</p></div></section>`;
+  const aboutTeamImage = fs.existsSync(path.join('images', 'nadia.webp'))
+    ? '<img src="/images/nadia.webp" alt="Nadia" width="640" height="640" loading="lazy" decoding="async">'
+    : '';
+  const aboutTeam = `<section class="about-block about-team"><h2>${support.teamTitle}</h2>${aboutTeamImage}<p>Nadia</p></section>`;
+  const aboutWhatWeDo = `<section class="about-block about-what-we-do"><h2>${support.whatWeDoTitle}</h2><div class="about-prose"><p>${dict.about.p3}</p><p>${dict.about.p4}</p><p>${dict.about.p5}</p><p>${dict.about.p6}</p></div></section>`;
+  const aboutFigures = `<section class="about-block about-figures"><h2>${support.figuresTitle}</h2><dl class="about-figures-grid"><div><dt>${site.properties.length}</dt><dd>${support.properties}</dd></div><div><dt>${languages.length}</dt><dd>${support.languages}</dd></div></dl></section>`;
+  const aboutLegalIdentity = legalStatus['mentions-legales'].published
+    ? `<section class="about-block about-legal-identity"><h2>${support.legalIdentity}</h2><a href="${urlFor(lang, 'mentions-legales')}">${legal['mentions-legales'].title[lang]}</a></section>`
+    : '';
+  const aboutContent = `<section class="section"><div class="container-narrow about-content">${aboutStory}${aboutTeam}${aboutWhatWeDo}${aboutFigures}${aboutLegalIdentity}<div class="about-actions"><button type="button" class="btn-gold js-open-quote">${dict.nav.quoteBtn}</button></div></div></section>`;
 
   writeHtml('a-propos', renderPage({
     lang,
@@ -330,6 +261,18 @@ languages.forEach(lang => {
         </div>
       </div>
     </div>`;
+  const servicesExperiences = showHomeDemo ? `
+    <section class="section section--sand demo-home-section" aria-labelledby="experiences-title">
+      <div class="container">
+        <div class="sec-header"><span class="section-label">${homeExtra.experiencesTitle[lang]}</span><h2 id="experiences-title" class="sec-title">${homeExtra.experiencesTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+        <div class="demo-card-grid demo-card-grid--experiences">${homeExtra.experiences.filter(item => item.demo !== false).map((item, index) => {
+          const imagePath = item.image ? path.join('images', 'marrakech-illustrations', item.image) : '';
+          const imageSrc = useIllustrations && index < 4 && fs.existsSync(imagePath) ? `/images/marrakech-illustrations/${item.image}` : '';
+          const image = imageSrc ? getImageInfo(imageSrc) : null;
+          return `<article class="qwen-line-card experience-card">${image ? `<img class="experience-image" src="${image.src}" alt="" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">` : `<span class="demo-card-icon">${inlineIcon(item.icon)}</span>`}<span class="demo-request-label">${homeExtra.request[lang]}</span><h3>${item.title[lang]}</h3><p>${item.text[lang]}</p></article>`;
+        }).join('')}</div>
+      </div>
+    </section>` : '';
   const servicesOverviewContent = `<section class="section section--sand services-landing-section">
     <div class="container services-landing-intro">
       <div class="sec-header" data-label="${dict.sections.ourServices}"><h2 class="sec-title">${landing.title}</h2><div class="sec-divider" aria-hidden="true"></div></div>
@@ -337,7 +280,7 @@ languages.forEach(lang => {
     </div>
     <div class="container">${movingCards}</div>
     <div class="container services-landing-close"><p>${landing.closing}</p><button type="button" class="btn-gold js-open-quote">${dict.hero.cta}</button></div>
-  </section>`;
+  </section>${servicesExperiences}`;
   const serviceWallHero = `<div class="services-photo-wall-layout">
     <div class="services-photo-wall" data-service-photo-wall role="group" aria-label="${landing.heroTitle}">${serviceWallHtml}</div>
     <div class="services-photo-wall-copy"><h1>${landing.heroTitle}</h1><p>${landing.heroLine}</p><button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">${dict.hero.cta}</button></div>
@@ -360,153 +303,40 @@ languages.forEach(lang => {
   }));
 
   // ==========================================
-  // 3b. INDIVIDUAL DEDICATED SERVICE PAGES (/nos-services/<slug>/)
+  // 3b. AUDIENCE HUB PAGES (/seminaires/ & /mariages-evenements/)
   // ==========================================
-  Object.keys(servicesData).filter(k => ['seminaires', 'mariages'].includes(servicesData[k].slug)).forEach(k => {
-    const svc = servicesData[k];
-    const svcSlug = svc.slug === 'seminaires' ? 'seminaires' : 'mariages-evenements';
-    const svcTitle = svc.title[lang] || svc.title.fr;
-    const svcIntro = svc.intro[lang] || svc.intro.fr;
-    const details = dict.serviceDetail;
-
-    const photosList = svc.photos && svc.photos.length > 0 ? svc.photos : [];
-    const showSeminarDemo = Boolean(site.showDemoContent && svc.slug === 'seminaires' && demo.seminar.demo);
-    const showWeddingDemo = Boolean(site.showDemoContent && svc.slug === 'mariages' && demo.weddingWeekend.demo);
-    const seminar = demo.seminar;
-    const seminarIconNames = ['wifi', 'presentation', 'volume', 'clipboard', 'door-open'];
-    const seminarDemoBlocks = showSeminarDemo ? `
-      <section class="section section--forest seminar-demo-section">
-        <div class="container">
-          <div class="sec-header"><span class="section-label">${seminar.packagesTitle[lang]}</span><h2 class="sec-title">${seminar.packagesTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-          <div class="demo-card-grid seminar-package-grid">${seminar.packages.map(item => `<article class="qwen-line-card"><h3>${item.title[lang]}</h3><p>${item.text[lang]}</p></article>`).join('')}</div>
-        </div>
-      </section>
-      <section class="section section--sand seminar-demo-section">
-        <div class="container seminar-columns">
-          <div><div class="sec-header"><span class="section-label">${seminar.equipmentTitle[lang]}</span><h2 class="sec-title">${seminar.equipmentTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div><ul class="seminar-equipment-list">${seminar.equipment[lang].map((item, index) => `<li>${inlineIcon(seminarIconNames[index])}<span>${item}</span></li>`).join('')}</ul></div>
-          <div><div class="sec-header"><span class="section-label">${seminar.cateringTitle[lang]}</span><h2 class="sec-title">${seminar.cateringTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div><ul class="seminar-catering-list">${seminar.catering[lang].map(item => `<li>${item}</li>`).join('')}</ul><p class="seminar-on-request">${seminar.onRequest[lang]}</p></div>
-        </div>
-      </section>
-      <section class="section section--forest seminar-demo-section">
-        <div class="container">
-          <div class="sec-header"><span class="section-label">${seminar.ideasTitle[lang]}</span><h2 class="sec-title">${seminar.ideasTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-          <div class="demo-card-grid seminar-ideas-grid">${seminar.ideas[lang].map(item => `<article class="qwen-line-card seminar-idea-card">${inlineIcon('sparkles')}<h3>${item}</h3></article>`).join('')}</div>
-        </div>
-      </section>
-      <section class="section section--sand seminar-demo-section">
-        <div class="container">
-          <div class="sec-header"><span class="section-label">${seminar.dayTitle[lang]}</span><h2 class="sec-title">${seminar.dayTitle[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-          <ol class="seminar-timeline">${seminar.timeline.map(item => `<li><time>${item.time}</time><span>${item.text[lang]}</span></li>`).join('')}</ol>
-          <div class="seminar-final-actions"><button type="button" class="btn-gold js-open-quote">${dict.nav.quoteBtn}</button><a class="btn-ghost" href="${urlFor(lang, 'brochure')}">${demo.villaPage.downloadBrochure[lang]}</a></div>
-        </div>
-      </section>` : '';
-    const weddingDemoBlocks = showWeddingDemo ? `
-      <section class="section section--sand wedding-weekend-section">
-        <div class="container">
-          <div class="sec-header"><span class="section-label">${demo.weddingWeekend.title[lang]}</span><h2 class="sec-title">${demo.weddingWeekend.title[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-          <div class="wedding-weekend-grid">${demo.weddingWeekend.days.filter(day => day.demo).map(day => `<article class="wedding-day"><h3>${day.title[lang]}</h3><ol>${day.items[lang].map(item => `<li>${item}</li>`).join('')}</ol></article>`).join('')}</div>
-        </div>
-      </section>` : '';
-
-    const servicePageContent = `
-      <div class="service-page-wrap">
-        <div class="container">
-          <!-- 3. Opportunity Intro Paragraph -->
-          <div class="service-opportunity-box">
-            <p class="service-opportunity-text">${svcIntro}</p>
-          </div>
-
-          <!-- 4. H2 Pourquoi nous choisir ? -->
-          <div class="service-section-block">
-            <h2 class="service-section-title">${details.whyUsTitle}</h2>
-            <div class="service-why-box">
-              <p>${details.whyUsText}</p>
-            </div>
-          </div>
-
-          <!-- 5. H2 Ce que nous vous proposons -->
-          <div class="service-section-block">
-            <h2 class="service-section-title">${details.whatWeOfferTitle}</h2>
-            <div class="service-offers-list">
-              ${details.offers.map((offerText) => `
-                <div class="service-offer-item">
-                  <div class="service-offer-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </div>
-                  <div>${offerText}</div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          ${photosList.length > 0 ? `
-          <div class="service-photos-section">
-              <div class="service-photos-grid">
-                ${photosList.map((p, pIdx) => `
-                  <div class="service-overview-img-wrap" style="border-radius: var(--radius-md);">
-                    <img src="${p.src}" alt="${p.alt || svcTitle}" loading="lazy" decoding="async" width="600" height="450">
-                  </div>
-                `).join('')}
-              </div>
-          </div>` : ''}
-
-          <!-- 7. Closing line + CTA Button -->
-          <div class="service-closing-box">
-            <p class="service-closing-text">${details.closingCta}</p>
-            <button type="button" class="btn-clay js-open-quote" data-service="${svc.slug}">
-              ${dict.nav.quoteBtn}
-            </button>
-          </div>
-        </div>
-      </div>
-      <p><a class="btn-ghost" href="${urlFor(lang, 'nos-services')}">${dict.nav.services}</a></p>
-      ${seminarDemoBlocks}
-      ${weddingDemoBlocks}
-    `;
-
-    const seminarSeo = {
-      fr: ['Séminaires à Marrakech | Marrakech Séminaire', 'Organisation de séminaires à Marrakech. Découvrez nos services et contactez-nous pour préparer votre événement.'],
-      en: ['Seminars in Marrakech | Marrakech Séminaire', 'Seminar planning in Marrakech. Explore our services and contact us to discuss your event.'],
-      es: ['Seminarios en Marrakech | Marrakech Séminaire', 'Organización de seminarios en Marrakech. Consulte nuestros servicios y contacte para preparar su evento.']
-    }[lang];
-    writeHtml(svcSlug, renderPage({
-      lang,
-      slug: svcSlug,
-      title: svc.slug === 'seminaires' ? seminarSeo[0] : svc.metaTitle[lang] || svc.metaTitle.fr,
-      description: svc.slug === 'seminaires' ? seminarSeo[1] : svc.metaDesc[lang] || svc.metaDesc.fr,
-      heroImage: svc.image,
-      heroAlt: svcTitle + ' - Marrakech Séminaire',
-      heroTitle: svcTitle,
-      heroSubtitle: dict.hero.subtitle,
-      activeNav: svc.slug === 'seminaires' ? 'seminars' : 'private-events',
-      content: servicePageContent
-    }));
+  Object.keys(hubs).forEach(hubKey => {
+    writeHtml(hubs[hubKey].slug, renderHubPage(hubKey, lang));
   });
 
-  const faqSeo = {
-    fr: ['Questions fréquentes | Marrakech Séminaire', 'Informations pratiques sur l’organisation d’événements et l’accès à Marrakech Séminaire.'],
-    en: ['Frequently asked questions | Marrakech Séminaire', 'Practical information about events and getting to Marrakech Séminaire in Marrakech.'],
-    es: ['Preguntas frecuentes | Marrakech Séminaire', 'Información práctica sobre eventos y cómo llegar a Marrakech Séminaire en Marrakech.']
-  }[lang];
-  const faqContent = `
-    <section class="section section--sand faq-section">
-      <div class="container container-narrow">
-        <div class="sec-header"><span class="section-label">${demo.faq.title[lang]}</span><h2 class="sec-title">${demo.faq.title[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        ${site.showDemoContent && demo.faq.demo ? `<div class="faq-list">${demo.faq.items.map(item => `<details class="faq-item"><summary>${item.q[lang]}</summary><p>${item.a[lang]}</p></details>`).join('')}</div>` : `<p>${lang === 'fr' ? 'Contactez-nous pour toute question sur votre événement à Marrakech.' : lang === 'es' ? 'Contáctenos si tiene preguntas sobre su evento en Marrakech.' : 'Contact us with any questions about your event in Marrakech.'}</p>`}
-      </div>
-    </section>`;
+  const renderedFaqItems = faq.items.filter(item => item.validated === true);
+  const faqContent = renderedFaqItems.length ? `<section class="section section--sand faq-section"><div class="container container-narrow">${Object.entries(faq.topics).map(([topic, labels]) => {
+    const topicItems = renderedFaqItems.filter(item => item.topic === topic);
+    if (!topicItems.length) return '';
+    return `<section class="faq-topic"><h2>${labels[lang]}</h2><div class="faq-list">${topicItems.map(item => `<details class="faq-item"><summary>${item.q[lang]}</summary><p>${item.a[lang]}</p></details>`).join('')}</div></section>`;
+  }).join('')}</div></section>` : '';
   writeHtml('faq', renderPage({
     lang,
     slug: 'faq',
-    title: faqSeo[0],
-    description: faqSeo[1],
+    title: support.faqTitle,
+    description: support.faqTitle,
     heroImage: site.pages.contact.hero,
     heroAlt: site.pages.contact.heroAlt[lang] || site.pages.contact.heroAlt.fr,
-    heroTitle: demo.faq.title[lang],
+    heroTitle: support.faqTitle,
     heroSubtitle: dict.hero.subtitle,
     activeNav: 'contact',
-    content: faqContent
-  }));
+    content: faqContent,
+    noindex: renderedFaqItems.length === 0,
+    jsonLd: renderedFaqItems.length ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: renderedFaqItems.map(item => ({
+        '@type': 'Question',
+        name: item.q[lang],
+        acceptedAnswer: { '@type': 'Answer', text: item.a[lang] }
+      }))
+    } : null
+  }), renderedFaqItems.length > 0);
 
   // ==========================================
   // 4. EVENTS PAGE (/events/)
@@ -629,77 +459,29 @@ languages.forEach(lang => {
   // ==========================================
   // 5. CONTACT PAGE (/contact/)
   // ==========================================
-  const contactContent = `
-    <section class="section">
-      <div class="container">
-        <div class="contact-grid">
-          <!-- Contact Info -->
-          <div class="contact-card">
-            <h2 class="sec-title" style="text-align: left; font-size: 2rem; margin-bottom: 24px;">
-              ${dict.contactPage.h1}
-            </h2>
-            <p style="color: var(--text-secondary); margin-bottom: 32px;">${dict.contactPage.subtitle}</p>
-
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">📍</div>
-              <div>
-                <p class="contact-label">${dict.contactPage.addressTitle}</p>
-                <p style="color: var(--text-white);">${site.business.address}</p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">📞</div>
-              <div>
-                <p class="contact-label">${dict.contactPage.phoneTitle}</p>
-                <p><a href="tel:+212619918223" style="color: var(--gold); font-weight: 600;">+(212) 619 918 223</a></p>
-                <p><a href="tel:+212669719938" style="color: var(--text-secondary);">+(212) 669 719 938</a></p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">✉️</div>
-              <div>
-                <p class="contact-label">${dict.contactPage.emailTitle}</p>
-                <p><a href="mailto:${site.business.emails[0]}" style="color: var(--text-secondary);">${site.business.emails[0]}</a></p>
-                <p><a href="mailto:${site.business.emails[1]}" style="color: var(--text-secondary);">${site.business.emails[1]}</a></p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">⏱️</div>
-              <div>
-                <p class="contact-label">${dict.contactPage.hoursTitle}</p>
-                <p style="color: var(--text-secondary);">${dict.contactPage.hoursText}</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Direct Form -->
-          <div class="contact-card">
-            <h3 class="modal-title" style="margin-bottom: 20px;">${dict.quoteModal.title}</h3>
-            <form action="https://wa.me/212619918223" method="get" target="_blank" rel="noopener noreferrer">
-              <div class="form-group">
-                <label class="form-label" for="c-name">${dict.quoteModal.fullName} *</label>
-                <input type="text" id="c-name" name="name" class="form-input" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="c-phone">${dict.quoteModal.phone} *</label>
-                <input type="tel" id="c-phone" name="phone" class="form-input" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="c-notes">${dict.quoteModal.notes}</label>
-                <textarea id="c-notes" name="notes" class="form-textarea"></textarea>
-              </div>
-              <button type="submit" class="btn-gold" style="width: 100%;">
-                ${dict.quoteModal.whatsappSubmit}
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  `;
+  const contactContent = `<section class="section"><div class="container"><div class="contact-grid">
+    <div class="contact-card contact-details">
+      <h2 class="sec-title contact-title">${dict.contactPage.h1}</h2><p class="contact-subtitle">${dict.contactPage.subtitle}</p>
+      <a class="btn-gold contact-whatsapp" href="https://wa.me/${site.business.whatsapp}" target="_blank" rel="noopener noreferrer">${support.whatsapp}</a>
+      <div class="contact-item"><div class="contact-icon" aria-hidden="true">📍</div><div><p class="contact-label">${dict.contactPage.addressTitle}</p><p>${site.business.address}</p><a class="contact-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(site.business.address)}" target="_blank" rel="noopener noreferrer">${support.openMaps}</a></div></div>
+      <div class="contact-item"><div class="contact-icon" aria-hidden="true">📞</div><div><p class="contact-label">${dict.contactPage.phoneTitle}</p>${site.business.telephones.map(phone => `<p><a href="tel:${phone}">${phone}</a></p>`).join('')}</div></div>
+      <div class="contact-item"><div class="contact-icon" aria-hidden="true">✉️</div><div><p class="contact-label">${dict.contactPage.emailTitle}</p>${site.business.emails.filter(email => !email.includes('TODO_CLIENT:')).map(email => `<p><a href="mailto:${email}">${email}</a></p>`).join('')}</div></div>
+    </div>
+    <div class="contact-card contact-quote">
+      <h2 class="modal-title">${dict.quoteModal.title}</h2>
+      <form id="contact-quote-form" data-lang="${lang}" data-whatsapp="${site.business.whatsapp}">
+        <div class="form-group"><label class="form-label" for="c-name">${dict.quoteModal.fullName} *</label><input type="text" id="c-name" name="fullName" class="form-input" required autocomplete="name"></div>
+        <div class="form-group"><label class="form-label" for="c-phone">${dict.quoteModal.phone} *</label><input type="tel" id="c-phone" name="phone" class="form-input" required autocomplete="tel"></div>
+        <div class="form-group"><label class="form-label" for="c-event">${dict.quoteModal.eventType}</label><select id="c-event" name="eventType" class="form-select">${site.services.map(service => `<option value="${service.title[lang] || service.title.fr}">${service.title[lang] || service.title.fr}</option>`).join('')}<option value="${lang === 'fr' ? 'Autre événement' : lang === 'es' ? 'Otro evento' : 'Other event'}">${lang === 'fr' ? 'Autre événement' : lang === 'es' ? 'Otro evento' : 'Other event'}</option></select></div>
+        <div class="form-group"><label class="form-label" for="c-guests">${dict.quoteModal.guests}</label><input type="text" id="c-guests" name="guests" class="form-input"></div>
+        <div class="form-group"><label class="form-label" for="c-dates">${dict.quoteModal.dates}</label><input type="text" id="c-dates" name="dates" class="form-input"></div>
+        <div class="form-group"><label class="form-label" for="c-notes">${dict.quoteModal.notes}</label><textarea id="c-notes" name="notes" class="form-textarea"></textarea></div>
+        <button type="submit" class="btn-gold contact-submit">${dict.quoteModal.whatsappSubmit}</button>
+      </form>
+      ${legalStatus.confidentialite.published ? `<p class="quote-consent">${support.consentBefore}<a href="${urlFor(lang, 'confidentialite')}">${support.consentLink}</a>${support.consentAfter}</p>` : ''}
+      <div class="contact-next-steps"><h3>${support.afterFormTitle}</h3><ul>${support.afterForm.map(step => `<li>${step}</li>`).join('')}</ul></div>
+    </div>
+  </div></div></section>`;
 
   writeHtml('contact', renderPage({
     lang,
@@ -713,6 +495,32 @@ languages.forEach(lang => {
     activeNav: 'contact',
     content: contactContent
   }));
+
+  Object.entries(legal).forEach(([legalSlug, page]) => {
+    const status = legalStatus[legalSlug];
+    const labels = page.labels?.[lang] || {};
+    const fieldRows = status.published
+      ? page.requiredFields.map(field => {
+        const value = page.fields[field];
+        const displayValue = Array.isArray(value) ? value.map(item => `<a href="mailto:${item}">${item}</a>`).join('<br>') : escapeAttribute(value);
+        return `<div><dt>${labels[field] || field}</dt><dd>${displayValue}</dd></div>`;
+      }).join('')
+      : '';
+    const legalText = status.published ? page.publishedContent?.[lang] || '' : page.content[lang];
+    const legalContent = `<section class="section legal-section"><div class="container container-narrow">${legalText ? `<p class="legal-status">${legalText}</p>` : ''}${fieldRows ? `<dl class="legal-fields">${fieldRows}</dl>` : ''}</div></section>`;
+    writeHtml(legalSlug, renderPage({
+      lang,
+      slug: legalSlug,
+      title: page.title[lang],
+      description: page.description[lang],
+      heroImage: '',
+      heroAlt: page.title[lang],
+      heroTitle: page.title[lang],
+      activeNav: 'contact',
+      content: legalContent,
+      noindex: !status.published
+    }), false);
+  });
 
   // ==========================================
   // 6. 6 PROPERTY PAGES (/villas/<slug>/)
@@ -903,39 +711,16 @@ languages.forEach(lang => {
     }));
   });
 
-  const brochureContent = `
-    <section class="brochure-page">
-      <header class="brochure-heading">
-        <img src="/img/logo-marrakech-seminaire.png" alt="${site.business.name}" width="160" height="160">
-        <div><p>${site.business.name}</p><h2>${demo.brochure.title[lang]}</h2></div>
-        <button type="button" class="btn-gold brochure-print-button" onclick="window.print()">${demo.brochure.print[lang]}</button>
-      </header>
-      <div class="brochure-villas">
-        ${site.properties.map(item => {
-          const details = villas.find(v => v.slug === item.slug);
-          const image = getImageInfo(item.image);
-          return `<article class="brochure-villa"><img src="${image.src}" alt="${item.name}" width="${image.width}" height="${image.height}" decoding="async"><div><h2>${item.name}</h2>${site.showDemoContent && details.demo ? `<p class="brochure-type">${details.type[lang]}</p>` : ''}<p>${item.capacity}</p>${site.showDemoContent && details.demo ? `<p class="brochure-space-summary"><strong>${demo.brochure.spacesSummary[lang]} :</strong> ${details.spaceSummary[lang]}</p>` : ''}</div></article>`;
-        }).join('')}
-      </div>
-      <section class="brochure-section">
-        <h2>${demo.brochure.services[lang]}</h2>
-        <ul>${site.services.map(service => `<li><strong>${service.title[lang]}</strong>${service.text[lang] ? `<span>${service.text[lang]}</span>` : ''}</li>`).join('')}</ul>
-      </section>
-      <section class="brochure-section brochure-contact">
-        <h2>${demo.brochure.contact[lang]}</h2>
-        <p>${site.business.address}</p>
-        <p>${site.business.telephones.join(' · ')}</p>
-        <p>${site.business.emails.join(' · ')}</p>
-      </section>
-    </section>`;
+  const brochurePdfHref = `/brochure/${lang}.pdf`;
+  const brochureContent = `<section class="section brochure-download-section"><div class="container container-narrow brochure-download-card"><h2>${support.brochureTitle}</h2><p>${support.brochureIntro}</p><div class="brochure-download-actions"><a class="btn-gold" href="${brochurePdfHref}" download>${support.downloadPdf}</a><button type="button" class="btn-ghost js-open-quote">${dict.nav.quoteBtn}</button></div></div></section>`;
   writeHtml('brochure', renderPage({
     lang,
     slug: 'brochure',
     title: `${site.business.name} | Brochure`,
-    description: `${site.business.name} : propriétés, services et coordonnées à Marrakech.`,
+    description: support.brochureIntro,
     heroImage: '',
     heroAlt: site.business.name,
-    heroTitle: demo.brochure.title[lang],
+    heroTitle: support.brochureTitle,
     activeNav: 'contact',
     content: brochureContent,
     noindex: true,

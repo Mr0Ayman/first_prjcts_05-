@@ -20,14 +20,6 @@
     "map": { "fr": "Voir sur Google Maps", "en": "View on Google Maps", "es": "Ver en Google Maps" },
     "downloadBrochure": { "fr": "Télécharger la brochure", "en": "Download the brochure", "es": "Descargar el folleto" }
   },
-  "brochure": {
-    "demo": true,
-    "title": { "fr": "Brochure", "en": "Brochure", "es": "Folleto" },
-    "print": { "fr": "Imprimer / Enregistrer en PDF", "en": "Print / Save as PDF", "es": "Imprimir / Guardar como PDF" },
-    "services": { "fr": "Services", "en": "Services", "es": "Servicios" },
-    "contact": { "fr": "Contact", "en": "Contact", "es": "Contacto" },
-    "spacesSummary": { "fr": "Espaces", "en": "Spaces", "es": "Espacios" }
-  },
   "homeExtras": {
     "demo": true,
     "why": { "fr": "Pourquoi nous choisir", "en": "Why choose us", "es": "Por qué elegirnos" },
@@ -84,22 +76,6 @@
       { "time": "16:00", "text": { "fr": "Pause et activité d'équipe", "en": "Break and team activity", "es": "Pausa y actividad de equipo" } },
       { "time": "19:30", "text": { "fr": "Dîner", "en": "Dinner", "es": "Cena" } },
       { "time": "22:00", "text": { "fr": "Fin de journée", "en": "End of day", "es": "Fin de la jornada" } }
-    ]
-  },
-  "faq": {
-    "demo": true,
-    "title": { "fr": "Questions fréquentes", "en": "Frequently asked questions", "es": "Preguntas frecuentes" },
-    "items": [
-      { "q": { "fr": "Peut-on privatiser un établissement ?", "en": "Can a property be booked exclusively?", "es": "¿Se puede reservar un establecimiento en exclusiva?" }, "a": { "fr": "Les possibilités de privatisation sont à confirmer selon l'établissement et vos dates.", "en": "Exclusive-use options depend on the property and dates; please confirm with us.", "es": "Las opciones de uso exclusivo dependen del establecimiento y las fechas; consúltelo con nosotros." } },
-      { "q": { "fr": "Un acompte est-il demandé ?", "en": "Is a deposit required?", "es": "¿Se requiere un anticipo?" }, "a": { "fr": "Les conditions d'acompte sont précisées sur devis.", "en": "Deposit terms are provided in the quotation.", "es": "Las condiciones del anticipo se indican en el presupuesto." } },
-      { "q": { "fr": "La restauration peut-elle être organisée ?", "en": "Can catering be arranged?", "es": "¿Se puede organizar la restauración?" }, "a": { "fr": "Les options de restauration sont à définir selon votre événement et à confirmer avec l'équipe.", "en": "Dining options can be discussed for your event and confirmed with the team.", "es": "Las opciones de restauración se pueden acordar para su evento y confirmar con el equipo." } },
-      { "q": { "fr": "Quelles sont les règles concernant l'alcool et la musique ?", "en": "What are the rules for alcohol and music?", "es": "¿Cuáles son las normas sobre alcohol y música?" }, "a": { "fr": "Les modalités concernant l'alcool et la musique sont à confirmer ; horaires à confirmer selon le lieu.", "en": "Alcohol and music arrangements depend on the venue; hours are to be confirmed.", "es": "Las condiciones sobre alcohol y música dependen del lugar; horarios por confirmar." } },
-      { "q": { "fr": "Y a-t-il un parking ?", "en": "Is parking available?", "es": "¿Hay aparcamiento?" }, "a": { "fr": "La disponibilité du stationnement varie selon l'établissement. Contactez-nous pour vérifier.", "en": "Parking availability varies by property. Contact us to check.", "es": "La disponibilidad de aparcamiento varía según el establecimiento. Contáctenos para confirmarlo." } },
-      { "q": { "fr": "Les lieux sont-ils accessibles aux personnes à mobilité réduite ?", "en": "Are the venues accessible to people with reduced mobility?", "es": "¿Son accesibles los espacios para personas con movilidad reducida?" }, "a": { "fr": "L'accessibilité dépend du lieu et des espaces concernés. Nous vous invitons à préciser vos besoins.", "en": "Accessibility depends on the property and spaces. Please tell us what you need.", "es": "La accesibilidad depende del establecimiento y sus espacios. Indíquenos sus necesidades." } },
-      { "q": { "fr": "Comment organiser le transport depuis l'aéroport ?", "en": "How can airport transport be arranged?", "es": "¿Cómo organizar el transporte desde el aeropuerto?" }, "a": { "fr": "Indiquez vos horaires et le nombre de participants afin que l'équipe puisse étudier les options.", "en": "Share your arrival times and group size so the team can discuss options.", "es": "Comparta los horarios de llegada y el tamaño del grupo para estudiar las opciones." } },
-      { "q": { "fr": "Quelles sont les conditions d'annulation ?", "en": "What are the cancellation terms?", "es": "¿Cuáles son las condiciones de cancelación?" }, "a": { "fr": "Les conditions d'annulation sont communiquées avec votre proposition et votre réservation.", "en": "Cancellation terms are provided with your proposal and booking.", "es": "Las condiciones de cancelación se indican con la propuesta y la reserva." } },
-      { "q": { "fr": "Quelles langues sont parlées ?", "en": "Which languages are spoken?", "es": "¿Qué idiomas se hablan?" }, "a": { "fr": "Contactez l'équipe pour confirmer les langues disponibles pour votre demande.", "en": "Contact the team to confirm which languages are available for your request.", "es": "Contacte con el equipo para confirmar los idiomas disponibles para su solicitud." } },
-      { "q": { "fr": "Sous quel délai recevrai-je une réponse ?", "en": "How soon will I receive a reply?", "es": "¿Cuándo recibiré una respuesta?" }, "a": { "fr": "Le délai peut varier selon votre demande. Partagez les détails de votre projet pour faciliter le suivi.", "en": "Response time can vary by request. Share your project details to help the team follow up.", "es": "El tiempo de respuesta puede variar según la solicitud. Comparta los detalles para facilitar el seguimiento." } }
     ]
   },
   "homeMetrics": {
