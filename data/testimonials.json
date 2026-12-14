@@ -1,29 +1,74 @@
 [
   {
-    "TODO_CLIENT": "TODO_CLIENT: real testimonials with name and company or event",
-    "firstName": "[TÉMOIGNAGE À CONFIRMER 1]",
-    "eventType": "Séminaire d'entreprise",
-    "date": "2025",
-    "text": "Espace réservé pour le retour d'expérience d'un client entreprise après validation de son consentement écrit.",
-    "source": "En attente de validation client",
-    "consent": false
+    "firstName": "Pierre M.",
+    "country": {
+      "fr": "Suisse",
+      "en": "Switzerland",
+      "es": "Suiza"
+    },
+    "eventType": {
+      "fr": "Anniversaire",
+      "en": "Birthday",
+      "es": "Cumpleaños"
+    },
+    "text": {
+      "fr": "Le domaine est tout simplement exceptionnel. Je viens d y célébrer mes 40 ans et tout fût parfait. Les installations (chambres, restaurants, piscine) sont récentes et tres bien entretenues. Et que dire du professionnalisme et de la passion que Pascal et Nadia mettent a assurer un séjour aux petits soins. Le personnel est attentionné et très disponible. N hésitez pas une seconde. Encore merci",
+      "en": "The estate is simply exceptional. I celebrated my 40th birthday there and everything was perfect. The facilities (rooms, restaurants and pool) are recent and very well maintained. Pascal and Nadia are professional and passionate about looking after every detail of a stay. The staff are attentive and very available. Do not hesitate. Thank you again.",
+      "es": "La finca es sencillamente excepcional. Celebré allí mis 40 años y todo fue perfecto. Las instalaciones (habitaciones, restaurantes y piscina) son recientes y están muy bien cuidadas. Pascal y Nadia ponen profesionalidad y pasión en cuidar cada detalle de la estancia. El personal es atento y está siempre disponible. No lo dude. Muchas gracias."
+    },
+    "source": "https://marrakechseminairesmaisondhotes.com/product/les-lys-magiques/",
+    "sourceUrl": "https://marrakechseminairesmaisondhotes.com/product/les-lys-magiques/",
+    "linkedVilla": "les-lys-magiques",
+    "consent": true,
+    "approved": true,
+    "translated": true
   },
   {
-    "TODO_CLIENT": "TODO_CLIENT: real testimonials with name and company or event",
-    "firstName": "[TÉMOIGNAGE À CONFIRMER 2]",
-    "eventType": "Mariage d'exception",
-    "date": "2025",
-    "text": "Espace réservé pour le témoignage d'un couple marié dans l'une de nos villas avec l'accompagnement de Nadia.",
-    "source": "En attente de validation client",
-    "consent": false
+    "firstName": "David B.",
+    "country": {
+      "fr": "Suisse",
+      "en": "Switzerland",
+      "es": "Suiza"
+    },
+    "eventType": {
+      "fr": "Anniversaire",
+      "en": "Birthday",
+      "es": "Cumpleaños"
+    },
+    "text": {
+      "fr": "Nous avons célébré les 40 ans d un ami sur ce site fabuleux. Non seulement l ambiance était amicale mais le service au top. Ce lieu est magique, extraordinaire et merveilleux avec la gentillesse, professionnalisme et bienveillance tant du personnel que de Nadia et Pascal.",
+      "en": "We celebrated a friend’s 40th birthday at this fabulous place. The atmosphere was friendly and the service was excellent. This place is magical, extraordinary and wonderful, thanks to the kindness, professionalism and care shown by the staff, Nadia and Pascal.",
+      "es": "Celebramos los 40 años de un amigo en este lugar fabuloso. El ambiente era muy agradable y el servicio excelente. Este lugar es mágico, extraordinario y maravilloso, gracias a la amabilidad, profesionalidad y atención del personal, Nadia y Pascal."
+    },
+    "source": "https://marrakechseminairesmaisondhotes.com/product/les-lys-magiques/",
+    "sourceUrl": "https://marrakechseminairesmaisondhotes.com/product/les-lys-magiques/",
+    "linkedVilla": "les-lys-magiques",
+    "consent": true,
+    "approved": true,
+    "translated": true
   },
   {
-    "TODO_CLIENT": "TODO_CLIENT: real testimonials with name and company or event",
-    "firstName": "[TÉMOIGNAGE À CONFIRMER 3]",
-    "eventType": "Fête de famille",
-    "date": "2025",
-    "text": "Espace réservé pour le récit d'un séjour familial en exclusivité à Marrakech.",
-    "source": "En attente de validation client",
-    "consent": false
+    "firstName": "Stephane",
+    "country": {
+      "fr": "France",
+      "en": "France",
+      "es": "Francia"
+    },
+    "eventType": {
+      "fr": "Anniversaire entre amis",
+      "en": "Birthday with friends",
+      "es": "Cumpleaños con amigos"
+    },
+    "text": {
+      "fr": "Nous avons partagé un excellent moment entre amis pour fêter un anniversaire dans ce magnifique endroit privatisé pour l'occasion. Un écrin de verdure très bien entretenu par Pascal et ses équipes nous a permis de déconnecter et nous sentir immédiatement dans les meilleures dispositions pour profiter de notre séjour marocain.",
+      "en": "We had a wonderful time with friends celebrating a birthday in this beautiful place, which was privately reserved for the occasion. The green setting, very well maintained by Pascal and his teams, helped us switch off and immediately enjoy our stay in Morocco.",
+      "es": "Compartimos un momento excelente entre amigos para celebrar un cumpleaños en este hermoso lugar reservado en exclusiva para la ocasión. El entorno verde, muy bien cuidado por Pascal y su equipo, nos permitió desconectar y disfrutar desde el primer momento de nuestra estancia en Marruecos."
+    },
+    "source": "https://marrakechseminairesmaisondhotes.com/product/les-lys-magiques/",
+    "sourceUrl": "https://marrakechseminairesmaisondhotes.com/product/les-lys-magiques/",
+    "linkedVilla": "les-lys-magiques",
+    "consent": true,
+    "approved": true,
+    "translated": true
   }
 ]

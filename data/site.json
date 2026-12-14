@@ -110,222 +110,192 @@
   },
   "albums": [
     {
-      "slug": "mariages",
+      "slug": "oriental-night",
       "name": {
-        "fr": "Mariages",
-        "en": "Weddings",
-        "es": "Bodas"
+        "fr": "Soirée orientale",
+        "en": "Oriental evening",
+        "es": "Noche oriental"
       },
-      "cover": "/img/event-day-after.webp",
+      "cover": "/img/villa-event-oriental-night-oriental-night-01-1600.webp",
+      "source": "https://marrakechseminairesmaisondhotes.com/events/",
       "photos": [
         {
-          "src": "/img/event-day-after.webp",
+          "src": "/img/villa-event-oriental-night-oriental-night-01-1600.webp",
           "alt": {
-            "fr": "Brunch day-after de mariage au bord de la piscine à Marrakech",
-            "en": "Wedding day-after brunch by the pool in Marrakech",
-            "es": "Brunch post-boda junto a la piscina en Marrakech"
-          }
+            "fr": "Soirée orientale à Marrakech — extérieur et façade",
+            "en": "Oriental evening in Marrakech — exterior and façade",
+            "es": "Noche oriental en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1067,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/ORIENTALNIGHT_KA97-scaled.jpg"
         },
         {
-          "src": "/img/les-lys-coucher-soleil.webp",
+          "src": "/img/villa-event-oriental-night-oriental-night-03-1600.webp",
           "alt": {
-            "fr": "Coucher de soleil romantique sur les palmiers lors d'un mariage",
-            "en": "Romantic sunset over palm trees during a wedding celebration",
-            "es": "Atardecer romántico sobre las palmeras durante una boda"
-          }
+            "fr": "Soirée orientale à Marrakech — extérieur et façade",
+            "en": "Oriental evening in Marrakech — exterior and façade",
+            "es": "Noche oriental en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 2400,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/ORIENTALNIGHT_KA75-scaled.jpg"
         },
         {
-          "src": "/img/les-lys-terrasses.webp",
+          "src": "/img/villa-event-oriental-night-oriental-night-06-1600.webp",
           "alt": {
-            "fr": "Terrasse d'honneur aménagée pour une réception de mariage",
-            "en": "Honor terrace arranged for a luxury wedding reception",
-            "es": "Terraza de honor acondicionada para una recepción de boda"
-          }
+            "fr": "Soirée orientale à Marrakech — extérieur et façade",
+            "en": "Oriental evening in Marrakech — exterior and façade",
+            "es": "Noche oriental en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1066,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/ORIENTALNIGHT_KA7-scaled.jpg"
         },
         {
-          "src": "/img/riad-bleu-patio.webp",
+          "src": "/img/villa-event-oriental-night-oriental-night-07-1600.webp",
           "alt": {
-            "fr": "Patio intimiste avec bougies pour une célébration intime",
-            "en": "Intimate candlelit patio for a romantic celebration",
-            "es": "Patio íntimo iluminado con velas para una celebración"
-          }
+            "fr": "Soirée orientale à Marrakech — extérieur et façade",
+            "en": "Oriental evening in Marrakech — exterior and façade",
+            "es": "Noche oriental en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1067,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/ORIENTALNIGHT_KA67-scaled.jpg"
+        },
+        {
+          "src": "/img/villa-event-oriental-night-oriental-night-08-1600.webp",
+          "alt": {
+            "fr": "Soirée orientale à Marrakech — extérieur et façade",
+            "en": "Oriental evening in Marrakech — exterior and façade",
+            "es": "Noche oriental en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1067,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/ORIENTALNIGHT_KA13-scaled.jpg"
+        },
+        {
+          "src": "/img/villa-event-oriental-night-oriental-night-09-1600.webp",
+          "alt": {
+            "fr": "Soirée orientale à Marrakech — extérieur et façade",
+            "en": "Oriental evening in Marrakech — exterior and façade",
+            "es": "Noche oriental en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1067,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/ORIENTALNIGHT_KA62-scaled.jpg"
+        },
+        {
+          "src": "/img/villa-event-oriental-night-oriental-night-10-1600.webp",
+          "alt": {
+            "fr": "Soirée orientale à Marrakech — extérieur et façade",
+            "en": "Oriental evening in Marrakech — exterior and façade",
+            "es": "Noche oriental en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1067,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/ORIENTALNIGHT_KA55-scaled.jpg"
+        },
+        {
+          "src": "/img/villa-event-oriental-night-oriental-night-11-1600.webp",
+          "alt": {
+            "fr": "Soirée orientale à Marrakech — extérieur et façade",
+            "en": "Oriental evening in Marrakech — exterior and façade",
+            "es": "Noche oriental en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1067,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/ORIENTALNIGHT_KA48-scaled.jpg"
+        },
+        {
+          "src": "/img/villa-event-oriental-night-oriental-night-12-1600.webp",
+          "alt": {
+            "fr": "Soirée orientale à Marrakech — extérieur et façade",
+            "en": "Oriental evening in Marrakech — exterior and façade",
+            "es": "Noche oriental en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1067,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/ORIENTALNIGHT_KA69-scaled.jpg"
+        },
+        {
+          "src": "/img/villa-event-oriental-night-oriental-night-13-1600.webp",
+          "alt": {
+            "fr": "Soirée orientale à Marrakech — extérieur et façade",
+            "en": "Oriental evening in Marrakech — exterior and façade",
+            "es": "Noche oriental en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1066,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/ORIENTALNIGHT_KA4-scaled.jpg"
+        },
+        {
+          "src": "/img/villa-event-oriental-night-oriental-night-14-1600.webp",
+          "alt": {
+            "fr": "Soirée orientale à Marrakech — extérieur et façade",
+            "en": "Oriental evening in Marrakech — exterior and façade",
+            "es": "Noche oriental en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1067,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/ORIENTALNIGHT_KA3-scaled.jpg"
         }
       ]
     },
     {
-      "slug": "soiree-berbere",
-      "name": {
-        "fr": "Soirée berbère",
-        "en": "Berber Evening",
-        "es": "Noche bereber"
-      },
-      "cover": "/img/soiree-berbere-01.webp",
-      "photos": [
-        {
-          "src": "/img/soiree-berbere-01.webp",
-          "alt": {
-            "fr": "Table de banquet dressée avec tarbouches marocains, vaisselle dorée et herbes de la pampa",
-            "en": "Banquet table decorated with Moroccan tarbooshes, gold tableware and pampas grass",
-            "es": "Mesa de banquete decorada con tarbús marroquíes, vajilla dorada y hierba de la pampa"
-          }
-        },
-        {
-          "src": "/img/soiree-berbere-02.webp",
-          "alt": {
-            "fr": "Centre de table floral raffiné avec roses et bougies pour dîner d'exception",
-            "en": "Refined floral centerpiece with roses and candles for an exclusive dinner",
-            "es": "Centro de mesa floral refinado con rosas y velas para una cena exclusiva"
-          }
-        },
-        {
-          "src": "/img/soiree-berbere-03.webp",
-          "alt": {
-            "fr": "Salle de réception sous chapiteau illuminée de lanternes en osier tressé",
-            "en": "Reception hall under canopy illuminated with woven wicker lanterns",
-            "es": "Salón de recepción bajo carpa iluminado con faroles de mimbre tejido"
-          }
-        },
-        {
-          "src": "/img/soiree-berbere-04.webp",
-          "alt": {
-            "fr": "Table ronde traditionnelle avec nappe safran, coussins berbères et composition florale",
-            "en": "Traditional round table with saffron cloth, Berber cushions and floral arrangement",
-            "es": "Mesa redonda tradicional con mantel azafrán, cojines bereberes y arreglo floral"
-          }
-        },
-        {
-          "src": "/img/soiree-berbere-05.webp",
-          "alt": {
-            "fr": "Vase en coupe dorée avec fleurs fraîches et verres en cristal taillé",
-            "en": "Golden goblet vase with fresh flowers and cut crystal glasses",
-            "es": "Copa dorada con flores frescas y copas de cristal tallado"
-          }
-        },
-        {
-          "src": "/img/soiree-berbere-06.webp",
-          "alt": {
-            "fr": "Enfilade de table de gala orientale avec amphores en terre cuite et tarbouches",
-            "en": "Long oriental gala table arrangement with terracotta amphoras and fezzes",
-            "es": "Hilera de mesa de gala oriental con ánforas de barro y tarbús"
-          }
-        },
-        {
-          "src": "/img/soiree-berbere-07.webp",
-          "alt": {
-            "fr": "Espace lounge en plein air avec tapis orientaux, poufs berbères et scène musicale",
-            "en": "Open-air lounge space with oriental rugs, Berber poufs and music stage",
-            "es": "Zona lounge al aire libre con alfombras orientales, pufs bereberes y escenario"
-          }
-        },
-        {
-          "src": "/img/soiree-berbere-08.webp",
-          "alt": {
-            "fr": "Amphithéâtre illuminé aux lanternes avec tables basses orientales pour dîner berbère",
-            "en": "Lantern-lit amphitheater with oriental low tables for Berber dinner",
-            "es": "Anfiteatro iluminado con farolillos y mesas bajas para cena bereber"
-          }
-        },
-        {
-          "src": "/img/soiree-berbere-09.webp",
-          "alt": {
-            "fr": "Grande table de banquet royale avec suspensions lumineuses et voilages blancs",
-            "en": "Royal banquet banquet table with hanging lights and flowing white drapes",
-            "es": "Gran mesa de banquete real con lámparas colgantes y cortinas blancas"
-          }
-        },
-        {
-          "src": "/img/soiree-berbere-10.webp",
-          "alt": {
-            "fr": "Perspective de la table d'honneur le long des oliviers et bougies allumées",
-            "en": "Perspective along the table of honor among olive trees and glowing candles",
-            "es": "Perspectiva de la mesa de honor entre olivos y velas encendidas"
-          }
-        }
-      ]
-    },
-    {
-      "slug": "soirees",
+      "slug": "party",
       "name": {
         "fr": "Soirées",
-        "en": "Evenings",
-        "es": "Veladas"
+        "en": "Parties",
+        "es": "Fiestas"
       },
-      "cover": "/img/event-soiree-dj.webp",
+      "cover": "/img/villa-event-party-party-04-1600.webp",
+      "source": "https://marrakechseminairesmaisondhotes.com/events/",
       "photos": [
         {
-          "src": "/img/event-soiree-dj.webp",
+          "src": "/img/villa-event-party-party-04-1600.webp",
           "alt": {
-            "fr": "DJ et ambiance festive son et lumière pour événement privé",
-            "en": "DJ and festive sound and light atmosphere for private event",
-            "es": "DJ y atmósfera festiva de sonido y luces para evento privado"
-          }
+            "fr": "Soirée à Marrakech — extérieur et façade",
+            "en": "Evening in Marrakech — exterior and façade",
+            "es": "Velada en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1067,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/SOIREE_KA90-scaled.jpg"
         },
         {
-          "src": "/img/event-fire-eater.webp",
+          "src": "/img/villa-event-party-party-05-1600.webp",
           "alt": {
-            "fr": "Spectacle impressionnant de cracheur de feu lors d'une soirée à Marrakech",
-            "en": "Impressive fire-eater performance during an evening in Marrakech",
-            "es": "Impresionante espectáculo de tragafuegos durante una velada en Marrakech"
-          }
-        },
-        {
-          "src": "/img/event-soiree-danse.webp",
-          "alt": {
-            "fr": "Performances artistiques et danses folkloriques orientales",
-            "en": "Artistic performances and oriental folkloric dances",
-            "es": "Actuaciones artísticas y danzas folclóricas orientales"
-          }
-        },
-        {
-          "src": "/img/event-oriental-night-1.webp",
-          "alt": {
-            "fr": "Ambiance mille et une nuits avec lanternes et décor oriental",
-            "en": "Arabian nights atmosphere with lanterns and oriental decor",
-            "es": "Ambiente de las mil y una noches con faroles y decoración oriental"
-          }
-        },
-        {
-          "src": "/img/event-oriental-night-2.webp",
-          "alt": {
-            "fr": "Dîner sous les étoiles aux chandelles dans le parc d'une villa",
-            "en": "Candlelit dinner under the stars in a villa estate",
-            "es": "Cena a la luz de las velas bajo las estrellas en el parque de una villa"
-          }
+            "fr": "Soirée à Marrakech — extérieur et façade",
+            "en": "Evening in Marrakech — exterior and façade",
+            "es": "Velada en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1067,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/SOIREE_KA81-scaled.jpg"
         }
       ]
     },
     {
-      "slug": "cuisine-marocaine",
+      "slug": "day-after",
       "name": {
-        "fr": "Cuisine marocaine",
-        "en": "Moroccan Cuisine",
-        "es": "Cocina marroquí"
+        "fr": "Lendemain de mariage",
+        "en": "Wedding day-after",
+        "es": "Día después de la boda"
       },
-      "cover": "/img/event-oriental-buffet.webp",
+      "cover": "/img/villa-event-day-after-day-after-02-1600.webp",
+      "source": "https://marrakechseminairesmaisondhotes.com/events/",
       "photos": [
         {
-          "src": "/img/event-oriental-buffet.webp",
+          "src": "/img/villa-event-day-after-day-after-02-1600.webp",
           "alt": {
-            "fr": "Buffet traiteur gastronomique marocain préparé par nos brigades cuisine",
-            "en": "Gourmet Moroccan buffet prepared by our on-site culinary brigade",
-            "es": "Banquete gastronómico marroquí preparado por nuestros equipos de cocina"
-          }
-        },
-        {
-          "src": "/img/les-lys-buffet.webp",
-          "alt": {
-            "fr": "Sélection de mets orientaux et dégustations culinaires d'exception",
-            "en": "Selection of oriental delicacies and exceptional culinary tastings",
-            "es": "Selección de delicias orientales y degustaciones culinarias excepcionales"
-          }
-        },
-        {
-          "src": "/img/les-lys-restaurant.webp",
-          "alt": {
-            "fr": "Espace de restauration raffiné au cœur de la propriété",
-            "en": "Refined dining room at the heart of the estate",
-            "es": "Espacio de restauración refinado en el corazón de la finca"
-          }
+            "fr": "Événement à Marrakech — extérieur et façade",
+            "en": "Event in Marrakech — exterior and façade",
+            "es": "Evento en Marrakech — exterior y fachada"
+          },
+          "width": 1600,
+          "height": 1067,
+          "source": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2022/02/DAYAFTER12-scaled.jpg"
         }
       ]
     }
@@ -334,74 +304,132 @@
     {
       "slug": "les-lys-magiques",
       "name": "LES LYS MAGIQUE",
-      "categorySlug": "de-40-a-60-chambres",
-      "capacity": "Jusqu'à 60 chambres",
-      "image": "/img/les-lys-magique-entree.webp",
+      "categorySlug": "de-10-a-20-chambres",
+      "capacity": "19 chambres",
+      "image": "/img/villa-les-lys-magiques-exterior-01-1600.webp",
       "alt": {
-        "fr": "Entrée majestueuse du domaine Les Lys Magique Marrakech",
-        "en": "Majestic entrance of Les Lys Magique estate in Marrakech",
-        "es": "Entrada majestuosa de la finca Les Lys Magique Marrakech"
-      }
+        "fr": "Les Lys Magique — extérieur et façade",
+        "en": "Les Lys Magique — exterior and façade",
+        "es": "Les Lys Magique — exterior y fachada"
+      },
+      "source": "https://marrakechseminairesmaisondhotes.com/product/les-lys-magiques/"
     },
     {
       "slug": "villa-anouar-marrakech",
       "name": "Villa Anouar Marrakech",
-      "categorySlug": "de-10-a-20-chambres",
-      "capacity": "De 10 à 20 chambres",
-      "image": "/img/villa-anouar-terrasse.webp",
+      "categorySlug": "de-5-a-10-chambres",
+      "capacity": "9 chambres",
+      "image": "/img/villa-villa-anouar-marrakech-exterior-01-1600.webp",
       "alt": {
-        "fr": "Villa Anouar Marrakech terrasse et piscine privée",
-        "en": "Villa Anouar Marrakech private terrace and pool",
-        "es": "Villa Anouar Marrakech terraza y piscina privada"
-      }
+        "fr": "Villa Anouar Marrakech — extérieur et façade",
+        "en": "Villa Anouar Marrakech — exterior and façade",
+        "es": "Villa Anouar Marrakech — exterior y fachada"
+      },
+      "source": "https://marrakechseminairesmaisondhotes.com/product/villa-anouar-marrakech/"
     },
     {
       "slug": "palais-paradis-hotel",
       "name": "PALAIS PARADIS HÔTEL",
       "categorySlug": "de-20-a-40-chambres",
-      "capacity": "De 20 à 40 chambres",
-      "image": "/img/palais-paradis-facade.webp",
+      "capacity": "30 chambres",
+      "image": "/img/villa-palais-paradis-hotel-exterior-01-1600.webp",
       "alt": {
-        "fr": "Palais Paradis Hôtel Marrakech architecture et jardins",
-        "en": "Palais Paradis Hotel Marrakech architecture and gardens",
-        "es": "Palais Paradis Hotel Marrakech arquitectura y jardines"
-      }
+        "fr": "Palais Paradis Hôtel — extérieur et façade",
+        "en": "Palais Paradis Hôtel — exterior and façade",
+        "es": "Palais Paradis Hôtel — exterior y fachada"
+      },
+      "source": "https://marrakechseminairesmaisondhotes.com/product/palais-paradis-hotel/"
     },
     {
       "slug": "villa-dhorizon-marrakech",
       "name": "Villa D'Horizon Marrakech",
       "categorySlug": "de-5-a-10-chambres",
-      "capacity": "De 5 à 10 chambres",
-      "image": "/img/villa-dhorizon-piscine.webp",
+      "capacity": "5 chambres",
+      "image": "/img/villa-villa-dhorizon-marrakech-exterior-01-1600.webp",
       "alt": {
-        "fr": "Villa D'Horizon Marrakech avec piscine et palmiers",
-        "en": "Villa D'Horizon Marrakech with swimming pool and palm trees",
-        "es": "Villa D'Horizon Marrakech con piscina y palmeras"
-      }
+        "fr": "Villa D'Horizon Marrakech — extérieur et façade",
+        "en": "Villa D'Horizon Marrakech — exterior and façade",
+        "es": "Villa D'Horizon Marrakech — exterior y fachada"
+      },
+      "source": "https://marrakechseminairesmaisondhotes.com/product/villa-dhorizon-marrakech/"
     },
     {
       "slug": "riad-le-bleu-de-la-medina",
       "name": "RIAD LE BLEU DE LA MEDINA",
-      "categorySlug": "de-5-a-10-chambres",
-      "capacity": "De 5 à 10 chambres",
-      "image": "/img/riad-bleu-patio.webp",
+      "categorySlug": "de-10-a-20-chambres",
+      "capacity": "18 chambres",
+      "image": "/img/villa-riad-le-bleu-de-la-medina-pool-01-1600.webp",
       "alt": {
-        "fr": "Riad Le Bleu de la Médina patio traditionnel avec piscine",
-        "en": "Riad Le Bleu de la Médina traditional patio with pool",
-        "es": "Riad Le Bleu de la Médina patio tradicional con piscina"
-      }
+        "fr": "Riad Le Bleu de la Médina — piscine",
+        "en": "Riad Le Bleu de la Médina — swimming pool",
+        "es": "Riad Le Bleu de la Médina — piscina"
+      },
+      "source": "https://marrakechseminairesmaisondhotes.com/product/riad-le-bleu-de-la-medina/"
     },
     {
       "slug": "jardin-les-deux-soeurs-marrakech",
       "name": "Jardin Les Deux Sœurs Marrakech",
       "categorySlug": "de-10-a-20-chambres",
-      "capacity": "De 10 à 20 chambres",
-      "image": "/img/jardin-deux-soeurs.webp",
+      "capacity": "19 chambres",
+      "image": "/img/villa-jardin-les-deux-soeurs-marrakech-pool-01-1600.webp",
       "alt": {
-        "fr": "Jardin Les Deux Sœurs Marrakech parc arboré et piscine",
-        "en": "Jardin Les Deux Sœurs Marrakech tree-lined park and pool",
-        "es": "Jardin Les Deux Sœurs Marrakech parque arbolado y piscina"
-      }
+        "fr": "Jardin Les Deux Sœurs Marrakech — piscine",
+        "en": "Jardin Les Deux Sœurs Marrakech — swimming pool",
+        "es": "Jardin Les Deux Sœurs Marrakech — piscina"
+      },
+      "source": "https://marrakechseminairesmaisondhotes.com/product/jardin-les-deux-soeurs-marrakech/"
+    },
+    {
+      "slug": "le-brain-de-lorient",
+      "name": "LE BRAIN DE L'ORIENT",
+      "categorySlug": "de-5-a-10-chambres",
+      "capacity": "8 chambres",
+      "image": "/img/villa-le-brain-de-lorient-exterior-01-1600.webp",
+      "alt": {
+        "fr": "Le Brain de l'Orient — extérieur et façade",
+        "en": "Le Brain de l'Orient — exterior and façade",
+        "es": "Le Brain de l'Orient — exterior y fachada"
+      },
+      "source": "https://marrakechseminairesmaisondhotes.com/product/le-brain-de-lorient/"
+    },
+    {
+      "slug": "oiseau-bleu-jaune",
+      "name": "OISEAU BLEU & JAUNE",
+      "categorySlug": "de-10-a-20-chambres",
+      "capacity": "17 chambres",
+      "image": "/img/villa-oiseau-bleu-jaune-exterior-01-1600.webp",
+      "alt": {
+        "fr": "Oiseau Bleu & Jaune — extérieur et façade",
+        "en": "Oiseau Bleu & Jaune — exterior and façade",
+        "es": "Oiseau Bleu & Jaune — exterior y fachada"
+      },
+      "source": "https://marrakechseminairesmaisondhotes.com/product/oiseau-bleu-jaune/"
+    },
+    {
+      "slug": "villa-palm-beach-marrakech",
+      "name": "VILLA PALM BEACH MARRAKECH",
+      "categorySlug": "de-5-a-10-chambres",
+      "capacity": "10 chambres",
+      "image": "/img/villa-villa-palm-beach-marrakech-exterior-01-1600.webp",
+      "alt": {
+        "fr": "Villa Palm Beach Marrakech — extérieur et façade",
+        "en": "Villa Palm Beach Marrakech — exterior and façade",
+        "es": "Villa Palm Beach Marrakech — exterior y fachada"
+      },
+      "source": "https://marrakechseminairesmaisondhotes.com/product/villa-palm-beach-marrakech/"
+    },
+    {
+      "slug": "villa-napoli-marrakech",
+      "name": "Villa Napoli Marrakech",
+      "categorySlug": "de-20-a-40-chambres",
+      "capacity": "22 chambres",
+      "image": "/img/villa-villa-napoli-marrakech-exterior-01-1600.webp",
+      "alt": {
+        "fr": "Villa Napoli Marrakech — extérieur et façade",
+        "en": "Villa Napoli Marrakech — exterior and façade",
+        "es": "Villa Napoli Marrakech — exterior y fachada"
+      },
+      "source": "https://marrakechseminairesmaisondhotes.com/product/villa-napoli-marrakech/"
     }
   ],
   "categories": [
@@ -551,7 +579,15 @@
   "TODO_CLIENT": [
     "TODO_CLIENT: confirmed response time",
     "TODO_CLIENT: confirm key figures (10+ years, 500+ events, 6 venues, 3 languages)",
-    "TODO_CLIENT: team-building service description"
+    "TODO_CLIENT: team-building service description",
+    "TODO_CLIENT: confirm the venue count now that 10 properties are listed."
   ],
-  "showDemoContent": false
+  "showDemoContent": false,
+  "pricingNotes": {
+    "villaStartingPrice": {
+      "text": "Villas à partir de 1000 € pour 10 personnes",
+      "source": "https://marrakechseminairesmaisondhotes.com/",
+      "todo": "TODO_CLIENT: confirm the price unit and which villas it applies to."
+    }
+  }
 }

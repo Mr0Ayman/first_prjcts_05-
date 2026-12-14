@@ -1,4 +1,4 @@
-export function generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc }) {
+export function generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, pricing, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc }) {
 // Build All Pages for FR, EN, ES
 // --------------------------------------------------------------------------
 const languages = ['fr', 'en', 'es'];
@@ -111,11 +111,15 @@ languages.forEach(lang => {
         <div class="villa-carousel-island-root" data-villa-carousel-island aria-label="${dict.sections.ourProperties}"></div>
         <!-- Fallback only: feeds the ring its data, and shows as a plain grid if JS fails -->
         <nav class="villa-fallback" data-villa-fallback aria-label="${dict.sections.ourProperties}">
-          ${site.properties.map((prop, index) => `
-          <a href="${urlFor(lang, 'villas/' + prop.slug)}" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${prop.name}">
-            <span class="property-img-wrap"><img src="${prop.image}" alt="${prop.alt[lang] || prop.alt.fr}" loading="lazy" decoding="async" width="1200" height="525"></span>
-            <span class="property-body"><span><span class="property-title">${prop.name}</span><span class="villa-capacity">${prop.capacity}</span></span></span>
-          </a>`).join('')}
+          ${site.properties.map((prop, index) => {
+            const details = villas.find(villa => villa.slug === prop.slug);
+            const image = getImageInfo(prop.image);
+            const roomLabel = details?.roomsRange?.[lang] || '';
+            return `<a href="${urlFor(lang, 'villas/' + prop.slug)}" class="property-card villa-card" data-villa-card data-index="${index}" aria-label="${escapeAttribute(prop.name)}">
+              <span class="property-img-wrap"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="(max-width:700px) 88vw, 32vw"` : ''} alt="${escapeAttribute(prop.alt?.[lang] || prop.alt?.fr || prop.name)}" loading="lazy" decoding="async" width="${image.width}" height="${image.height}"></span>
+              <span class="property-body"><span><span class="property-title">${prop.name}</span>${roomLabel ? `<span class="villa-capacity">${roomLabel}</span>` : ''}</span></span>
+            </a>`;
+          }).join('')}
         </nav>
       </div>
     </section>
@@ -144,7 +148,7 @@ languages.forEach(lang => {
     <section class="section section--forest" aria-labelledby="testimonials-title">
       <div class="container">
         <div class="sec-header"><span class="section-label">${i18n[lang].sections.testimonials}</span><h2 id="testimonials-title" class="sec-title">${i18n[lang].sections.testimonials}</h2><div class="sec-divider" aria-hidden="true"></div></div>
-        <div class="demo-card-grid demo-card-grid--three">${realTestimonials.map(item => `<article class="qwen-line-card testimonial-card"><h3>${item.firstName}</h3><p class="testimonial-role">${item.company || item.eventType?.[lang] || item.eventType}</p><blockquote>${item.text[lang]}</blockquote></article>`).join('')}</div>
+        <div class="demo-card-grid demo-card-grid--three">${realTestimonials.map(item => `<article class="qwen-line-card testimonial-card"><h3>${item.firstName}</h3><p class="testimonial-role">${item.company || [item.eventType?.[lang], item.country?.[lang]].filter(Boolean).join(' · ') || item.eventType}</p><blockquote>${item.text[lang]}</blockquote></article>`).join('')}</div>
       </div>
     </section>` : ''}
 
@@ -190,6 +194,7 @@ languages.forEach(lang => {
   const groupBucket = (villa, prop) => {
     const seated = villa.capacity?.seated;
     if (typeof seated === 'number') return seated <= 10 ? 'up-to-10' : seated <= 20 ? '11-20' : seated <= 40 ? '21-40' : '41-plus';
+    if (typeof villa.rooms === 'number') return villa.rooms <= 10 ? 'up-to-10' : villa.rooms <= 20 ? '11-20' : villa.rooms <= 40 ? '21-40' : '41-plus';
     const range = villa.roomsRange?.fr || prop.capacity;
     if (/5\s*(?:à|a|to)\s*10/i.test(range)) return 'up-to-10';
     if (/10\s*(?:à|a|to)\s*20/i.test(range)) return '11-20';
@@ -460,6 +465,7 @@ languages.forEach(lang => {
         </div>
       </div>
       <p><a class="btn-ghost" href="${urlFor(lang, 'nos-services')}">${dict.nav.services}</a></p>
+      <p><a class="btn-ghost" href="${urlFor(lang, 'tarifs')}">${lang === 'fr' ? 'Grille tarifaire 2026' : lang === 'es' ? 'Tarifas 2026' : '2026 price list'}</a></p>
       ${seminarDemoBlocks}
       ${weddingDemoBlocks}
     `;
@@ -482,6 +488,39 @@ languages.forEach(lang => {
       content: servicePageContent
     }));
   });
+
+  const tariffsMeta = {
+    fr: { title: 'Grille tarifaire 2026 | Marrakech Séminaire', description: 'Tarifs 2026 de restauration, boissons, divertissement, activités, transport et équipements événementiels.' },
+    en: { title: '2026 Price List | Marrakech Séminaire', description: '2026 prices for catering, drinks, entertainment, activities, transport and event equipment.' },
+    es: { title: 'Tarifas 2026 | Marrakech Séminaire', description: 'Tarifas 2026 de restauración, bebidas, entretenimiento, actividades, transporte y equipamiento para eventos.' }
+  }[lang];
+  const priceUnits = {
+    per_person: { fr: 'par personne', en: 'per person', es: 'por persona' },
+    per_piece: { fr: 'par pièce', en: 'per piece', es: 'por pieza' },
+    per_group_size: { fr: 'par groupe / format indiqué', en: 'per listed group size', es: 'por tamaño de grupo indicado' }
+  };
+  const tariffsContent = `
+    <section class="section section--sand tariffs-page-section">
+      <div class="container">
+        <div class="sec-header"><span class="section-label">${pricing.categories.length} ${lang === 'fr' ? 'catégories' : lang === 'es' ? 'categorías' : 'categories'}</span><h2 class="sec-title">${lang === 'fr' ? 'Grille tarifaire 2026' : lang === 'es' ? 'Tarifas 2026' : '2026 price list'}</h2><div class="sec-divider" aria-hidden="true"></div></div>
+        ${pricing.categories.map(category => `<section class="tariffs-category"><h3>${category.name[lang]}</h3><div class="tariffs-grid">${category.items.map(item => {
+          const price = item.amount == null ? item.priceText?.[lang] || '' : `${item.amount} ${item.currency === 'EUR' ? '€' : item.currency}`;
+          const unit = item.unit ? priceUnits[item.unit]?.[lang] : '';
+          return `<article class="tariffs-item"><h4>${item.name[lang]}</h4><p class="tariffs-price">${price}</p>${unit ? `<p class="tariffs-unit">${unit}</p>` : ''}</article>`;
+        }).join('')}</div></section>`).join('')}
+      </div>
+    </section>`;
+  writeHtml('tarifs', renderPage({
+    lang,
+    slug: 'tarifs',
+    title: tariffsMeta.title,
+    description: tariffsMeta.description,
+    heroImage: '',
+    heroAlt: tariffsMeta.title,
+    heroTitle: lang === 'fr' ? 'Grille tarifaire 2026' : lang === 'es' ? 'Tarifas 2026' : '2026 price list',
+    heroSubtitle: '',
+    content: tariffsContent
+  }));
 
   const faqSeo = {
     fr: ['Questions fréquentes | Marrakech Séminaire', 'Informations pratiques sur l’organisation d’événements et l’accès à Marrakech Séminaire.'],
@@ -736,7 +775,7 @@ languages.forEach(lang => {
     const villaHeroContent = `
       <div class="villa-hero-layout">
         <figure class="villa-hero-photo-frame">
-          <img src="${villaImage.src}"${villaImage.srcset ? ` srcset="${villaImage.srcset}" sizes="${villaImage.sizes}"` : ''} alt="${prop.name}" width="${villaImage.width}" height="${villaImage.height}" fetchpriority="high" decoding="async">
+          <img src="${villaImage.src}"${villaImage.srcset ? ` srcset="${villaImage.srcset}" sizes="${villaImage.sizes}"` : ''} alt="${escapeAttribute(prop.alt?.[lang] || prop.name)}" width="${villaImage.width}" height="${villaImage.height}" fetchpriority="high" decoding="async">
         </figure>
         <div class="villa-hero-copy">
           ${villa.type?.[lang] ? `<p class="villa-type">${villa.type[lang]}</p>` : ''}
@@ -851,27 +890,34 @@ languages.forEach(lang => {
     const villaPrice = villa.priceFrom?.amount != null
       ? `${villa.priceFrom.amount} ${villa.priceFrom.currency || ''} ${villa.priceFrom.note?.[lang] || ''}`.trim()
       : '';
+    const guestCapacityLabel = { fr: 'Capacité d’accueil indiquée', en: 'Stated guest capacity', es: 'Capacidad indicada' }[lang];
+    const bedsLabel = { fr: 'Couchages', en: 'Sleeping places', es: 'Plazas para dormir' }[lang];
     const villaFacts = [
       villa.roomsRange?.[lang] ? `<div><dt>${dict.villaPage.rooms}</dt><dd>${villa.roomsRange[lang]}</dd></div>` : '',
       villa.capacity?.seated != null ? `<div><dt>${dict.villaPage.seated}</dt><dd>${villa.capacity.seated}</dd></div>` : '',
       villa.capacity?.cocktail != null ? `<div><dt>${dict.villaPage.cocktail}</dt><dd>${villa.capacity.cocktail}</dd></div>` : '',
+      villa.capacity?.guests != null ? `<div><dt>${guestCapacityLabel}</dt><dd>${villa.capacity.guests}</dd></div>` : '',
+      villa.capacity?.beds != null ? `<div><dt>${bedsLabel}</dt><dd>${villa.capacity.beds}</dd></div>` : '',
       idealServices.length ? `<div><dt>${dict.villaPage.bestFor}</dt><dd>${idealServices.map(service => service.title[lang]).join(', ')}</dd></div>` : '',
       villaPrice ? `<div><dt>${dict.villaPage.fromPrice}</dt><dd>${villaPrice}</dd></div>` : ''
     ].filter(Boolean);
     const realSpaces = (villa.spaces || []).filter(space => !space.demo);
-    const galleryTiles = villa.gallery?.tiles || [];
+    const galleryTiles = villa.gallery?.photos || [];
     const locationFacts = [
       villa.distance?.airportMinutes != null ? `<p>${demo.villaPage.airport[lang]} : ${villa.distance.airportMinutes} ${demo.villaPage.minutes[lang]}</p>` : '',
-      villa.distance?.medinaMinutes != null ? `<p>${demo.villaPage.medina[lang]} : ${villa.distance.medinaMinutes} ${demo.villaPage.minutes[lang]}</p>` : '',
+      villa.distance?.airportKm != null ? `<p>${demo.villaPage.airport[lang]} : ${villa.distance.airportKm} km</p>` : '',
+      villa.distance?.medinaMinutes != null ? `<p>${demo.villaPage.medina[lang]} : ${villa.distance.medinaMinutes} ${demo.villaPage.minutes[lang]}${villa.distance?.medinaLabel?.[lang] ? ` ${villa.distance.medinaLabel[lang]}` : ''}</p>` : '',
+      villa.distance?.medinaKm != null ? `<p>${demo.villaPage.medina[lang]} : ${villa.distance.medinaKm} km ${villa.distance?.medinaLabel?.[lang] || ''}</p>` : '',
+      villa.distance?.cityCenterKm != null ? `<p>${villa.distance?.cityCenterLabel?.[lang] || (lang === 'fr' ? 'Centre-ville' : lang === 'es' ? 'Centro de la ciudad' : 'City centre')} : ${villa.distance.cityCenterKm} km</p>` : '',
       villa.mapUrl ? `<a class="btn-ghost villa-map-link" href="${escapeAttribute(villa.mapUrl)}" target="_blank" rel="noopener noreferrer">${demo.villaPage.map[lang]}</a>` : ''
     ].filter(Boolean);
     const villaFactsAndContent = `
       ${villaFacts.length ? `<section class="section section--forest villa-facts-section"><div class="container"><dl class="villa-facts-grid">${villaFacts.join('')}</dl></div></section>` : ''}
       ${productDescription || villa.highlights?.length ? `<section class="section section--sand villa-description-section"><div class="container villa-content-narrow"><div class="sec-header" data-label="${dict.villaPage.property}"><h2 class="sec-title">${prop.name}</h2><div class="sec-divider" aria-hidden="true"></div></div>${productDescription ? `<p class="villa-description">${productDescription}</p>` : ''}${villa.highlights?.length ? `<section class="villa-highlights-section"><h3>${dict.villaPage.highlights}</h3><div class="villa-highlight-grid">${villa.highlights.map((highlight, index) => `<article class="villa-highlight-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${highlightIcons[index] || highlightIcons[0]}</svg><p>${highlight[lang]}</p></article>`).join('')}</div></section>` : ''}</div></section>` : ''}
       ${villa.included?.length ? `<section class="section section--forest villa-included-section"><div class="container"><div class="sec-header"><h2 class="sec-title">${dict.villaPage.included}</h2><div class="sec-divider" aria-hidden="true"></div></div><ul class="villa-included-list">${villa.included.map(item => `<li>${item[lang]}</li>`).join('')}</ul></div></section>` : ''}
-      ${realSpaces.length ? `<section class="section section--sand villa-spaces-section"><div class="container"><div class="sec-header"><h2 class="sec-title">${demo.villaPage.spaces[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="villa-space-grid">${realSpaces.map(space => `<article class="villa-space-card"><h3>${space.name[lang]}</h3><dl><div><dt>${demo.villaPage.seated[lang]}</dt><dd>${space.seated}</dd></div><div><dt>${demo.villaPage.cocktail[lang]}</dt><dd>${space.cocktail}</dd></div></dl></article>`).join('')}</div></div></section>` : ''}
-      ${galleryTiles.length ? `<section class="section section--forest villa-gallery-section" data-villa-gallery><div class="container"><div class="sec-header"><h2 class="sec-title">${demo.villaPage.gallery[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="villa-gallery-grid">${galleryTiles.map(tile => `<button class="villa-gallery-tile" type="button" data-gallery-open data-src="${villaImage.src}" data-alt="${escapeAttribute(prop.name)}" aria-label="${escapeAttribute(`${demo.villaPage.gallery[lang]} — ${prop.name}`)}"><img src="${villaImage.src}" alt="${escapeAttribute(prop.name)}" width="${villaImage.width}" height="${villaImage.height}" loading="lazy" decoding="async" style="object-position:${tile.position} center;transform:scale(${tile.scale})"></button>`).join('')}</div><dialog class="villa-gallery-dialog" aria-label="${demo.villaPage.gallery[lang]}"><form method="dialog"><button class="villa-gallery-close" aria-label="${dict.nav.close}">×</button></form><img src="${villaImage.src}" alt="${escapeAttribute(prop.name)}" width="${villaImage.width}" height="${villaImage.height}" loading="lazy"></dialog></div></section>` : ''}
-      ${villa.distance?.airportMinutes != null || villa.distance?.medinaMinutes != null || villa.mapUrl ? `<section class="section section--sand villa-access-section"><div class="container villa-access-content"><div class="sec-header"><h2 class="sec-title">${demo.villaPage.access[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>${locationFacts.join('')}</div></section>` : ''}
+      ${realSpaces.length ? `<section class="section section--sand villa-spaces-section"><div class="container"><div class="sec-header"><h2 class="sec-title">${demo.villaPage.spaces[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="villa-space-grid">${realSpaces.map(space => `<article class="villa-space-card"><h3>${space.name[lang]}</h3>${space.maxPeople != null ? `<p>${lang === 'fr' ? 'Jusqu’à' : lang === 'es' ? 'Hasta' : 'Up to'} ${space.maxPeople} ${lang === 'fr' ? 'personnes' : lang === 'es' ? 'personas' : 'people'}</p>` : ''}${space.seated != null || space.cocktail != null ? `<dl>${space.seated != null ? `<div><dt>${demo.villaPage.seated[lang]}</dt><dd>${space.seated}</dd></div>` : ''}${space.cocktail != null ? `<div><dt>${demo.villaPage.cocktail[lang]}</dt><dd>${space.cocktail}</dd></div>` : ''}</dl>` : ''}</article>`).join('')}</div></div></section>` : ''}
+      ${galleryTiles.length ? `<section class="section section--forest villa-gallery-section" data-villa-gallery><div class="container"><div class="sec-header"><h2 class="sec-title">${demo.villaPage.gallery[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="villa-gallery-grid">${galleryTiles.map(tile => `<button class="villa-gallery-tile" type="button" data-gallery-open data-src="${tile.src}" data-alt="${escapeAttribute(tile.alt?.[lang] || prop.name)}" aria-label="${escapeAttribute(`${demo.villaPage.gallery[lang]} — ${tile.alt?.[lang] || prop.name}`)}"><img src="${tile.src}"${tile.srcset ? ` srcset="${tile.srcset}" sizes="(max-width:620px) 48vw, 30vw"` : ''} alt="${escapeAttribute(tile.alt?.[lang] || prop.name)}" width="${tile.width}" height="${tile.height}" loading="lazy" decoding="async"></button>`).join('')}</div><dialog class="villa-gallery-dialog" aria-label="${demo.villaPage.gallery[lang]}"><form method="dialog"><button class="villa-gallery-close" aria-label="${dict.nav.close}">×</button></form><img src="${galleryTiles[0].src}" alt="${escapeAttribute(galleryTiles[0].alt?.[lang] || prop.name)}" width="${galleryTiles[0].width}" height="${galleryTiles[0].height}" loading="lazy"></dialog></div></section>` : ''}
+      ${villa.distance?.airportMinutes != null || villa.distance?.airportKm != null || villa.distance?.medinaMinutes != null || villa.distance?.medinaKm != null || villa.distance?.cityCenterKm != null || villa.mapUrl ? `<section class="section section--sand villa-access-section"><div class="container villa-access-content"><div class="sec-header"><h2 class="sec-title">${demo.villaPage.access[lang]}</h2><div class="sec-divider" aria-hidden="true"></div></div>${locationFacts.join('')}</div></section>` : ''}
       <section class="section section--sand villa-other-properties"><div class="container"><div class="sec-header"><h2 class="sec-title">${dict.villaPage.otherProperties}</h2><div class="sec-divider" aria-hidden="true"></div></div><div class="villa-other-grid">${otherProperties.map(({ item, details }) => { const image = getImageInfo(item.image); return `<a class="villa-other-card" href="${urlFor(lang, `villas/${item.slug}`)}"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="${image.sizes}"` : ''} alt="${escapeAttribute(item.name)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"><span class="villa-other-copy"><strong>${item.name}</strong><small>${details?.type?.[lang] || ''}</small></span></a>`; }).join('')}</div></div></section>
       <section class="section section--deep villa-cta-section"><div class="container villa-cta-actions"><button type="button" class="btn-gold js-open-quote" data-villa-slug="${prop.slug}" data-villa-name="${escapeAttribute(prop.name)}">${dict.villaPage.closingQuote}</button></div></section>
     `;
@@ -883,11 +929,11 @@ languages.forEach(lang => {
       lang,
       slug: `villas/${prop.slug}`,
       title: `${prop.name} | Marrakech Séminaire`,
-      description: `${prop.name} à Marrakech. ${prop.capacity}. Contactez-nous pour préparer votre séjour.`,
+      description: `${prop.name} ${lang === 'fr' ? 'à' : lang === 'es' ? 'en' : 'in'} Marrakech. ${villa.tagline?.[lang] || ''}`.slice(0, 155),
       heroImage: prop.image,
-      heroAlt: prop.name,
+      heroAlt: prop.alt?.[lang] || prop.name,
       heroTitle: prop.name,
-      heroSubtitle: prop.capacity,
+      heroSubtitle: villa.roomsRange?.[lang] || '',
       activeNav: 'villas',
       heroContentHtml: villaHeroContent,
       content: propContent,
@@ -914,7 +960,7 @@ languages.forEach(lang => {
         ${site.properties.map(item => {
           const details = villas.find(v => v.slug === item.slug);
           const image = getImageInfo(item.image);
-          return `<article class="brochure-villa"><img src="${image.src}" alt="${item.name}" width="${image.width}" height="${image.height}" decoding="async"><div><h2>${item.name}</h2>${site.showDemoContent && details.demo ? `<p class="brochure-type">${details.type[lang]}</p>` : ''}<p>${item.capacity}</p>${site.showDemoContent && details.demo ? `<p class="brochure-space-summary"><strong>${demo.brochure.spacesSummary[lang]} :</strong> ${details.spaceSummary[lang]}</p>` : ''}</div></article>`;
+          return `<article class="brochure-villa"><img src="${image.src}"${image.srcset ? ` srcset="${image.srcset}" sizes="(max-width:700px) 90vw, 40vw"` : ''} alt="${escapeAttribute(item.alt?.[lang] || item.name)}" width="${image.width}" height="${image.height}" decoding="async"><div><h2>${item.name}</h2>${details?.type?.[lang] ? `<p class="brochure-type">${details.type[lang]}</p>` : ''}${details?.roomsRange?.[lang] ? `<p>${details.roomsRange[lang]}</p>` : ''}</div></article>`;
         }).join('')}
       </div>
       <section class="brochure-section">

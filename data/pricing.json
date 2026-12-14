@@ -1,0 +1,1851 @@
+{
+  "source": {
+    "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+    "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+  },
+  "priceSeenOn": "2026-12-13",
+  "translated": true,
+  "TODO_CLIENT": [
+    "TODO_CLIENT: confirm prices are current and may be published under this brand name.",
+    "TODO_CLIENT: confirm the unit for “Menu enfant : Nuggets, kefta ou poulet servis avec frites ou pâtes. Dessert : Fruit, yaourt ou compote (7-12 ans) {Moins de 7 ans : gratuit}”; the PDF quantity does not identify a person, piece or group size.",
+    "TODO_CLIENT: confirm the unit for “Déjeuner”; the PDF quantity does not identify a person, piece or group size.",
+    "TODO_CLIENT: confirm the unit for “Dîner”; the PDF quantity does not identify a person, piece or group size.",
+    "TODO_CLIENT: confirm the unit for “Gâteaux Sablés, plusieurs sortes au (KG)”; the PDF quantity does not identify a person, piece or group size.",
+    "TODO_CLIENT: confirm the unit for “Pâtisserie marocaine plusieurs sortes amande au (KG)”; the PDF quantity does not identify a person, piece or group size.",
+    "TODO_CLIENT: confirm the unit for “Apéritifs salés 8 sorts 16 bouchés par pax”; the PDF quantity does not identify a person, piece or group size.",
+    "TODO_CLIENT: confirm the unit for “Apéritifs salés & sucrés ( Dinatoire) 12 sorts 24 bouchés par pax”; the PDF quantity does not identify a person, piece or group size.",
+    "TODO_CLIENT: confirm the unit for “Petite-Déjeuner”; the PDF quantity does not identify a person, piece or group size."
+  ],
+  "categories": [
+    {
+      "id": "catering",
+      "name": {
+        "fr": "Restauration",
+        "en": "Catering",
+        "es": "Restauración"
+      },
+      "items": [
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Pension Complète (Buffet Marocain & International)",
+            "en": "Pension complète (buffet marocain et international)",
+            "es": "Pensión completa (buffet marroquí et internacional)"
+          },
+          "translated": true,
+          "amount": 60,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1 pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Demi-Pension (Buffet Marocaine & International)",
+            "en": "Demi-pension (buffet marocain et international)",
+            "es": "Media pensión (buffet marroquí et internacional)"
+          },
+          "translated": true,
+          "amount": 40,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1 pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Menu enfant : Nuggets, kefta ou poulet servis avec frites ou pâtes. Dessert : Fruit, yaourt ou compote (7-12 ans) {Moins de 7 ans : gratuit}",
+            "en": "Menu enfant : Nuggets, kefta ou poulet servis avec frites ou pâtes. Dessert : Fruit, yaourt ou compote (7-12 ans) {Moins de 7 ans : gratuit}",
+            "es": "menú infantil : Nuggets, kefta ou pollo servis avec patatas fritas ou pasta. Dessert : Fruit, yaourt ou compote (7-12 ans) {Moins de 7 ans : gratuit}"
+          },
+          "translated": true,
+          "amount": 15,
+          "currency": "EUR",
+          "unit": null,
+          "quantity": "1",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same",
+          "todo": "TODO_CLIENT: confirm the unit for “Menu enfant : Nuggets, kefta ou poulet servis avec frites ou pâtes. Dessert : Fruit, yaourt ou compote (7-12 ans) {Moins de 7 ans : gratuit}”; the PDF quantity does not identify a person, piece or group size."
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Brunch continental (petit déjeuner)",
+            "en": "Brunch continental (petit-déjeuner)",
+            "es": "Brunch continental (desayuno)"
+          },
+          "translated": true,
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Déjeuner",
+            "en": "Déjeuner",
+            "es": "almuerzo"
+          },
+          "translated": true,
+          "amount": 25,
+          "currency": "EUR",
+          "unit": null,
+          "quantity": "1",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same",
+          "todo": "TODO_CLIENT: confirm the unit for “Déjeuner”; the PDF quantity does not identify a person, piece or group size."
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Dîner",
+            "en": "Dîner",
+            "es": "cena"
+          },
+          "translated": true,
+          "amount": 25,
+          "currency": "EUR",
+          "unit": null,
+          "quantity": "1",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same",
+          "todo": "TODO_CLIENT: confirm the unit for “Dîner”; the PDF quantity does not identify a person, piece or group size."
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Pastilla fruits de mer",
+            "en": "Pastilla aux fruits de mer",
+            "es": "Pastilla aux mariscos"
+          },
+          "translated": true,
+          "amount": 180,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "10pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Pastilla fruits de mer individuelle",
+            "en": "Pastilla individuelle aux fruits de mer",
+            "es": "Pastilla individuelle aux mariscos"
+          },
+          "translated": true,
+          "amount": 15,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Pastilla poulet ou viande hachée",
+            "en": "Pastilla au poulet ou à la viande hachée",
+            "es": "Pastilla au pollo ou à la carne picada"
+          },
+          "translated": true,
+          "amount": 125,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "10pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Plateaux de Charcuterie (Halal)",
+            "en": "Plateaux de charcuterie (halal)",
+            "es": "Plateaux de charcuterie (halal)"
+          },
+          "translated": true,
+          "amount": 10,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Bouteille Vodka Absolut",
+            "en": "Bouteille de vodka Absolut",
+            "es": "Bouteille de vodka Absolut"
+          },
+          "translated": true,
+          "amount": 95,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Bouteille Whisky (Glen Scalan 1 Litre)",
+            "en": "Bouteille de whisky (Glen Scalan 1 litre)",
+            "es": "Bouteille de whisky (Glen Scalan 1 litre)"
+          },
+          "translated": true,
+          "amount": 70,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Bouteille Whisky (James King 75cl)",
+            "en": "Bouteille de whisky (James King 75 cl)",
+            "es": "Bouteille de whisky (James King 75 cl)"
+          },
+          "translated": true,
+          "amount": 60,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Gâteaux Sablés, plusieurs sortes au (KG)",
+            "en": "Sablés, plusieurs variétés au kg",
+            "es": "Sablés, plusieurs variétés au kg"
+          },
+          "translated": true,
+          "amount": 18,
+          "currency": "EUR",
+          "unit": null,
+          "quantity": "1 KG",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same",
+          "todo": "TODO_CLIENT: confirm the unit for “Gâteaux Sablés, plusieurs sortes au (KG)”; the PDF quantity does not identify a person, piece or group size."
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Bouteille Whisky (Grant’s 75cl)",
+            "en": "Bouteille de whisky (Grant’s 75 cl)",
+            "es": "Bouteille de whisky (Grant’s 75 cl)"
+          },
+          "translated": true,
+          "amount": 70,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Bouteille Whisky (Jack Daniel’s ) original, ou miel, ou pomme",
+            "en": "Bouteille de whisky Jack Daniel's originale, au miel ou à la pomme",
+            "es": "Bouteille de whisky Jack Daniel's originale, au miel ou à la pomme"
+          },
+          "translated": true,
+          "amount": 110,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Bouteille Bombay (Gin 75cl)",
+            "en": "Bouteille de gin Bombay (75 cl)",
+            "es": "Bouteille de gin Bombay (75 cl)"
+          },
+          "translated": true,
+          "amount": 90,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Pastilla poulet ou Viande hachée (Individuel)",
+            "en": "Pastilla au poulet ou à la viande hachée (individuelle)",
+            "es": "Pastilla au pollo ou à la carne picada (individuelle)"
+          },
+          "translated": true,
+          "amount": 10,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Couscous Royal aux Fruits de mer ( Crevette, Calamar, Moules, Poulpe, Merlan, Cabillaud)",
+            "en": "Couscous royal aux fruits de mer (crevettes, calmars, moules, poulpe, merlan, cabillaud)",
+            "es": "Couscous royal aux mariscos (crevettes, calmars, moules, poulpe, merlan, cabillaud)"
+          },
+          "translated": true,
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Plateaux de Fromage (dégustation Marocaine)",
+            "en": "Plateaux de fromages (dégustation marocaine)",
+            "es": "Plateaux de fromages (dégustation marroquí)"
+          },
+          "translated": true,
+          "amount": 7,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Couscous Royal aux 7 légumes : (Kefta, Poulet, Mergueaz, Cotlette d’agneau)",
+            "en": "Couscous royal aux 7 légumes : (kefta, poulet, merguez, côtelette d'agneau)",
+            "es": "Couscous royal aux 7 légumes : (kefta, pollo, merguez, côtelette d'agneau)"
+          },
+          "translated": true,
+          "amount": 30,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Pâtisserie marocaine plusieurs sortes amande au (KG)",
+            "en": "Pâtisseries marocaines, assortiment, aux amandes (au kg)",
+            "es": "Pâtisseries marroquís, assortiment, aux amandes (au kg)"
+          },
+          "translated": true,
+          "amount": 32,
+          "currency": "EUR",
+          "unit": null,
+          "quantity": "1 KG",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same",
+          "todo": "TODO_CLIENT: confirm the unit for “Pâtisserie marocaine plusieurs sortes amande au (KG)”; the PDF quantity does not identify a person, piece or group size."
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Piéce Montée (Gâteau de Mariage)",
+            "en": "Pièce montée",
+            "es": "Pièce montée"
+          },
+          "translated": true,
+          "amount": 650,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "Piéce Montée (Gâteau de Mariage)",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Piéce Montée (Gâteau de Mariage)",
+            "en": "Pièce montée",
+            "es": "Pièce montée"
+          },
+          "translated": true,
+          "amount": 450,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "Piéce Montée (Gâteau de Mariage)",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Apéritifs salés 8 sorts 16 bouchés par pax",
+            "en": "Amuse-bouches salés, 8 variétés, 16 bouchées par personne",
+            "es": "Amuse-bouches salés, 8 variétés, 16 bouchées par persona"
+          },
+          "translated": true,
+          "amount": 25,
+          "currency": "EUR",
+          "unit": null,
+          "quantity": "1",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same",
+          "todo": "TODO_CLIENT: confirm the unit for “Apéritifs salés 8 sorts 16 bouchés par pax”; the PDF quantity does not identify a person, piece or group size."
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Apéritifs salés & sucrés ( Dinatoire) 12 sorts 24 bouchés par pax",
+            "en": "Amuse-bouches salés et sucrés (Dîner) : 12 variétés, 24 bouchées par personne",
+            "es": "Amuse-bouches salés et sucrés (cena) : 12 variétés, 24 bouchées par persona"
+          },
+          "translated": true,
+          "amount": 35,
+          "currency": "EUR",
+          "unit": null,
+          "quantity": "1",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same",
+          "todo": "TODO_CLIENT: confirm the unit for “Apéritifs salés & sucrés ( Dinatoire) 12 sorts 24 bouchés par pax”; the PDF quantity does not identify a person, piece or group size."
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Petite-Déjeuner",
+            "en": "Petit-déjeuner",
+            "es": "desayuno"
+          },
+          "translated": true,
+          "amount": 15,
+          "currency": "EUR",
+          "unit": null,
+          "quantity": "1",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same",
+          "todo": "TODO_CLIENT: confirm the unit for “Petite-Déjeuner”; the PDF quantity does not identify a person, piece or group size."
+        },
+        {
+          "category": "catering",
+          "name": {
+            "fr": "Mouton Méchoui à la broche accompagné d’un buffet de garniture",
+            "en": "Agneau à la broche servi avec un buffet d'accompagnements",
+            "es": "Agneau à la broche servi avec un buffet d'accompagnements"
+          },
+          "translated": true,
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": {
+        "fr": "Boissons",
+        "en": "Drinks",
+        "es": "Bebidas"
+      },
+      "items": [
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Cocktail 5 Litres, Mojito, Cosmo, Punch Sangria . . . .",
+            "en": "Cocktail de 5 litres : Mojito, Cosmo, Punch, Sangria...",
+            "es": "Cóctel de 5 litres : Mojito, Cosmo, Punch, Sangria..."
+          },
+          "translated": true,
+          "amount": 120,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Cocktail 10 Litres, Mojito, Cosmo, Punch Sangria . . . .",
+            "en": "Cocktail de 10 litres : Mojito, Cosmo, Punch, Sangria...",
+            "es": "Cóctel de 10 litres : Mojito, Cosmo, Punch, Sangria..."
+          },
+          "translated": true,
+          "amount": 220,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Vin Le petit Clos Blanc, Rouge, Rosé, (75cl)",
+            "en": "Vin Le Petit Clos : Blanc, Rouge, Rosé (75cl)",
+            "es": "Vino Le Petit Clos : Blanc, Rouge, Rosé (75cl)"
+          },
+          "translated": true,
+          "amount": 25,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Pack 100 bières haut de gamme brasserie du Maroc (33cl)",
+            "en": "Lot de 100 bières de brasserie marocaine haut de gamme (33 cl)",
+            "es": "Lot de 100 cervezas de brasserie marroquí de alta gama (33 cl)"
+          },
+          "translated": true,
+          "amount": 480,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "100piéces",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Pack 50 bières haut de gamme brasserie du Maroc (33cl)",
+            "en": "Lot de 50 bières de brasserie marocaine haut de gamme (33 cl)",
+            "es": "Lot de 50 cervezas de brasserie marroquí de alta gama (33 cl)"
+          },
+          "translated": true,
+          "amount": 250,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "50piéces",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Punch, Virgin Mojito (10Litres Sans.Alcool)",
+            "en": "Punch, Mojito sans alcool (10 litres)",
+            "es": "Punch, Mojito sans alcohol (10 litres)"
+          },
+          "translated": true,
+          "amount": 3,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Vin cuvé de terroir Blanc, Rouge, Rosé, Gris (75cl)",
+            "en": "Vin de production locale : blanc, rouge, rosé, gris (75 cl)",
+            "es": "Vino de production locale : blanc, rouge, rosé, gris (75 cl)"
+          },
+          "translated": true,
+          "amount": 20,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Pack 100 bières spécial brasserie du Maroc (25cl)",
+            "en": "Lot de 100 bières d'une brasserie marocaine spéciale (25 cl)",
+            "es": "Lot de 100 cervezas d'une brasserie marroquí spéciale (25 cl)"
+          },
+          "translated": true,
+          "amount": 380,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "100piéces",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Forfait Soft Coca-cola, Sprite, Hawai, Shwepescitron,tonic, 3jus différents, eau plate & eau pétilliante, Thé , Café à volonté de 09h00 à 00h00",
+            "en": "Forfait boissons sans alcool : Coca-Cola, Sprite, Hawaiian, Schweppes Lemon, tonic, 3 jus différents, eau plate et gazeuse, thé, café à volonté de 9 h 00 à minuit.",
+            "es": "Forfait bebidas sans alcohol : Coca-Cola, Sprite, Hawaiian, Schweppes Lemon, tonic, 3 jus différents, eau plate et gazeuse, thé, café à volonté de 9 h 00 à minuit."
+          },
+          "translated": true,
+          "amount": 20,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Forfait Soft Coca-cola, Sprite, Hawai, Shwepescitron,tonic, 3jus différents, eau plate & eau pétilliante, Thé , Café à volonté de 09h00 à 00h00",
+            "en": "Forfait boissons sans alcool : Coca-Cola, Sprite, Hawaiian, Schweppes Lemon, tonic, 3 jus différents, eau plate et gazeuse, thé, café à volonté de 9 h 00 à minuit.",
+            "es": "Forfait bebidas sans alcohol : Coca-Cola, Sprite, Hawaiian, Schweppes Lemon, tonic, 3 jus différents, eau plate et gazeuse, thé, café à volonté de 9 h 00 à minuit."
+          },
+          "translated": true,
+          "amount": 20,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Pack 50 bières spécial brasserie du Maroc (25cl)",
+            "en": "Lot de 50 bières d'une brasserie marocaine spéciale (25 cl)",
+            "es": "Lot de 50 cervezas d'une brasserie marroquí spéciale (25 cl)"
+          },
+          "translated": true,
+          "amount": 200,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "50piéces",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Open Bar alcool locale & international par personne et pat jour de 19h00 à 03h00 (Sauf champagne)",
+            "en": "Open bar avec alcools locaux et internationaux, par personne et par jour, de 19 h à 3 h du matin (hors champagne)",
+            "es": "Open bar avec alcohols locaux et internationaux, par persona et par días, de 19 h à 3 h du matin (hors champagne)"
+          },
+          "translated": true,
+          "amount": 80,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Vin haut gamme grand réserve (75cl)",
+            "en": "Vin Grande Réserve Premium (75 cl)",
+            "es": "Vino Grande Réserve Premium (75 cl)"
+          },
+          "translated": true,
+          "amount": 35,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "drinks",
+          "name": {
+            "fr": "Forfait alcool par personne et par jour 2 Cocktail, 2 Biéres, 2 Verres de vin, 2 verres Gin ou Vodka",
+            "en": "Forfait alcool par personne et par jour 2 Cocktail, 2 Biéres, 2 Verres de vin, 2 verres Gin ou Vodka",
+            "es": "Forfait alcohol par persona et par días 2 Cóctel, 2 Biéres, 2 copas de Vino, 2 copas Gin ou Vodka"
+          },
+          "translated": true,
+          "amount": 50,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf"
+          },
+          "comparison": "only in FR",
+          "frenchGridPrice": "50 €",
+          "englishGridPrice": "—"
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "name": {
+        "fr": "Divertissement",
+        "en": "Entertainment",
+        "es": "Entretenimiento"
+      },
+      "items": [
+        {
+          "category": "entertainment",
+          "name": {
+            "fr": "Groupe folklorique Dakaka Marrakchia (percussions et chants de Marrakech)",
+            "en": "Groupe folklorique Dakaka Marrakchia (percussions et chants de Marrakech)",
+            "es": "Grupo folklorique Dakaka Marrakchia (percussions et chants de Marrakech)"
+          },
+          "translated": true,
+          "amount": 350,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "5pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "entertainment",
+          "name": {
+            "fr": "Violoniste",
+            "en": "Violoniste",
+            "es": "violinista"
+          },
+          "translated": true,
+          "amount": 350,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "entertainment",
+          "name": {
+            "fr": "Spectacle Groupe folklorique traditionnelle Gnaoua",
+            "en": "Spectacle d'un groupe folklorique Gnaoua traditionnel",
+            "es": "Spectacle d'un Grupo folklorique Gnaoua traditionnel"
+          },
+          "translated": true,
+          "amount": 350,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "3pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "entertainment",
+          "name": {
+            "fr": "Danseuse de ventre orientale 2 passages 2 tenus",
+            "en": "Danseuse orientale, 2 ensembles, 2 poses",
+            "es": "Danseuse oriental, 2 ensembles, 2 poses"
+          },
+          "translated": true,
+          "amount": 300,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "entertainment",
+          "name": {
+            "fr": "Groupe musique Oriental Maroc-Andalou traditionelles (Oud & Qanun)",
+            "en": "Groupe de musique orientale traditionnelle maroco-andalouse (oud et qanoun)",
+            "es": "Grupo de música oriental tradicional maroco-andalouse (oud et qanoun)"
+          },
+          "translated": true,
+          "amount": 350,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "2 ou 3pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "entertainment",
+          "name": {
+            "fr": "Pianiste pour cérémonie et réception",
+            "en": "Pianiste pour cérémonies et réceptions",
+            "es": "pianista pour cérémonies et réceptions"
+          },
+          "translated": true,
+          "amount": 800,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        }
+      ]
+    },
+    {
+      "id": "activities",
+      "name": {
+        "fr": "Activités et excursions",
+        "en": "Activities and excursions",
+        "es": "Actividades y excursiones"
+      },
+      "items": [
+        {
+          "category": "activities",
+          "name": {
+            "fr": "Percussionnistes",
+            "en": "Percussionists",
+            "es": "Percussionists"
+          },
+          "translated": true,
+          "amount": 400,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "activities",
+          "name": {
+            "fr": "Cheveaux",
+            "en": "Chevaux",
+            "es": "Caballos"
+          },
+          "translated": true,
+          "amount": 350,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "2pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "activities",
+          "name": {
+            "fr": "Dromadaire",
+            "en": "Dromadaire",
+            "es": "Dromedario"
+          },
+          "translated": true,
+          "amount": 350,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "2pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same — verify against the PDF (prior metadata labelled MAD; PDF text shows €)"
+        },
+        {
+          "category": "activities",
+          "name": {
+            "fr": "Vol en Montgolfiere à Marrakech + (Certificat de vol en montgolfière – Marrakech” (Souvenir)",
+            "en": "Vol en montgolfière à Marrakech + Certificat de vol en montgolfière – Marrakech (souvenir)",
+            "es": "Vol en montgolfière à Marrakech + Certificat de vol en montgolfière – Marrakech (souvenir)"
+          },
+          "translated": true,
+          "amount": 190,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "activities",
+          "name": {
+            "fr": "Aventure Buggy au Désert d'Agafay 2H",
+            "en": "Aventure en buggy dans le désert d'Agafay (2 heures)",
+            "es": "Aventura en Buggy dans le Desierto d'Agafay (2 horas)"
+          },
+          "translated": true,
+          "amount": 320,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "2pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same — verify against the PDF (prior metadata labelled MAD; PDF text shows €)"
+        },
+        {
+          "category": "activities",
+          "name": {
+            "fr": "Cracheur de feu ( Animation pyrotechnique et Spectacle de feu )",
+            "en": "Cracheur de feu (Numéro pyrotechnique et spectacle de feu)",
+            "es": "Cracheur de feu (Numéro pyrotechnique et spectacle de feu)"
+          },
+          "translated": true,
+          "amount": 0,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "activities",
+          "name": {
+            "fr": "DJ & Sonorisations",
+            "en": "DJ & Sound Systems",
+            "es": "DJ & Sound Systems"
+          },
+          "translated": true,
+          "amount": 650,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "2pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "activities",
+          "name": {
+            "fr": "Parapente dans les Montagnes de l'Atlas (avec Guide profesionelle)",
+            "en": "Parapente dans le massif de l'Atlas (avec un guide professionnel)",
+            "es": "Parapente dans le massif de l'Atlas (avec un guide professionnel)"
+          },
+          "translated": true,
+          "amount": 110,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "activities",
+          "name": {
+            "fr": "Locations des tenus, traditionelles soirée 100% Marocaine( djellaba, Caftane, Chapeau de Fés rouge,",
+            "en": "Rental of traditional Moroccan evening outfits (djellaba, caftan, red fairy hat),",
+            "es": "Rental of traditional Moroccan evening outfits (djellaba, caftan, red fairy hat),"
+          },
+          "translated": true,
+          "amount": 10,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "activities",
+          "name": {
+            "fr": "Visite guidée des ruelles de la médina et des monuments historiques de la Ville Rouge, 3 heures (avec guide touristique)",
+            "en": "Guided tour of the medina alleys and historic monuments of the Red City, 3 hours (with a tourist guide)",
+            "es": "Visita guiada por las callejuelas de la medina y los monumentos históricos de la Ciudad Roja, 3 horas (con guía turístico)"
+          },
+          "translated": true,
+          "amount": 100,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "4 pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "only in EN",
+          "frenchGridPrice": "—",
+          "englishGridPrice": "100 €"
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "name": {
+        "fr": "Transport",
+        "en": "Transport",
+        "es": "Transporte"
+      },
+      "items": [
+        {
+          "category": "transport",
+          "name": {
+            "fr": "Transfert de l’aéroport au domaine (aller) / domaine au aéroport (retour)",
+            "en": "Transfer from the airport to the resort (outbound) / resort to the airport (return)",
+            "es": "Transfer from the airport to the resort (outbound) / resort to the airport (return)"
+          },
+          "translated": true,
+          "amount": 340,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "17pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "transport",
+          "name": {
+            "fr": "spectacle de Fantasia (la Tbourida) + Transport de cheveaux",
+            "en": "Fantasia show (Tbourida) + Horse transport",
+            "es": "Fantasia show (Tbourida) + Horse transport"
+          },
+          "translated": true,
+          "amount": 750,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "3pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "transport",
+          "name": {
+            "fr": "Transfert Domaine centre ville A/R",
+            "en": "Transfer Domaine city center round trip",
+            "es": "Transfer Finca city center round trip"
+          },
+          "translated": true,
+          "amount": 340,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "17pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "transport",
+          "name": {
+            "fr": "Transfert de aéroport M5 Casablanca à Marrakech A/R",
+            "en": "Airport transfer M5 Casablanca to Marrakech round trip",
+            "es": "Airport transfer M5 Casablanca to Marrakech round trip"
+          },
+          "translated": true,
+          "amount": 680,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "17pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "transport",
+          "name": {
+            "fr": "Transfert de aéroport M5 Casablanca à Marrakech A/R",
+            "en": "Airport transfer M5 Casablanca to Marrakech round trip",
+            "es": "Airport transfer M5 Casablanca to Marrakech round trip"
+          },
+          "translated": true,
+          "amount": 300,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "6pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "transport",
+          "name": {
+            "fr": "Transfert domaine /Agafay A/R",
+            "en": "Domain transfer /Agafay round trip",
+            "es": "Domain transfer /Agafay round trip"
+          },
+          "translated": true,
+          "amount": 450,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "17pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "transport",
+          "name": {
+            "fr": "Pack Agafay désert (2h Quad + 20 min Dromadaire + Dîner spectacle + accès piscine transport A/R compris)",
+            "en": "Forfait Désert d'Agafay (2 heures de quad + 20 minutes de balade à dos de chameau + Dîner- spectacle + Accès piscine, transport aller-retour inclus)",
+            "es": "Forfait Desierto d'Agafay (2 horas de quad + 20 minutes de balade à dos de chameau + cena- spectacle + Accès Piscina, transport aller-retour inclus)"
+          },
+          "translated": true,
+          "amount": 110,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same — verify against the PDF (prior metadata labelled MAD; PDF text shows €)"
+        },
+        {
+          "category": "transport",
+          "name": {
+            "fr": "Champagne (Laurent Perrier Brut 75cl) ou (Moët Brut 75cl) autre marque prestigieuse sur demande",
+            "en": "Champagne (Laurent-Perrier Brut 75 cl) ou (Moët Brut 75 cl), ou une autre marque prestigieuse sur demande. 120€ -- 2 of 3 -- Article No. Descriptions ou spécifications / Descriptions or specifications Transports / Logistique/ Logistics Quantité Quantity prix/price",
+            "es": "Champagne (Laurent-Perrier Brut 75 cl) ou (Moët Brut 75 cl), ou une autre marque prestigieuse sur demande. 120€ -- 2 of 3 -- Article No. Descriptions ou spécifications / Descriptions or specifications Transports / Logistique/ Logistics Quantité Quantity prix/price"
+          },
+          "translated": true,
+          "amount": 120,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "transport",
+          "name": {
+            "fr": "Location Chapiteaux 12m/8m pour de 70pax à 100pax. Transport et installation inclus",
+            "en": "Tent rental (12m x 8m) for 70 to 100 people. Transport and setup included.",
+            "es": "Tent rental (12m x 8m) for 70 to 100 people. Transport and setup included."
+          },
+          "translated": true,
+          "amount": 530,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "100pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "transport",
+          "name": {
+            "fr": "Navette de 6 places /Domaine - Centre ville",
+            "en": "6-seater shuttle / Estate - City center",
+            "es": "6-seater shuttle / Estate - City center"
+          },
+          "translated": true,
+          "amount": 60,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "6pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "transport",
+          "name": {
+            "fr": "Navette de 6 places /Domaine Aéroport",
+            "en": "6-seater shuttle / Airport area",
+            "es": "6-seater shuttle / Airport area"
+          },
+          "translated": true,
+          "amount": 60,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "6pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        }
+      ]
+    },
+    {
+      "id": "event-equipment",
+      "name": {
+        "fr": "Équipements événementiels",
+        "en": "Event equipment",
+        "es": "Equipamiento para eventos"
+      },
+      "items": [
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Cava",
+            "en": "Cava",
+            "es": "Cava"
+          },
+          "translated": true,
+          "amount": 45,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Nounou Baby-sitter (Garde enfants 6H) (7€/heure)",
+            "en": "Nounou/Baby-sitter (Garde d'enfants : 6 heures) (7 €/heure)",
+            "es": "Nounou/Baby-sitter (Garde d'enfants : 6 horas) (7 €/horas)"
+          },
+          "translated": true,
+          "amount": 7,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Jet Ski au Lac Takerkoust (30min)",
+            "en": "Jet-ski au lac Takerkoust (30 min)",
+            "es": "Jet-ski au lac Takerkoust (30 min)"
+          },
+          "translated": true,
+          "amount": 140,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Magiciens (Magicien close-up (magie de proximité)",
+            "en": "Magiciens (magicien de close-up)",
+            "es": "Magiciens (magicien de close-up)"
+          },
+          "translated": true,
+          "amount": 300,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Promenade en Calèche à Marrakech (1 h00)",
+            "en": "Promenade en calèche à Marrakech (1 heure)",
+            "es": "Promenade en calèche à Marrakech (1 horas)"
+          },
+          "translated": true,
+          "amount": 40,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "2pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Hôtesses d'accueil",
+            "en": "Réceptionnistes",
+            "es": "Réceptionnistes"
+          },
+          "translated": true,
+          "amount": 150,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "2pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Saxophoniste du (Jad Mahal)",
+            "en": "Saxophonist of (Jad Mahal)",
+            "es": "Saxophonist of (Jad Mahal)"
+          },
+          "translated": true,
+          "amount": 350,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Neggafa (accompagnement traditionnel des mariés) + 3 Tenus Caftane traditionnelles marocaines",
+            "en": "Neggafa (accompagnement de mariage traditionnel) + 3 caftans traditionnels marocains",
+            "es": "Neggafa (accompagnement de boda traditionnel) + 3 caftans traditionnels marroquís"
+          },
+          "translated": true,
+          "amount": 800,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "2pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Bouteille de Rhum (Capitain Morgan 75cl)",
+            "en": "Bouteille de rhum (Captain Morgan 75 cl)",
+            "es": "Bouteille de rhum (Captain Morgan 75 cl)"
+          },
+          "translated": true,
+          "amount": 75,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Bateau de Sushi",
+            "en": "Bateau à sushis",
+            "es": "Bateau à sushis"
+          },
+          "translated": true,
+          "amount": 25,
+          "currency": "EUR",
+          "unit": "per_person",
+          "quantity": "1pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Huitres par piéce",
+            "en": "Huîtres à l'unité",
+            "es": "Huîtres à l'unité"
+          },
+          "translated": true,
+          "amount": 2,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1 P",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Assises Berbères traditionnelles marocaines 10 PAX (Tables basses, Nappage, Poufs, tapis traditionnels, brasero, vaisselle, couverts, verres,)",
+            "en": "Traditional Moroccan Berber seating for 10 people (Coffee tables, tablecloths, poufs, traditional rugs, brazier, crockery, cutlery, glasses)",
+            "es": "Traditional Moroccan Berber seating for 10 people (Coffee mesas, mesacloths, poufs, traditional rugs, brazier, crockery, cutlery, glasses)"
+          },
+          "translated": true,
+          "amount": 150,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "2pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Les pics pour bougies (Pic avec verre de bougie hayati)",
+            "en": "Candle picks (Hayati candle glass pick)",
+            "es": "Candle picks (Hayati candle glass pick)"
+          },
+          "translated": true,
+          "amount": 200,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "100piéces",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Vidéoprojecteurs pour salles de réunion & Conférence, ou autres . . . .",
+            "en": "Video projectors for meeting and conference rooms, or other uses...",
+            "es": "Video projectors for meeting and conferencia rooms, or other uses..."
+          },
+          "translated": true,
+          "amount": 150,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Location Photobooth personnalisée (24h) pour les mariages et les événements",
+            "en": "Custom Photobooth Rental (24 hours) for weddings and events",
+            "es": "Custom fotomatón Rental (24 hours) for weddings and events"
+          },
+          "translated": true,
+          "amount": 800,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Trône haut de gamme mariage (canapé, structure illuminée, composition florale fraîche, fond déco en tissus, arche, 3 arcades avec 3 lustres cristal barouk, tapis orientaux rouge, podium)",
+            "en": "High-end wedding throne (sofa, illuminated structure, fresh floral arrangement, fabric backdrop, arch, 3 arches with 3 crystal chandeliers, red oriental rugs, podium)",
+            "es": "High-end wedding throne (sofa, illuminated structure, fresh floral arrangement, fabric backdrop, arch, 3 arches with 3 crystal chandeliers, red oriental rugs, podium)"
+          },
+          "translated": true,
+          "amount": 700,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "50piéces",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Trône thème bohémien beldi traditionnelle chic (3 portes traditionnelles en bois décoré, tapis traditionnels berbère, tente berbére, 42 chaises en bois, lanternes bougies)",
+            "en": "Bohemian-themed throne in a traditional chic style (3 traditional decorated wooden doors, traditional Berber rugs, Berber tent, 42 wooden chairs, candle lanterns)",
+            "es": "Bohemian-themed throne in a traditional chic style (3 traditional decorated wooden doors, traditional Berber rugs, Berber tent, 42 wooden chairs, candle lanterns)"
+          },
+          "translated": true,
+          "amount": 700,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "100piéces",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Une Table Complète 10 PAX ( Table, Chaises, Vaisselle, couverts, Nappage, verres,)",
+            "en": "A complete table setting for 10 people (table, chairs, dishes, cutlery, tablecloth, glasses)",
+            "es": "A complete mesa setting for 10 people (mesa, chairs, dishes, cutlery, mesacloth, glasses)"
+          },
+          "translated": true,
+          "amount": 100,
+          "currency": "EUR",
+          "unit": "per_group_size",
+          "quantity": "10pax",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        },
+        {
+          "category": "event-equipment",
+          "name": {
+            "fr": "Groupe électrogène (Électricité pour les événements)",
+            "en": "Generator (Electricity for events)",
+            "es": "Generator (Electricity for events)"
+          },
+          "translated": true,
+          "amount": 1500,
+          "currency": "EUR",
+          "unit": "per_piece",
+          "quantity": "1 piéce",
+          "priceText": null,
+          "priceSeenOn": "2026-12-13",
+          "source": {
+            "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
+            "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
+          },
+          "comparison": "same"
+        }
+      ]
+    }
+  ]
+}

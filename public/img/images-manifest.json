@@ -546,5 +546,2145 @@
     "src": "/img/vu-sur-golf.webp",
     "srcset": "/img/vu-sur-golf-480w.webp 480w, /img/vu-sur-golf-800w.webp 800w, /img/vu-sur-golf-1200w.webp 1200w",
     "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-exterior-01-1600",
+    "filename": "villa-les-lys-magiques-exterior-01-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-les-lys-magiques-exterior-01-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-exterior-01-800.webp 800w, /img/villa-les-lys-magiques-exterior-01-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-event-02-1600",
+    "filename": "villa-les-lys-magiques-event-02-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-les-lys-magiques-event-02-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-event-02-800.webp 800w, /img/villa-les-lys-magiques-event-02-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-event-03-1600",
+    "filename": "villa-les-lys-magiques-event-03-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-les-lys-magiques-event-03-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-event-03-800.webp 800w, /img/villa-les-lys-magiques-event-03-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-event-04-1600",
+    "filename": "villa-les-lys-magiques-event-04-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-les-lys-magiques-event-04-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-event-04-800.webp 800w, /img/villa-les-lys-magiques-event-04-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-garden-05-1600",
+    "filename": "villa-les-lys-magiques-garden-05-1600.webp",
+    "aspectRatio": 1.5005359056806002,
+    "width": 1400,
+    "height": 933,
+    "src": "/img/villa-les-lys-magiques-garden-05-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-garden-05-800.webp 800w, /img/villa-les-lys-magiques-garden-05-1600.webp 1400w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-pool-06-1600",
+    "filename": "villa-les-lys-magiques-pool-06-1600.webp",
+    "aspectRatio": 0.7498295841854125,
+    "width": 1100,
+    "height": 1467,
+    "src": "/img/villa-les-lys-magiques-pool-06-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-pool-06-800.webp 800w, /img/villa-les-lys-magiques-pool-06-1600.webp 1100w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-exterior-07-1600",
+    "filename": "villa-les-lys-magiques-exterior-07-1600.webp",
+    "aspectRatio": 0.7498295841854125,
+    "width": 1100,
+    "height": 1467,
+    "src": "/img/villa-les-lys-magiques-exterior-07-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-exterior-07-800.webp 800w, /img/villa-les-lys-magiques-exterior-07-1600.webp 1100w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-spa-08-1600",
+    "filename": "villa-les-lys-magiques-spa-08-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-spa-08-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-spa-08-800.webp 800w, /img/villa-les-lys-magiques-spa-08-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-spa-09-1600",
+    "filename": "villa-les-lys-magiques-spa-09-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-spa-09-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-spa-09-800.webp 800w, /img/villa-les-lys-magiques-spa-09-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-spa-10-1600",
+    "filename": "villa-les-lys-magiques-spa-10-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-spa-10-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-spa-10-800.webp 800w, /img/villa-les-lys-magiques-spa-10-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-spa-11-1600",
+    "filename": "villa-les-lys-magiques-spa-11-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-spa-11-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-spa-11-800.webp 800w, /img/villa-les-lys-magiques-spa-11-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-room-12-1600",
+    "filename": "villa-les-lys-magiques-room-12-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-room-12-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-room-12-800.webp 800w, /img/villa-les-lys-magiques-room-12-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-room-13-1600",
+    "filename": "villa-les-lys-magiques-room-13-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-room-13-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-room-13-800.webp 800w, /img/villa-les-lys-magiques-room-13-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-room-14-1600",
+    "filename": "villa-les-lys-magiques-room-14-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-room-14-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-room-14-800.webp 800w, /img/villa-les-lys-magiques-room-14-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-spa-15-1600",
+    "filename": "villa-les-lys-magiques-spa-15-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-spa-15-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-spa-15-800.webp 800w, /img/villa-les-lys-magiques-spa-15-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-restaurant-16-1600",
+    "filename": "villa-les-lys-magiques-restaurant-16-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-restaurant-16-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-restaurant-16-800.webp 800w, /img/villa-les-lys-magiques-restaurant-16-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-pool-17-1600",
+    "filename": "villa-les-lys-magiques-pool-17-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-pool-17-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-pool-17-800.webp 800w, /img/villa-les-lys-magiques-pool-17-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-spa-18-1600",
+    "filename": "villa-les-lys-magiques-spa-18-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-spa-18-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-spa-18-800.webp 800w, /img/villa-les-lys-magiques-spa-18-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-restaurant-19-1600",
+    "filename": "villa-les-lys-magiques-restaurant-19-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-restaurant-19-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-restaurant-19-800.webp 800w, /img/villa-les-lys-magiques-restaurant-19-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-les-lys-magiques-restaurant-20-1600",
+    "filename": "villa-les-lys-magiques-restaurant-20-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-les-lys-magiques-restaurant-20-1600.webp",
+    "srcset": "/img/villa-les-lys-magiques-restaurant-20-800.webp 800w, /img/villa-les-lys-magiques-restaurant-20-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-exterior-01-1600",
+    "filename": "villa-villa-anouar-marrakech-exterior-01-1600.webp",
+    "aspectRatio": 1.7763157894736843,
+    "width": 1080,
+    "height": 608,
+    "src": "/img/villa-villa-anouar-marrakech-exterior-01-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-exterior-01-800.webp 800w, /img/villa-villa-anouar-marrakech-exterior-01-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-garden-02-1600",
+    "filename": "villa-villa-anouar-marrakech-garden-02-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-garden-02-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-garden-02-800.webp 800w, /img/villa-villa-anouar-marrakech-garden-02-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-exterior-03-1600",
+    "filename": "villa-villa-anouar-marrakech-exterior-03-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-exterior-03-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-exterior-03-800.webp 800w, /img/villa-villa-anouar-marrakech-exterior-03-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-garden-04-1600",
+    "filename": "villa-villa-anouar-marrakech-garden-04-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-garden-04-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-garden-04-800.webp 800w, /img/villa-villa-anouar-marrakech-garden-04-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-room-05-1600",
+    "filename": "villa-villa-anouar-marrakech-room-05-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-room-05-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-room-05-800.webp 800w, /img/villa-villa-anouar-marrakech-room-05-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-lounge-06-1600",
+    "filename": "villa-villa-anouar-marrakech-lounge-06-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-lounge-06-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-lounge-06-800.webp 800w, /img/villa-villa-anouar-marrakech-lounge-06-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-bathroom-07-1600",
+    "filename": "villa-villa-anouar-marrakech-bathroom-07-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-bathroom-07-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-bathroom-07-800.webp 800w, /img/villa-villa-anouar-marrakech-bathroom-07-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-bathroom-08-1600",
+    "filename": "villa-villa-anouar-marrakech-bathroom-08-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-bathroom-08-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-bathroom-08-800.webp 800w, /img/villa-villa-anouar-marrakech-bathroom-08-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-lounge-09-1600",
+    "filename": "villa-villa-anouar-marrakech-lounge-09-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-lounge-09-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-lounge-09-800.webp 800w, /img/villa-villa-anouar-marrakech-lounge-09-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-event-10-1600",
+    "filename": "villa-villa-anouar-marrakech-event-10-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-event-10-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-event-10-800.webp 800w, /img/villa-villa-anouar-marrakech-event-10-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-pool-11-1600",
+    "filename": "villa-villa-anouar-marrakech-pool-11-1600.webp",
+    "aspectRatio": 1.514726507713885,
+    "width": 1080,
+    "height": 713,
+    "src": "/img/villa-villa-anouar-marrakech-pool-11-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-pool-11-800.webp 800w, /img/villa-villa-anouar-marrakech-pool-11-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-event-12-1600",
+    "filename": "villa-villa-anouar-marrakech-event-12-1600.webp",
+    "aspectRatio": 1.3917525773195876,
+    "width": 1080,
+    "height": 776,
+    "src": "/img/villa-villa-anouar-marrakech-event-12-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-event-12-800.webp 800w, /img/villa-villa-anouar-marrakech-event-12-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-garden-13-1600",
+    "filename": "villa-villa-anouar-marrakech-garden-13-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-garden-13-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-garden-13-800.webp 800w, /img/villa-villa-anouar-marrakech-garden-13-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-event-14-1600",
+    "filename": "villa-villa-anouar-marrakech-event-14-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-anouar-marrakech-event-14-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-event-14-800.webp 800w, /img/villa-villa-anouar-marrakech-event-14-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-restaurant-15-1600",
+    "filename": "villa-villa-anouar-marrakech-restaurant-15-1600.webp",
+    "aspectRatio": 1.0475266731328807,
+    "width": 1080,
+    "height": 1031,
+    "src": "/img/villa-villa-anouar-marrakech-restaurant-15-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-restaurant-15-800.webp 800w, /img/villa-villa-anouar-marrakech-restaurant-15-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-event-16-1600",
+    "filename": "villa-villa-anouar-marrakech-event-16-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-event-16-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-event-16-800.webp 800w, /img/villa-villa-anouar-marrakech-event-16-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-event-17-1600",
+    "filename": "villa-villa-anouar-marrakech-event-17-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-event-17-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-event-17-800.webp 800w, /img/villa-villa-anouar-marrakech-event-17-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-event-18-1600",
+    "filename": "villa-villa-anouar-marrakech-event-18-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-villa-anouar-marrakech-event-18-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-event-18-800.webp 800w, /img/villa-villa-anouar-marrakech-event-18-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-event-19-1600",
+    "filename": "villa-villa-anouar-marrakech-event-19-1600.webp",
+    "aspectRatio": 1,
+    "width": 1080,
+    "height": 1080,
+    "src": "/img/villa-villa-anouar-marrakech-event-19-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-event-19-800.webp 800w, /img/villa-villa-anouar-marrakech-event-19-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-anouar-marrakech-restaurant-20-1600",
+    "filename": "villa-villa-anouar-marrakech-restaurant-20-1600.webp",
+    "aspectRatio": 1,
+    "width": 1080,
+    "height": 1080,
+    "src": "/img/villa-villa-anouar-marrakech-restaurant-20-1600.webp",
+    "srcset": "/img/villa-villa-anouar-marrakech-restaurant-20-800.webp 800w, /img/villa-villa-anouar-marrakech-restaurant-20-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-exterior-01-1600",
+    "filename": "villa-palais-paradis-hotel-exterior-01-1600.webp",
+    "aspectRatio": 1.4797202797202798,
+    "width": 1058,
+    "height": 715,
+    "src": "/img/villa-palais-paradis-hotel-exterior-01-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-exterior-01-800.webp 800w, /img/villa-palais-paradis-hotel-exterior-01-1600.webp 1058w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-lobby-02-1600",
+    "filename": "villa-palais-paradis-hotel-lobby-02-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-lobby-02-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-lobby-02-800.webp 800w, /img/villa-palais-paradis-hotel-lobby-02-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-pool-03-1600",
+    "filename": "villa-palais-paradis-hotel-pool-03-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-pool-03-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-pool-03-800.webp 800w, /img/villa-palais-paradis-hotel-pool-03-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-bathroom-04-1600",
+    "filename": "villa-palais-paradis-hotel-bathroom-04-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-bathroom-04-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-bathroom-04-800.webp 800w, /img/villa-palais-paradis-hotel-bathroom-04-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-lounge-05-1600",
+    "filename": "villa-palais-paradis-hotel-lounge-05-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-lounge-05-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-lounge-05-800.webp 800w, /img/villa-palais-paradis-hotel-lounge-05-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-pool-06-1600",
+    "filename": "villa-palais-paradis-hotel-pool-06-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-pool-06-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-pool-06-800.webp 800w, /img/villa-palais-paradis-hotel-pool-06-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-spa-07-1600",
+    "filename": "villa-palais-paradis-hotel-spa-07-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-spa-07-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-spa-07-800.webp 800w, /img/villa-palais-paradis-hotel-spa-07-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-pool-08-1600",
+    "filename": "villa-palais-paradis-hotel-pool-08-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-pool-08-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-pool-08-800.webp 800w, /img/villa-palais-paradis-hotel-pool-08-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-lounge-09-1600",
+    "filename": "villa-palais-paradis-hotel-lounge-09-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-lounge-09-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-lounge-09-800.webp 800w, /img/villa-palais-paradis-hotel-lounge-09-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-pool-10-1600",
+    "filename": "villa-palais-paradis-hotel-pool-10-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-pool-10-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-pool-10-800.webp 800w, /img/villa-palais-paradis-hotel-pool-10-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-spa-11-1600",
+    "filename": "villa-palais-paradis-hotel-spa-11-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-spa-11-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-spa-11-800.webp 800w, /img/villa-palais-paradis-hotel-spa-11-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-garden-12-1600",
+    "filename": "villa-palais-paradis-hotel-garden-12-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-garden-12-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-garden-12-800.webp 800w, /img/villa-palais-paradis-hotel-garden-12-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-room-13-1600",
+    "filename": "villa-palais-paradis-hotel-room-13-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-room-13-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-room-13-800.webp 800w, /img/villa-palais-paradis-hotel-room-13-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-meeting-room-14-1600",
+    "filename": "villa-palais-paradis-hotel-meeting-room-14-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-meeting-room-14-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-meeting-room-14-800.webp 800w, /img/villa-palais-paradis-hotel-meeting-room-14-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-restaurant-15-1600",
+    "filename": "villa-palais-paradis-hotel-restaurant-15-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-restaurant-15-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-restaurant-15-800.webp 800w, /img/villa-palais-paradis-hotel-restaurant-15-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-restaurant-16-1600",
+    "filename": "villa-palais-paradis-hotel-restaurant-16-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-restaurant-16-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-restaurant-16-800.webp 800w, /img/villa-palais-paradis-hotel-restaurant-16-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-pool-17-1600",
+    "filename": "villa-palais-paradis-hotel-pool-17-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-pool-17-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-pool-17-800.webp 800w, /img/villa-palais-paradis-hotel-pool-17-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-restaurant-18-1600",
+    "filename": "villa-palais-paradis-hotel-restaurant-18-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-restaurant-18-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-restaurant-18-800.webp 800w, /img/villa-palais-paradis-hotel-restaurant-18-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-pool-19-1600",
+    "filename": "villa-palais-paradis-hotel-pool-19-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-pool-19-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-pool-19-800.webp 800w, /img/villa-palais-paradis-hotel-pool-19-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-palais-paradis-hotel-pool-20-1600",
+    "filename": "villa-palais-paradis-hotel-pool-20-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-palais-paradis-hotel-pool-20-1600.webp",
+    "srcset": "/img/villa-palais-paradis-hotel-pool-20-800.webp 800w, /img/villa-palais-paradis-hotel-pool-20-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-exterior-01-1600",
+    "filename": "villa-villa-dhorizon-marrakech-exterior-01-1600.webp",
+    "aspectRatio": 1.3584905660377358,
+    "width": 1080,
+    "height": 795,
+    "src": "/img/villa-villa-dhorizon-marrakech-exterior-01-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-exterior-01-800.webp 800w, /img/villa-villa-dhorizon-marrakech-exterior-01-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-room-02-1600",
+    "filename": "villa-villa-dhorizon-marrakech-room-02-1600.webp",
+    "aspectRatio": 1.3705583756345177,
+    "width": 1080,
+    "height": 788,
+    "src": "/img/villa-villa-dhorizon-marrakech-room-02-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-room-02-800.webp 800w, /img/villa-villa-dhorizon-marrakech-room-02-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-room-03-1600",
+    "filename": "villa-villa-dhorizon-marrakech-room-03-1600.webp",
+    "aspectRatio": 1.4304635761589404,
+    "width": 1080,
+    "height": 755,
+    "src": "/img/villa-villa-dhorizon-marrakech-room-03-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-room-03-800.webp 800w, /img/villa-villa-dhorizon-marrakech-room-03-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-room-04-1600",
+    "filename": "villa-villa-dhorizon-marrakech-room-04-1600.webp",
+    "aspectRatio": 1.40625,
+    "width": 1080,
+    "height": 768,
+    "src": "/img/villa-villa-dhorizon-marrakech-room-04-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-room-04-800.webp 800w, /img/villa-villa-dhorizon-marrakech-room-04-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-room-05-1600",
+    "filename": "villa-villa-dhorizon-marrakech-room-05-1600.webp",
+    "aspectRatio": 1.5494978479196557,
+    "width": 1080,
+    "height": 697,
+    "src": "/img/villa-villa-dhorizon-marrakech-room-05-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-room-05-800.webp 800w, /img/villa-villa-dhorizon-marrakech-room-05-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-room-06-1600",
+    "filename": "villa-villa-dhorizon-marrakech-room-06-1600.webp",
+    "aspectRatio": 1.40625,
+    "width": 1080,
+    "height": 768,
+    "src": "/img/villa-villa-dhorizon-marrakech-room-06-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-room-06-800.webp 800w, /img/villa-villa-dhorizon-marrakech-room-06-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-room-07-1600",
+    "filename": "villa-villa-dhorizon-marrakech-room-07-1600.webp",
+    "aspectRatio": 1.3619167717528373,
+    "width": 1080,
+    "height": 793,
+    "src": "/img/villa-villa-dhorizon-marrakech-room-07-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-room-07-800.webp 800w, /img/villa-villa-dhorizon-marrakech-room-07-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-room-08-1600",
+    "filename": "villa-villa-dhorizon-marrakech-room-08-1600.webp",
+    "aspectRatio": 1.382842509603073,
+    "width": 1080,
+    "height": 781,
+    "src": "/img/villa-villa-dhorizon-marrakech-room-08-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-room-08-800.webp 800w, /img/villa-villa-dhorizon-marrakech-room-08-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-lounge-09-1600",
+    "filename": "villa-villa-dhorizon-marrakech-lounge-09-1600.webp",
+    "aspectRatio": 1.3917525773195876,
+    "width": 1080,
+    "height": 776,
+    "src": "/img/villa-villa-dhorizon-marrakech-lounge-09-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-lounge-09-800.webp 800w, /img/villa-villa-dhorizon-marrakech-lounge-09-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-room-10-1600",
+    "filename": "villa-villa-dhorizon-marrakech-room-10-1600.webp",
+    "aspectRatio": 1.0027855153203342,
+    "width": 1080,
+    "height": 1077,
+    "src": "/img/villa-villa-dhorizon-marrakech-room-10-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-room-10-800.webp 800w, /img/villa-villa-dhorizon-marrakech-room-10-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-bathroom-11-1600",
+    "filename": "villa-villa-dhorizon-marrakech-bathroom-11-1600.webp",
+    "aspectRatio": 1.3636363636363635,
+    "width": 1080,
+    "height": 792,
+    "src": "/img/villa-villa-dhorizon-marrakech-bathroom-11-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-bathroom-11-800.webp 800w, /img/villa-villa-dhorizon-marrakech-bathroom-11-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-sport-12-1600",
+    "filename": "villa-villa-dhorizon-marrakech-sport-12-1600.webp",
+    "aspectRatio": 1.3705583756345177,
+    "width": 1080,
+    "height": 788,
+    "src": "/img/villa-villa-dhorizon-marrakech-sport-12-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-sport-12-800.webp 800w, /img/villa-villa-dhorizon-marrakech-sport-12-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-lounge-13-1600",
+    "filename": "villa-villa-dhorizon-marrakech-lounge-13-1600.webp",
+    "aspectRatio": 1.4025974025974026,
+    "width": 1080,
+    "height": 770,
+    "src": "/img/villa-villa-dhorizon-marrakech-lounge-13-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-lounge-13-800.webp 800w, /img/villa-villa-dhorizon-marrakech-lounge-13-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-sport-14-1600",
+    "filename": "villa-villa-dhorizon-marrakech-sport-14-1600.webp",
+    "aspectRatio": 0.7941176470588235,
+    "width": 1080,
+    "height": 1360,
+    "src": "/img/villa-villa-dhorizon-marrakech-sport-14-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-sport-14-800.webp 800w, /img/villa-villa-dhorizon-marrakech-sport-14-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-sport-15-1600",
+    "filename": "villa-villa-dhorizon-marrakech-sport-15-1600.webp",
+    "aspectRatio": 1.386392811296534,
+    "width": 1080,
+    "height": 779,
+    "src": "/img/villa-villa-dhorizon-marrakech-sport-15-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-sport-15-800.webp 800w, /img/villa-villa-dhorizon-marrakech-sport-15-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-exterior-16-1600",
+    "filename": "villa-villa-dhorizon-marrakech-exterior-16-1600.webp",
+    "aspectRatio": 1.3793103448275863,
+    "width": 1080,
+    "height": 783,
+    "src": "/img/villa-villa-dhorizon-marrakech-exterior-16-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-exterior-16-800.webp 800w, /img/villa-villa-dhorizon-marrakech-exterior-16-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-garden-17-1600",
+    "filename": "villa-villa-dhorizon-marrakech-garden-17-1600.webp",
+    "aspectRatio": 1.3619167717528373,
+    "width": 1080,
+    "height": 793,
+    "src": "/img/villa-villa-dhorizon-marrakech-garden-17-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-garden-17-800.webp 800w, /img/villa-villa-dhorizon-marrakech-garden-17-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-exterior-18-1600",
+    "filename": "villa-villa-dhorizon-marrakech-exterior-18-1600.webp",
+    "aspectRatio": 1.35678391959799,
+    "width": 1080,
+    "height": 796,
+    "src": "/img/villa-villa-dhorizon-marrakech-exterior-18-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-exterior-18-800.webp 800w, /img/villa-villa-dhorizon-marrakech-exterior-18-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-sport-19-1600",
+    "filename": "villa-villa-dhorizon-marrakech-sport-19-1600.webp",
+    "aspectRatio": 1.3416149068322982,
+    "width": 1080,
+    "height": 805,
+    "src": "/img/villa-villa-dhorizon-marrakech-sport-19-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-sport-19-800.webp 800w, /img/villa-villa-dhorizon-marrakech-sport-19-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-dhorizon-marrakech-exterior-20-1600",
+    "filename": "villa-villa-dhorizon-marrakech-exterior-20-1600.webp",
+    "aspectRatio": 0.75,
+    "width": 1080,
+    "height": 1440,
+    "src": "/img/villa-villa-dhorizon-marrakech-exterior-20-1600.webp",
+    "srcset": "/img/villa-villa-dhorizon-marrakech-exterior-20-800.webp 800w, /img/villa-villa-dhorizon-marrakech-exterior-20-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-pool-01-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-pool-01-1600.webp",
+    "aspectRatio": 1.9494584837545126,
+    "width": 1080,
+    "height": 554,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-pool-01-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-pool-01-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-pool-01-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-terrace-02-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-terrace-02-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-terrace-02-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-terrace-02-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-terrace-02-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-lounge-03-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-lounge-03-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-lounge-03-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-lounge-03-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-lounge-03-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-staircase-04-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-staircase-04-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-staircase-04-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-staircase-04-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-staircase-04-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-patio-05-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-patio-05-1600.webp",
+    "aspectRatio": 1.502086230876217,
+    "width": 1080,
+    "height": 719,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-patio-05-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-patio-05-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-patio-05-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-exterior-06-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-exterior-06-1600.webp",
+    "aspectRatio": 1.5104895104895104,
+    "width": 1080,
+    "height": 715,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-exterior-06-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-exterior-06-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-exterior-06-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-terrace-07-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-terrace-07-1600.webp",
+    "aspectRatio": 1.5041782729805013,
+    "width": 1080,
+    "height": 718,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-terrace-07-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-terrace-07-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-terrace-07-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-08-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-08-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-08-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-08-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-08-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-09-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-09-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-09-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-09-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-09-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-10-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-10-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-10-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-10-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-10-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-11-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-11-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-11-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-11-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-11-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-12-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-12-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-12-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-12-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-12-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-13-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-13-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-13-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-13-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-13-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-14-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-14-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-14-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-14-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-14-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-bathroom-15-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-bathroom-15-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-bathroom-15-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-bathroom-15-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-bathroom-15-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-16-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-16-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-16-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-16-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-16-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-17-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-17-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-17-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-17-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-17-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-18-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-18-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-18-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-18-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-18-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-19-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-19-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-19-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-19-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-19-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-riad-le-bleu-de-la-medina-room-20-1600",
+    "filename": "villa-riad-le-bleu-de-la-medina-room-20-1600.webp",
+    "aspectRatio": 1.506276150627615,
+    "width": 1080,
+    "height": 717,
+    "src": "/img/villa-riad-le-bleu-de-la-medina-room-20-1600.webp",
+    "srcset": "/img/villa-riad-le-bleu-de-la-medina-room-20-800.webp 800w, /img/villa-riad-le-bleu-de-la-medina-room-20-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-pool-01-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-pool-01-1600.webp",
+    "aspectRatio": 1.7763157894736843,
+    "width": 1080,
+    "height": 608,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-pool-01-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-pool-01-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-pool-01-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-room-02-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-room-02-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-room-02-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-room-02-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-room-02-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-garden-03-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-garden-03-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-garden-03-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-garden-03-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-garden-03-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-lounge-04-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-lounge-04-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-lounge-04-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-lounge-04-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-lounge-04-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-terrace-05-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-terrace-05-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-terrace-05-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-terrace-05-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-terrace-05-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-lounge-06-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-lounge-06-1600.webp",
+    "aspectRatio": 1.7763157894736843,
+    "width": 1080,
+    "height": 608,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-lounge-06-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-lounge-06-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-lounge-06-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-room-07-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-room-07-1600.webp",
+    "aspectRatio": 1.7763157894736843,
+    "width": 1080,
+    "height": 608,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-room-07-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-room-07-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-room-07-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-exterior-08-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-exterior-08-1600.webp",
+    "aspectRatio": 1.7763157894736843,
+    "width": 1080,
+    "height": 608,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-exterior-08-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-exterior-08-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-exterior-08-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-reception-09-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-reception-09-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-reception-09-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-reception-09-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-reception-09-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-lounge-10-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-lounge-10-1600.webp",
+    "aspectRatio": 1.7763157894736843,
+    "width": 1080,
+    "height": 608,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-lounge-10-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-lounge-10-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-lounge-10-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-restaurant-11-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-restaurant-11-1600.webp",
+    "aspectRatio": 1.7763157894736843,
+    "width": 1080,
+    "height": 608,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-restaurant-11-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-restaurant-11-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-restaurant-11-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-lounge-12-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-lounge-12-1600.webp",
+    "aspectRatio": 1.7763157894736843,
+    "width": 1080,
+    "height": 608,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-lounge-12-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-lounge-12-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-lounge-12-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-garden-13-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-garden-13-1600.webp",
+    "aspectRatio": 1.7763157894736843,
+    "width": 1080,
+    "height": 608,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-garden-13-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-garden-13-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-garden-13-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-room-14-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-room-14-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-room-14-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-room-14-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-room-14-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-terrace-15-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-terrace-15-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-terrace-15-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-terrace-15-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-terrace-15-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-pool-16-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-pool-16-1600.webp",
+    "aspectRatio": 0.75,
+    "width": 1080,
+    "height": 1440,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-pool-16-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-pool-16-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-pool-16-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-pool-17-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-pool-17-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-pool-17-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-pool-17-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-pool-17-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-garden-18-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-garden-18-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-garden-18-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-garden-18-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-garden-18-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-garden-19-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-garden-19-1600.webp",
+    "aspectRatio": 1.3333333333333333,
+    "width": 1080,
+    "height": 810,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-garden-19-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-garden-19-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-garden-19-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-jardin-les-deux-soeurs-marrakech-garden-path-20-1600",
+    "filename": "villa-jardin-les-deux-soeurs-marrakech-garden-path-20-1600.webp",
+    "aspectRatio": 1.7763157894736843,
+    "width": 1080,
+    "height": 608,
+    "src": "/img/villa-jardin-les-deux-soeurs-marrakech-garden-path-20-1600.webp",
+    "srcset": "/img/villa-jardin-les-deux-soeurs-marrakech-garden-path-20-800.webp 800w, /img/villa-jardin-les-deux-soeurs-marrakech-garden-path-20-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-01-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-01-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-01-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-01-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-01-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-02-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-02-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-02-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-02-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-02-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-03-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-03-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-03-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-03-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-03-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-04-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-04-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-04-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-04-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-04-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-05-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-05-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-05-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-05-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-05-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-06-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-06-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-06-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-06-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-06-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-07-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-07-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-07-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-07-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-07-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-08-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-08-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-08-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-08-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-08-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-09-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-09-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-09-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-09-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-09-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-10-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-10-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-10-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-10-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-10-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-11-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-11-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-11-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-11-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-11-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-12-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-12-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-12-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-12-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-12-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-13-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-13-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-13-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-13-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-13-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-14-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-14-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-14-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-14-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-14-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-15-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-15-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-15-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-15-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-15-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-16-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-16-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-16-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-16-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-16-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-17-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-17-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-17-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-17-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-17-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-18-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-18-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-18-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-18-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-18-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-19-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-19-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-19-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-19-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-19-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-le-brain-de-lorient-exterior-20-1600",
+    "filename": "villa-le-brain-de-lorient-exterior-20-1600.webp",
+    "aspectRatio": 1.5005861664712778,
+    "width": 1280,
+    "height": 853,
+    "src": "/img/villa-le-brain-de-lorient-exterior-20-1600.webp",
+    "srcset": "/img/villa-le-brain-de-lorient-exterior-20-800.webp 800w, /img/villa-le-brain-de-lorient-exterior-20-1600.webp 1280w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-01-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-01-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-01-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-01-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-01-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-02-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-02-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-02-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-02-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-02-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-03-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-03-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-03-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-03-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-03-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-04-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-04-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-04-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-04-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-04-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-05-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-05-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-05-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-05-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-05-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-06-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-06-1600.webp",
+    "aspectRatio": 0.6666666666666666,
+    "width": 1080,
+    "height": 1620,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-06-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-06-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-06-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-07-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-07-1600.webp",
+    "aspectRatio": 0.6666666666666666,
+    "width": 1080,
+    "height": 1620,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-07-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-07-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-07-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-08-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-08-1600.webp",
+    "aspectRatio": 0.6666666666666666,
+    "width": 1080,
+    "height": 1620,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-08-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-08-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-08-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-09-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-09-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-09-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-09-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-09-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-10-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-10-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-10-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-10-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-10-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-11-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-11-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-11-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-11-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-11-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-12-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-12-1600.webp",
+    "aspectRatio": 0.6666666666666666,
+    "width": 1080,
+    "height": 1620,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-12-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-12-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-12-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-13-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-13-1600.webp",
+    "aspectRatio": 0.6666666666666666,
+    "width": 1080,
+    "height": 1620,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-13-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-13-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-13-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-14-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-14-1600.webp",
+    "aspectRatio": 0.6666666666666666,
+    "width": 1080,
+    "height": 1620,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-14-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-14-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-14-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-15-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-15-1600.webp",
+    "aspectRatio": 0.6666666666666666,
+    "width": 1080,
+    "height": 1620,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-15-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-15-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-15-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-16-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-16-1600.webp",
+    "aspectRatio": 0.6666666666666666,
+    "width": 1080,
+    "height": 1620,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-16-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-16-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-16-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-17-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-17-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-17-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-17-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-17-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-18-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-18-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-18-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-18-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-18-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-19-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-19-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-19-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-19-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-19-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-oiseau-bleu-jaune-exterior-20-1600",
+    "filename": "villa-oiseau-bleu-jaune-exterior-20-1600.webp",
+    "aspectRatio": 0.6813880126182965,
+    "width": 1080,
+    "height": 1585,
+    "src": "/img/villa-oiseau-bleu-jaune-exterior-20-1600.webp",
+    "srcset": "/img/villa-oiseau-bleu-jaune-exterior-20-800.webp 800w, /img/villa-oiseau-bleu-jaune-exterior-20-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-01-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-01-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-01-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-01-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-01-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-02-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-02-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-02-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-02-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-02-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-03-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-03-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-03-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-03-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-03-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-04-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-04-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-04-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-04-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-04-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-05-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-05-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-05-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-05-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-05-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-06-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-06-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-06-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-06-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-06-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-07-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-07-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-07-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-07-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-07-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-08-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-08-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-08-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-08-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-08-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-09-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-09-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-09-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-09-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-09-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-10-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-10-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-10-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-10-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-10-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-11-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-11-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-11-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-11-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-11-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-12-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-12-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-12-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-12-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-12-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-13-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-13-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-13-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-13-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-13-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-14-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-14-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-14-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-14-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-14-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-15-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-15-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-15-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-15-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-15-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-16-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-16-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-16-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-16-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-16-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-17-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-17-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-17-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-17-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-17-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-18-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-18-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-18-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-18-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-18-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-19-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-19-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-19-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-19-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-19-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-palm-beach-marrakech-exterior-20-1600",
+    "filename": "villa-villa-palm-beach-marrakech-exterior-20-1600.webp",
+    "aspectRatio": 1.5,
+    "width": 1080,
+    "height": 720,
+    "src": "/img/villa-villa-palm-beach-marrakech-exterior-20-1600.webp",
+    "srcset": "/img/villa-villa-palm-beach-marrakech-exterior-20-800.webp 800w, /img/villa-villa-palm-beach-marrakech-exterior-20-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-01-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-01-1600.webp",
+    "aspectRatio": 1.7532467532467533,
+    "width": 1080,
+    "height": 616,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-01-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-01-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-01-1600.webp 1080w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-02-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-02-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-02-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-02-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-02-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-03-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-03-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-03-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-03-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-03-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-04-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-04-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-04-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-04-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-04-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-05-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-05-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-05-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-05-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-05-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-06-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-06-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-06-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-06-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-06-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-07-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-07-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-07-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-07-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-07-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-08-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-08-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-08-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-08-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-08-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-09-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-09-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-09-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-09-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-09-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-10-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-10-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-10-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-10-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-10-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-11-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-11-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-11-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-11-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-11-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-12-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-12-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-12-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-12-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-12-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-13-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-13-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-13-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-13-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-13-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-14-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-14-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-14-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-14-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-14-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-15-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-15-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-15-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-15-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-15-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-16-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-16-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-16-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-16-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-16-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-17-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-17-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-17-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-17-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-17-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-18-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-18-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-18-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-18-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-18-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-19-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-19-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-19-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-19-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-19-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-villa-napoli-marrakech-exterior-20-1600",
+    "filename": "villa-villa-napoli-marrakech-exterior-20-1600.webp",
+    "aspectRatio": 1.7777777777777777,
+    "width": 1600,
+    "height": 900,
+    "src": "/img/villa-villa-napoli-marrakech-exterior-20-1600.webp",
+    "srcset": "/img/villa-villa-napoli-marrakech-exterior-20-800.webp 800w, /img/villa-villa-napoli-marrakech-exterior-20-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-oriental-night-oriental-night-01-1600",
+    "filename": "villa-event-oriental-night-oriental-night-01-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-event-oriental-night-oriental-night-01-1600.webp",
+    "srcset": "/img/villa-event-oriental-night-oriental-night-01-800.webp 800w, /img/villa-event-oriental-night-oriental-night-01-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-day-after-day-after-02-1600",
+    "filename": "villa-event-day-after-day-after-02-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-event-day-after-day-after-02-1600.webp",
+    "srcset": "/img/villa-event-day-after-day-after-02-800.webp 800w, /img/villa-event-day-after-day-after-02-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-oriental-night-oriental-night-03-1600",
+    "filename": "villa-event-oriental-night-oriental-night-03-1600.webp",
+    "aspectRatio": 0.6666666666666666,
+    "width": 1600,
+    "height": 2400,
+    "src": "/img/villa-event-oriental-night-oriental-night-03-1600.webp",
+    "srcset": "/img/villa-event-oriental-night-oriental-night-03-800.webp 800w, /img/villa-event-oriental-night-oriental-night-03-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-party-party-04-1600",
+    "filename": "villa-event-party-party-04-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-event-party-party-04-1600.webp",
+    "srcset": "/img/villa-event-party-party-04-800.webp 800w, /img/villa-event-party-party-04-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-party-party-05-1600",
+    "filename": "villa-event-party-party-05-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-event-party-party-05-1600.webp",
+    "srcset": "/img/villa-event-party-party-05-800.webp 800w, /img/villa-event-party-party-05-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-oriental-night-oriental-night-06-1600",
+    "filename": "villa-event-oriental-night-oriental-night-06-1600.webp",
+    "aspectRatio": 1.5009380863039399,
+    "width": 1600,
+    "height": 1066,
+    "src": "/img/villa-event-oriental-night-oriental-night-06-1600.webp",
+    "srcset": "/img/villa-event-oriental-night-oriental-night-06-800.webp 800w, /img/villa-event-oriental-night-oriental-night-06-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-oriental-night-oriental-night-07-1600",
+    "filename": "villa-event-oriental-night-oriental-night-07-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-event-oriental-night-oriental-night-07-1600.webp",
+    "srcset": "/img/villa-event-oriental-night-oriental-night-07-800.webp 800w, /img/villa-event-oriental-night-oriental-night-07-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-oriental-night-oriental-night-08-1600",
+    "filename": "villa-event-oriental-night-oriental-night-08-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-event-oriental-night-oriental-night-08-1600.webp",
+    "srcset": "/img/villa-event-oriental-night-oriental-night-08-800.webp 800w, /img/villa-event-oriental-night-oriental-night-08-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-oriental-night-oriental-night-09-1600",
+    "filename": "villa-event-oriental-night-oriental-night-09-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-event-oriental-night-oriental-night-09-1600.webp",
+    "srcset": "/img/villa-event-oriental-night-oriental-night-09-800.webp 800w, /img/villa-event-oriental-night-oriental-night-09-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-oriental-night-oriental-night-10-1600",
+    "filename": "villa-event-oriental-night-oriental-night-10-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-event-oriental-night-oriental-night-10-1600.webp",
+    "srcset": "/img/villa-event-oriental-night-oriental-night-10-800.webp 800w, /img/villa-event-oriental-night-oriental-night-10-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-oriental-night-oriental-night-11-1600",
+    "filename": "villa-event-oriental-night-oriental-night-11-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-event-oriental-night-oriental-night-11-1600.webp",
+    "srcset": "/img/villa-event-oriental-night-oriental-night-11-800.webp 800w, /img/villa-event-oriental-night-oriental-night-11-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-oriental-night-oriental-night-12-1600",
+    "filename": "villa-event-oriental-night-oriental-night-12-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-event-oriental-night-oriental-night-12-1600.webp",
+    "srcset": "/img/villa-event-oriental-night-oriental-night-12-800.webp 800w, /img/villa-event-oriental-night-oriental-night-12-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-oriental-night-oriental-night-13-1600",
+    "filename": "villa-event-oriental-night-oriental-night-13-1600.webp",
+    "aspectRatio": 1.5009380863039399,
+    "width": 1600,
+    "height": 1066,
+    "src": "/img/villa-event-oriental-night-oriental-night-13-1600.webp",
+    "srcset": "/img/villa-event-oriental-night-oriental-night-13-800.webp 800w, /img/villa-event-oriental-night-oriental-night-13-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
+  },
+  {
+    "key": "villa-event-oriental-night-oriental-night-14-1600",
+    "filename": "villa-event-oriental-night-oriental-night-14-1600.webp",
+    "aspectRatio": 1.499531396438613,
+    "width": 1600,
+    "height": 1067,
+    "src": "/img/villa-event-oriental-night-oriental-night-14-1600.webp",
+    "srcset": "/img/villa-event-oriental-night-oriental-night-14-800.webp 800w, /img/villa-event-oriental-night-oriental-night-14-1600.webp 1600w",
+    "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 1200px"
   }
 ]
