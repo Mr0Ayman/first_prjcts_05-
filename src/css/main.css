@@ -3111,6 +3111,18 @@ html.reveal-all :is(.section, .service-page-wrap, .reveal-on-scroll, .services-g
 .demo-response-notice { margin: 8px 0 12px; color: var(--gold-light); font-family: var(--font-sans); font-size: 11px; text-align: center; }
 @media (min-width: 700px) { .home-metrics-grid { grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); } }
 
+/* Imported tariff list */
+.tariffs-page-section { padding-block: 56px; }
+.tariffs-category { margin-top: 42px; }
+.tariffs-category > h3 { margin: 0 0 16px; color: var(--bg-page); font-family: var(--font-serif); font-size: clamp(1.45rem, 2vw, 2rem); }
+.tariffs-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.tariffs-item { min-width: 0; padding: 18px; border: 1px solid rgba(201,169,110,.55); border-radius: var(--radius-md); background: var(--bg-surface); }
+.tariffs-item h4 { margin: 0; color: var(--text-primary); font-family: var(--font-body); font-size: 1.08rem; font-weight: 500; overflow-wrap: anywhere; }
+.tariffs-price { margin: 10px 0 0; color: var(--gold-text, #7a5c24); font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; }
+.tariffs-unit { margin: 4px 0 0; color: var(--text-secondary); font-size: .88rem; }
+@media (min-width: 700px) { .tariffs-page-section { padding-block: 82px; } .tariffs-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; } }
+@media (min-width: 1050px) { .tariffs-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+
 html.intro-active { overflow: hidden; }
 :root { --home-header-offset: 84px; }
 .hero.hero--home { height: 100svh; min-height: 100svh; background: #0a1628; }

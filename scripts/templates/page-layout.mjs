@@ -387,6 +387,7 @@ return function renderPage({
             <li><a href="${urlFor(lang, 'contact')}">${dict.nav.contact}</a></li>
             <li><a href="${urlFor(lang, 'faq')}">${demo.faq.title[lang]}</a></li>
             <li><a href="${urlFor(lang, 'brochure')}">${demo.brochure.title[lang]}</a></li>
+            <li><a href="${urlFor(lang, 'tarifs')}">${lang === 'fr' ? 'Grille tarifaire 2026' : lang === 'es' ? 'Tarifas 2026' : '2026 price list'}</a></li>
             <li><a href="${urlFor(lang, 'nos-services')}">${dict.nav.services}</a></li>
           </ul>
         </div>

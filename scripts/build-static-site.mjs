@@ -96,6 +96,7 @@ const rawVillas = JSON.parse(fs.readFileSync('data/villas.json', 'utf8'));
 const demo = JSON.parse(fs.readFileSync('data/demo.json', 'utf8'));
 const rawServicesData = JSON.parse(fs.readFileSync('data/services.json', 'utf8'));
 const testimonials = JSON.parse(fs.readFileSync('data/testimonials.json', 'utf8'));
+const pricing = JSON.parse(fs.readFileSync('data/pricing.json', 'utf8'));
 function withoutDemoContent(value) {
   if (Array.isArray(value)) return value.map(withoutDemoContent).filter(item => item !== undefined);
   if (!value || typeof value !== 'object') return value;
@@ -199,4 +200,4 @@ const renderPage = createPageRenderer({
   eventsIslandsScriptSrc
 });
 
-generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc });
+generatePages({ fs, path, distDir, site, villas, demo, servicesData, testimonials, pricing, i18n, getImageInfo, inlineIcon, escapeAttribute, shortServiceIntro, urlFor, renderPage, safeWriteFileSync, villasScriptSrc });
