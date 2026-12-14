@@ -7,13 +7,10 @@
   "translated": true,
   "TODO_CLIENT": [
     "TODO_CLIENT: confirm prices are current and may be published under this brand name.",
-    "TODO_CLIENT: confirm the unit for “Menu enfant : Nuggets, kefta ou poulet servis avec frites ou pâtes. Dessert : Fruit, yaourt ou compote (7-12 ans) {Moins de 7 ans : gratuit}”; the PDF quantity does not identify a person, piece or group size.",
     "TODO_CLIENT: confirm the unit for “Déjeuner”; the PDF quantity does not identify a person, piece or group size.",
     "TODO_CLIENT: confirm the unit for “Dîner”; the PDF quantity does not identify a person, piece or group size.",
     "TODO_CLIENT: confirm the unit for “Gâteaux Sablés, plusieurs sortes au (KG)”; the PDF quantity does not identify a person, piece or group size.",
     "TODO_CLIENT: confirm the unit for “Pâtisserie marocaine plusieurs sortes amande au (KG)”; the PDF quantity does not identify a person, piece or group size.",
-    "TODO_CLIENT: confirm the unit for “Apéritifs salés 8 sorts 16 bouchés par pax”; the PDF quantity does not identify a person, piece or group size.",
-    "TODO_CLIENT: confirm the unit for “Apéritifs salés & sucrés ( Dinatoire) 12 sorts 24 bouchés par pax”; the PDF quantity does not identify a person, piece or group size.",
     "TODO_CLIENT: confirm the unit for “Petite-Déjeuner”; the PDF quantity does not identify a person, piece or group size."
   ],
   "categories": [
@@ -75,16 +72,15 @@
           "translated": true,
           "amount": 15,
           "currency": "EUR",
-          "unit": null,
-          "quantity": "1",
+          "unit": "per_person",
+          "quantity": "1 pax",
           "priceText": null,
           "priceSeenOn": "2026-12-13",
           "source": {
             "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
             "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
           },
-          "comparison": "same",
-          "todo": "TODO_CLIENT: confirm the unit for “Menu enfant : Nuggets, kefta ou poulet servis avec frites ou pâtes. Dessert : Fruit, yaourt ou compote (7-12 ans) {Moins de 7 ans : gratuit}”; the PDF quantity does not identify a person, piece or group size."
+          "comparison": "same"
         },
         {
           "category": "catering",
@@ -520,7 +516,7 @@
           "translated": true,
           "amount": 25,
           "currency": "EUR",
-          "unit": null,
+          "unit": "per_person",
           "quantity": "1",
           "priceText": null,
           "priceSeenOn": "2026-12-13",
@@ -528,8 +524,7 @@
             "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
             "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
           },
-          "comparison": "same",
-          "todo": "TODO_CLIENT: confirm the unit for “Apéritifs salés 8 sorts 16 bouchés par pax”; the PDF quantity does not identify a person, piece or group size."
+          "comparison": "same"
         },
         {
           "category": "catering",
@@ -541,7 +536,7 @@
           "translated": true,
           "amount": 35,
           "currency": "EUR",
-          "unit": null,
+          "unit": "per_person",
           "quantity": "1",
           "priceText": null,
           "priceSeenOn": "2026-12-13",
@@ -549,8 +544,7 @@
             "fr": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/grille-tarifaires-en-francais-2026-1.pdf",
             "en": "https://marrakechseminairesmaisondhotes.com/wp-content/uploads/2026/07/GRILLE-TARIFAIRE-2026-MARRAKECH-CITY-1.pdf"
           },
-          "comparison": "same",
-          "todo": "TODO_CLIENT: confirm the unit for “Apéritifs salés & sucrés ( Dinatoire) 12 sorts 24 bouchés par pax”; the PDF quantity does not identify a person, piece or group size."
+          "comparison": "same"
         },
         {
           "category": "catering",
