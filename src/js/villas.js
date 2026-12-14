@@ -21,6 +21,33 @@ if (form && cards.length) {
     emptyState.hidden = visible > 0;
   };
 
+  const resolveGroupValue = (raw) => {
+    if (!raw || !groupSelect) return '';
+    const trimmed = raw.trim();
+    if ([...groupSelect.options].some(opt => opt.value === trimmed)) return trimmed;
+    const count = Number.parseInt(trimmed, 10);
+    if (!Number.isFinite(count) || count <= 0) return '';
+    if (count <= 10) return 'up-to-10';
+    if (count <= 20) return '11-20';
+    if (count <= 40) return '21-40';
+    return '41-plus';
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const initialEvent = params.get('event')?.trim() || '';
+  const initialGuests = params.get('guests') || params.get('group') || '';
+
+  if (initialEvent && eventSelect && [...eventSelect.options].some(opt => opt.value === initialEvent)) {
+    eventSelect.value = initialEvent;
+  }
+  const resolvedGroup = resolveGroupValue(initialGuests);
+  if (resolvedGroup && groupSelect) {
+    groupSelect.value = resolvedGroup;
+  }
+  if (initialEvent || resolvedGroup) {
+    filterCards();
+  }
+
   form.addEventListener('change', filterCards);
   form.addEventListener('reset', () => requestAnimationFrame(filterCards));
 }

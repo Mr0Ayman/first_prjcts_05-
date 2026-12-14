@@ -14,6 +14,7 @@
       "contact.luxurymanoir@gmail.com",
       "nadiastrass@gmail.com"
     ],
+    "emailCompanyDomain": "TODO_CLIENT: company-domain email",
     "whatsapp": "212619918223",
     "social": {
       "facebook": "https://www.facebook.com/profile.php?id=100094674983961",
@@ -551,7 +552,8 @@
   "TODO_CLIENT": [
     "TODO_CLIENT: confirmed response time",
     "TODO_CLIENT: confirm key figures (10+ years, 500+ events, 6 venues, 3 languages)",
-    "TODO_CLIENT: team-building service description"
+    "TODO_CLIENT: team-building service description",
+    "TODO_CLIENT: validate home process steps and response time"
   ],
   "showDemoContent": false
 }

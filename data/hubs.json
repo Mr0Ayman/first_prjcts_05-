@@ -1,0 +1,700 @@
+{
+  "seminaires": {
+    "slug": "seminaires",
+    "activeNav": "seminars",
+    "quoteServiceSlug": "seminaires",
+    "hero": {
+      "image": "/img/palais-paradis-facade.webp",
+      "alt": {
+        "fr": "Palais Paradis Hôtel à Marrakech pour séminaires d'entreprise",
+        "en": "Palais Paradis Hotel in Marrakech for corporate seminars",
+        "es": "Palais Paradis Hotel en Marrakech para seminarios de empresa"
+      },
+      "title": {
+        "fr": "Séminaires d'entreprise",
+        "en": "Corporate Seminars",
+        "es": "Seminarios de Empresa"
+      },
+      "promise": {
+        "fr": "Des villas privatisées à Marrakech avec une organisatrice dédiée à votre équipe.",
+        "en": "Exclusive Marrakech villas with a dedicated organiser for your team.",
+        "es": "Villas privatizadas en Marrakech con una organizadora dedicada a su equipo."
+      },
+      "quoteCta": {
+        "fr": "Demander un devis",
+        "en": "Request a Quote",
+        "es": "Pedir presupuesto"
+      },
+      "whatsappLabel": {
+        "fr": "WhatsApp",
+        "en": "WhatsApp",
+        "es": "WhatsApp"
+      }
+    },
+    "seo": {
+      "title": {
+        "fr": "Séminaires à Marrakech | Marrakech Séminaire",
+        "en": "Seminars in Marrakech | Marrakech Séminaire",
+        "es": "Seminarios en Marrakech | Marrakech Séminaire"
+      },
+      "description": {
+        "fr": "Organisez votre séminaire à Marrakech dans un lieu privatisé avec l'accompagnement de Nadia.",
+        "en": "Plan your seminar in a private Marrakech venue with support from Nadia.",
+        "es": "Organice su seminario en un espacio privado de Marrakech con el acompañamiento de Nadia."
+      }
+    },
+    "sections": [
+      {
+        "type": "included",
+        "label": {
+          "fr": "Inclus",
+          "en": "Included",
+          "es": "Incluido"
+        },
+        "title": {
+          "fr": "Ce que nous prenons en charge",
+          "en": "What we take care of",
+          "es": "De lo que nos encargamos"
+        },
+        "intro": {
+          "fr": "Un séminaire réussi ne se résume pas à une salle et à un ordre du jour. C'est l'occasion de réunir votre équipe dans un cadre qui inspire, loin du quotidien, et de repartir avec plus d'énergie et de cohésion.",
+          "en": "A successful seminar is more than just a meeting room and an agenda. It is an opportunity to bring your team together in an inspiring setting, far from the daily grind, returning with heightened energy and cohesion.",
+          "es": "Un seminario exitoso va mucho más allá de una sala y un orden del día. Es la oportunidad de reunir a su equipo en un entorno inspirador, lejos de la rutina, volviendo con mayor energía y cohesión."
+        },
+        "items": [
+          {
+            "icon": "key-round",
+            "title": {
+              "fr": "Le lieu en exclusivité",
+              "en": "Exclusive venue",
+              "es": "El lugar en exclusiva"
+            },
+            "text": {
+              "fr": "Une villa, un riad ou un domaine réservé à votre équipe parmi nos six établissements à Marrakech.",
+              "en": "A villa, riad or estate reserved solely for your team across our six Marrakech properties.",
+              "es": "Una villa, un riad o una finca reservada para su equipo entre nuestros seis establecimientos en Marrakech."
+            }
+          },
+          {
+            "icon": "door-open",
+            "title": {
+              "fr": "L'hébergement",
+              "en": "Accommodation",
+              "es": "El alojamiento"
+            },
+            "text": {
+              "fr": "Des propriétés de 5 à 60 chambres pour loger vos collaborateurs sur place.",
+              "en": "Properties from 5 to 60 bedrooms to accommodate your team on-site.",
+              "es": "Propiedades de 5 a 60 habitaciones para alojar a su equipo en el lugar."
+            }
+          },
+          {
+            "icon": "utensils",
+            "title": {
+              "fr": "Les repas",
+              "en": "Meals",
+              "es": "Las comidas"
+            },
+            "text": {
+              "fr": "Cuisine marocaine et dégustations orientales pour les repas de votre équipe.",
+              "en": "Moroccan cuisine and oriental tastings for your team's meals.",
+              "es": "Cocina marroquí y degustaciones orientales para las comidas de su equipo."
+            }
+          },
+          {
+            "icon": "plane",
+            "title": {
+              "fr": "Le transfert aéroport",
+              "en": "Airport transfer",
+              "es": "El traslado al aeropuerto"
+            },
+            "text": {
+              "fr": "Accueil de votre équipe dès son arrivée à l'aéroport.",
+              "en": "A welcome for your team on arrival at the airport.",
+              "es": "Recepción de su equipo a su llegada al aeropuerto."
+            }
+          },
+          {
+            "icon": "user-round",
+            "title": {
+              "fr": "Votre organisatrice dédiée",
+              "en": "Dedicated organiser",
+              "es": "Organizadora dedicada"
+            },
+            "text": {
+              "fr": "Nadia est votre organisatrice dédiée et votre interlocutrice principale.",
+              "en": "Nadia is your dedicated organiser and main point of contact.",
+              "es": "Nadia es su organizadora dedicada y su principal interlocutora."
+            }
+          },
+          {
+            "icon": "sparkles",
+            "title": {
+              "fr": "Les animations de soirée",
+              "en": "Evening entertainment",
+              "es": "Animación nocturna"
+            },
+            "text": {
+              "fr": "Performances de nos DJ, cracheur de feu et groupe folklorique pour vos soirées d'équipe.",
+              "en": "Performances by our DJs, fire performer and folklore troupe for your team evenings.",
+              "es": "Actuaciones de nuestros DJ, tragafuegos y grupo folclórico para sus veladas de equipo."
+            }
+          }
+        ]
+      },
+      {
+        "type": "programme",
+        "label": {
+          "fr": "Programme",
+          "en": "Programme",
+          "es": "Programa"
+        },
+        "title": {
+          "fr": "Exemple de programme, adaptable",
+          "en": "Sample programme, adaptable",
+          "es": "Programa de ejemplo, adaptable"
+        },
+        "note": {
+          "fr": "Sur deux jours — chaque créneau s'adapte à vos objectifs et à vos horaires.",
+          "en": "Across two days — every slot adapts to your goals and schedule.",
+          "es": "En dos días — cada franja se adapta a sus objetivos y horarios."
+        },
+        "days": [
+          {
+            "title": {
+              "fr": "Jour 1",
+              "en": "Day 1",
+              "es": "Día 1"
+            },
+            "items": [
+              {
+                "time": "08:30",
+                "text": {
+                  "fr": "Accueil et café",
+                  "en": "Welcome and coffee",
+                  "es": "Bienvenida y café"
+                }
+              },
+              {
+                "time": "09:00",
+                "text": {
+                  "fr": "Première session de travail",
+                  "en": "First working session",
+                  "es": "Primera sesión de trabajo"
+                }
+              },
+              {
+                "time": "10:30",
+                "text": {
+                  "fr": "Pause café",
+                  "en": "Coffee break",
+                  "es": "Pausa de café"
+                }
+              },
+              {
+                "time": "11:00",
+                "text": {
+                  "fr": "Ateliers et échanges",
+                  "en": "Workshops and discussion",
+                  "es": "Talleres e intercambio"
+                }
+              },
+              {
+                "time": "12:30",
+                "text": {
+                  "fr": "Déjeuner",
+                  "en": "Lunch",
+                  "es": "Almuerzo"
+                }
+              },
+              {
+                "time": "14:00",
+                "text": {
+                  "fr": "Reprise des sessions",
+                  "en": "Afternoon sessions",
+                  "es": "Reanudación de las sesiones"
+                }
+              },
+              {
+                "time": "16:00",
+                "text": {
+                  "fr": "Pause et activité d'équipe",
+                  "en": "Break and team activity",
+                  "es": "Pausa y actividad de equipo"
+                }
+              },
+              {
+                "time": "19:30",
+                "text": {
+                  "fr": "Dîner",
+                  "en": "Dinner",
+                  "es": "Cena"
+                }
+              },
+              {
+                "time": "22:00",
+                "text": {
+                  "fr": "Fin de journée",
+                  "en": "End of day",
+                  "es": "Fin de la jornada"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "fr": "Jour 2",
+              "en": "Day 2",
+              "es": "Día 2"
+            },
+            "items": [
+              {
+                "time": "09:00",
+                "text": {
+                  "fr": "Session de travail matinale",
+                  "en": "Morning working session",
+                  "es": "Sesión de trabajo matinal"
+                }
+              },
+              {
+                "time": "10:30",
+                "text": {
+                  "fr": "Pause café",
+                  "en": "Coffee break",
+                  "es": "Pausa de café"
+                }
+              },
+              {
+                "time": "11:00",
+                "text": {
+                  "fr": "Ateliers et synthèse",
+                  "en": "Workshops and wrap-up",
+                  "es": "Talleres y síntesis"
+                }
+              },
+              {
+                "time": "12:30",
+                "text": {
+                  "fr": "Déjeuner oriental",
+                  "en": "Oriental lunch",
+                  "es": "Almuerzo oriental"
+                }
+              },
+              {
+                "time": "14:30",
+                "text": {
+                  "fr": "Activité d'équipe ou excursion dans le désert d'Agafay",
+                  "en": "Team activity or excursion in the Agafay desert",
+                  "es": "Actividad de equipo o excursión al desierto de Agafay"
+                }
+              },
+              {
+                "time": "17:30",
+                "text": {
+                  "fr": "Transfert vers l'aéroport",
+                  "en": "Airport transfer",
+                  "es": "Traslado al aeropuerto"
+                }
+              }
+            ]
+          }
+        ],
+        "todo": "TODO_CLIENT: validate programme"
+      },
+      {
+        "type": "venues",
+        "label": {
+          "fr": "Établissements",
+          "en": "Venues",
+          "es": "Establecimientos"
+        },
+        "title": {
+          "fr": "Les lieux adaptés à votre séminaire",
+          "en": "Venues that fit your seminar",
+          "es": "Lugares adaptados a su seminario"
+        },
+        "intro": {
+          "fr": "Découvrez les propriétés recommandées pour l'accueil de séminaires, en toute exclusivité à Marrakech.",
+          "en": "Explore the properties suited to corporate seminars, exclusively privatised in Marrakech.",
+          "es": "Descubra las propiedades recomendadas para seminarios de empresa, en total exclusividad en Marrakech."
+        },
+        "filterEvent": "seminaires",
+        "ctaLabel": {
+          "fr": "Voir les villas pour séminaires",
+          "en": "View seminar venues",
+          "es": "Ver villas para seminarios"
+        }
+      },
+      {
+        "type": "addons",
+        "label": {
+          "fr": "Options",
+          "en": "Add-ons",
+          "es": "Opciones"
+        },
+        "title": {
+          "fr": "Personnaliser votre programme",
+          "en": "Add-ons for your event",
+          "es": "Complementos para su seminario"
+        },
+        "intro": {
+          "fr": "Cliquez sur une prestation pour ouvrir le formulaire de devis avec l'événement présélectionné.",
+          "en": "Select an option to open the quote form with the event type preselected.",
+          "es": "Seleccione una opción para abrir el formulario con el tipo de evento preseleccionado."
+        },
+        "serviceSlugs": [
+          "team-building",
+          "lancements-de-produit",
+          "stages-de-yoga",
+          "soirees-et-animations"
+        ],
+        "cardCta": {
+          "fr": "Demander un devis",
+          "en": "Request a quote",
+          "es": "Pedir presupuesto"
+        },
+        "allServicesLabel": {
+          "fr": "Voir tous nos services",
+          "en": "View all our services",
+          "es": "Ver todos nuestros servicios"
+        },
+        "allServicesSlug": "nos-services"
+      },
+      {
+        "type": "proof",
+        "label": {
+          "fr": "Références",
+          "en": "Proof",
+          "es": "Referencias"
+        },
+        "title": {
+          "fr": "Ils nous font confiance",
+          "en": "Trusted by teams",
+          "es": "Confían en nosotros"
+        },
+        "clientLogos": []
+      },
+      {
+        "type": "quote",
+        "label": {
+          "fr": "Devis",
+          "en": "Quote",
+          "es": "Presupuesto"
+        },
+        "title": {
+          "fr": "Demander un devis séminaire",
+          "en": "Request a seminar quote",
+          "es": "Solicitar presupuesto de seminario"
+        },
+        "intro": {
+          "fr": "Indiquez vos besoins pour recevoir une proposition adaptée à votre équipe.",
+          "en": "Share your requirements to receive a tailored proposal for your team.",
+          "es": "Indíquenos sus necesidades para recibir una propuesta adaptada a su equipo."
+        },
+        "defaultEventSlug": "seminaires",
+        "extraFields": [
+          {
+            "name": "nights",
+            "type": "number",
+            "min": "1",
+            "label": {
+              "fr": "Nombre de nuits",
+              "en": "Number of nights",
+              "es": "Número de noches"
+            },
+            "placeholder": {
+              "fr": "ex. 2",
+              "en": "e.g. 2",
+              "es": "ej. 2"
+            }
+          },
+          {
+            "name": "budget",
+            "type": "text",
+            "label": {
+              "fr": "Fourchette budgétaire",
+              "en": "Budget range",
+              "es": "Presupuesto estimado"
+            },
+            "placeholder": {
+              "fr": "À préciser selon votre projet",
+              "en": "Optional — share your estimate",
+              "es": "Opcional — indique su estimación"
+            }
+          }
+        ]
+      }
+    ],
+    "todo": {
+      "proof": "TODO_CLIENT: real client testimonials (consent: true) and client logos"
+    }
+  },
+  "mariages-evenements": {
+    "slug": "mariages-evenements",
+    "activeNav": "private-events",
+    "quoteServiceSlug": "mariages",
+    "hero": {
+      "image": "/img/les-lys-magique-entree.webp",
+      "alt": {
+        "fr": "Domaine Les Lys Magique à Marrakech pour mariages Mille et Une Nuits et événements privés",
+        "en": "Les Lys Magique estate in Marrakech for Arabian Nights weddings and private events",
+        "es": "Finca Les Lys Magique en Marrakech para bodas Las Mil y Una Noches y eventos privados"
+      },
+      "title": {
+        "fr": "Mariages Mille et Une Nuits & Événements privés",
+        "en": "Arabian Nights Weddings & Private Events",
+        "es": "Bodas Mil y Una Noches y Eventos Privados"
+      },
+      "promise": {
+        "fr": "Célébrez votre mariage Mille et Une Nuits dans un lieu privatisé à Marrakech.",
+        "en": "Celebrate your Arabian Nights wedding in a private Marrakech venue.",
+        "es": "Celebre su boda de Las Mil y Una Noches en un espacio privado de Marrakech."
+      },
+      "quoteCta": {
+        "fr": "Demander un devis",
+        "en": "Request a Quote",
+        "es": "Pedir presupuesto"
+      },
+      "whatsappLabel": {
+        "fr": "WhatsApp",
+        "en": "WhatsApp",
+        "es": "WhatsApp"
+      }
+    },
+    "seo": {
+      "title": {
+        "fr": "Mariages & Événements à Marrakech | Marrakech Séminaire",
+        "en": "Weddings & Events in Marrakech | Marrakech Séminaire",
+        "es": "Bodas y Eventos en Marrakech | Marrakech Séminaire"
+      },
+      "description": {
+        "fr": "Célébrez votre mariage, anniversaire ou fête de famille à Marrakech dans un lieu privatisé avec Nadia.",
+        "en": "Celebrate your wedding, birthday or family gathering in a private Marrakech venue with Nadia.",
+        "es": "Celebre su boda, cumpleaños o reunión familiar en un espacio privado de Marrakech con Nadia."
+      }
+    },
+    "sections": [
+      {
+        "type": "concept",
+        "label": {
+          "fr": "Le mariage",
+          "en": "The wedding",
+          "es": "La boda"
+        },
+        "title": {
+          "fr": "Votre mariage Mille et Une Nuits",
+          "en": "Your Arabian Nights wedding",
+          "es": "Su boda Las Mil y Una Noches"
+        },
+        "paragraphs": [
+          {
+            "fr": "Votre mariage Mille et Une Nuits réunit vos proches dans un lieu privatisé à Marrakech. Nous vous accompagnons dans la préparation d'une célébration pensée autour de vos envies.",
+            "en": "An Arabian Nights wedding brings your loved ones together in a private Marrakech venue. We help you plan a celebration shaped around your wishes.",
+            "es": "Una boda de Las Mil y Una Noches reúne a sus seres queridos en un espacio privado de Marrakech. Le acompañamos para preparar una celebración a su gusto."
+          },
+          {
+            "fr": "Accueil à l'aéroport, cuisine orientale et animations avec DJ, cracheur de feu ou groupe folklorique : Nadia coordonne les services choisis pour votre réception.",
+            "en": "Airport welcome, oriental cuisine and entertainment with a DJ, fire performer or folklore group: Nadia coordinates the services chosen for your celebration.",
+            "es": "Recepción en el aeropuerto, cocina oriental y animación con DJ, tragafuegos o grupo folclórico: Nadia coordina los servicios elegidos para su celebración."
+          }
+        ],
+        "albumSlug": "mariages",
+        "galleryLinkLabel": {
+          "fr": "Découvrir la galerie",
+          "en": "Discover the Gallery",
+          "es": "Descubrir la Galería"
+        }
+      },
+      {
+        "type": "organiser",
+        "label": {
+          "fr": "Votre interlocutrice",
+          "en": "Your organiser",
+          "es": "Su organizadora"
+        },
+        "title": {
+          "fr": "Nadia, votre organisatrice dédiée",
+          "en": "Nadia, your dedicated organiser",
+          "es": "Nadia, su organizadora dedicada"
+        },
+        "text": {
+          "fr": "Nadia est votre organisatrice dédiée et votre interlocutrice principale pour préparer votre célébration.",
+          "en": "Nadia is your dedicated organiser and main point of contact as you plan your celebration.",
+          "es": "Nadia es su organizadora dedicada y su principal interlocutora para preparar su celebración."
+        },
+        "highlights": [
+          {
+            "fr": "Un interlocuteur unique de la préparation au séjour",
+            "en": "A single contact from planning through your stay",
+            "es": "Un único interlocutor desde la preparación hasta la estancia"
+          },
+          {
+            "fr": "Coordination des services retenus pour votre célébration",
+            "en": "Coordination of the services selected for your celebration",
+            "es": "Coordinación de los servicios elegidos para su celebración"
+          }
+        ],
+        "contactCta": {
+          "fr": "Contacter Nadia",
+          "en": "Contact Nadia",
+          "es": "Contactar con Nadia"
+        }
+      },
+      {
+        "type": "addons",
+        "label": {
+          "fr": "Célébrations",
+          "en": "Celebrations",
+          "es": "Celebraciones"
+        },
+        "title": {
+          "fr": "Autres célébrations",
+          "en": "Other celebrations",
+          "es": "Otras celebraciones"
+        },
+        "intro": {
+          "fr": "Cliquez sur l'occasion de votre choix pour ouvrir le formulaire avec le type d'événement présélectionné.",
+          "en": "Select a celebration to open the quote form with the event type preselected.",
+          "es": "Seleccione una celebración para abrir el formulario con el tipo de evento preseleccionado."
+        },
+        "serviceSlugs": [
+          "anniversaires",
+          "fetes-de-famille",
+          "soirees-et-animations"
+        ],
+        "cardCta": {
+          "fr": "Demander un devis",
+          "en": "Request a quote",
+          "es": "Pedir presupuesto"
+        }
+      },
+      {
+        "type": "venues",
+        "label": {
+          "fr": "Établissements",
+          "en": "Venues",
+          "es": "Establecimientos"
+        },
+        "title": {
+          "fr": "Les lieux adaptés à votre réception",
+          "en": "Venues that fit your celebration",
+          "es": "Lugares adaptados a su celebración"
+        },
+        "intro": {
+          "fr": "Des propriétés privatisées à Marrakech adaptées aux mariages et grandes réceptions.",
+          "en": "Exclusive Marrakech properties suited to weddings and celebrations.",
+          "es": "Propiedades privatizadas en Marrakech adaptadas a bodas y recepciones."
+        },
+        "filterEvent": "mariages",
+        "ctaLabel": {
+          "fr": "Voir les villas pour mariages",
+          "en": "View wedding venues",
+          "es": "Ver villas para bodas"
+        }
+      },
+      {
+        "type": "proof",
+        "label": {
+          "fr": "Témoignages",
+          "en": "Testimonials",
+          "es": "Testimonios"
+        },
+        "title": {
+          "fr": "Ils ont célébré chez nous",
+          "en": "Couples & families",
+          "es": "Celebraron con nosotros"
+        },
+        "clientLogos": []
+      },
+      {
+        "type": "quote",
+        "label": {
+          "fr": "Devis",
+          "en": "Quote",
+          "es": "Presupuesto"
+        },
+        "title": {
+          "fr": "Demander un devis pour votre événement",
+          "en": "Request a quote for your event",
+          "es": "Solicitar presupuesto para su evento"
+        },
+        "intro": {
+          "fr": "Précisez votre projet pour recevoir une proposition personnalisée.",
+          "en": "Tell us about your event to receive a tailored proposal.",
+          "es": "Cuéntenos sobre su evento para recibir una propuesta personalizada."
+        },
+        "defaultEventSlug": "mariages",
+        "extraFields": [
+          {
+            "name": "guestCount",
+            "type": "text",
+            "label": {
+              "fr": "Nombre d'invités",
+              "en": "Guest count",
+              "es": "Número de invitados"
+            },
+            "placeholder": {
+              "fr": "ex. 15 ou 60 personnes",
+              "en": "e.g. 15 or 60 guests",
+              "es": "ej. 15 o 60 invitados"
+            }
+          },
+          {
+            "name": "season",
+            "type": "select",
+            "label": {
+              "fr": "Saison souhaitée",
+              "en": "Preferred season",
+              "es": "Temporada deseada"
+            },
+            "options": [
+              {
+                "value": "",
+                "label": {
+                  "fr": "À définir",
+                  "en": "To be decided",
+                  "es": "Por definir"
+                }
+              },
+              {
+                "value": "Printemps",
+                "label": {
+                  "fr": "Printemps",
+                  "en": "Spring",
+                  "es": "Primavera"
+                }
+              },
+              {
+                "value": "Été",
+                "label": {
+                  "fr": "Été",
+                  "en": "Summer",
+                  "es": "Verano"
+                }
+              },
+              {
+                "value": "Automne",
+                "label": {
+                  "fr": "Automne",
+                  "en": "Autumn",
+                  "es": "Otoño"
+                }
+              },
+              {
+                "value": "Hiver",
+                "label": {
+                  "fr": "Hiver",
+                  "en": "Winter",
+                  "es": "Invierno"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "todo": {
+      "proof": "TODO_CLIENT: real wedding and private event testimonials (consent: true) and client logos"
+    }
+  }
+}

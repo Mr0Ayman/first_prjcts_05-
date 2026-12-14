@@ -1,4 +1,4 @@
-export function createPageRenderer({ fs, site, demo, i18n, getImageInfo, urlFor, servicesData, stylesheetHref, mainScriptSrc, villaIslandsScriptSrc, eventsIslandsScriptSrc }) {
+export function createPageRenderer({ fs, site, demo, legal, legalStatus, faq, i18n, getImageInfo, urlFor, servicesData, stylesheetHref, mainScriptSrc, villaIslandsScriptSrc, eventsIslandsScriptSrc }) {
 return function renderPage({
   lang = 'fr',
   slug = '',
@@ -19,6 +19,7 @@ return function renderPage({
   noindex = false,
   bodyClass = '',
   extraScripts = '',
+  heroActionsHtml = '',
   singleLocale = false
 }) {
   const dict = i18n[lang];
@@ -284,8 +285,8 @@ return function renderPage({
       ${isHomePage ? `<h1 class="hero-title home-intro-title"><span class="home-hero-mask"><span class="home-hero-line">Marrakech</span></span> <span class="home-hero-mask"><span class="home-hero-line">Séminaire</span></span> <span class="home-hero-mask"><em class="home-hero-line">Maison d'Hôtes</em></span></h1>` : `<h1 class="hero-title text-effect-title">${heroTitle}</h1>`}
       ${heroTagline ? `<span class="hero-tagline${isHomePage ? ' home-intro-tagline' : ''}">${heroTagline}</span>` : ''}
       <div class="hero-actions${isHomePage ? ' home-intro-actions' : ''}">
-        <button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">${dict.hero.cta}</button>
-        ${isHomePage ? `<a href="#nos-villas" class="hero-btn-villas">${dict.hero.villas}</a>` : ''}
+        ${heroActionsHtml || `<button type="button" class="hero-btn-quote js-hero-quote-btn js-open-quote">${dict.hero.cta}</button>
+        ${isHomePage ? `<a href="#nos-villas" class="hero-btn-villas">${dict.hero.villas}</a>` : ''}`}
       </div>
       ${isHomePage ? `<a class="hero-scroll-indicator home-intro-scroll" href="#main-content"><span>${dict.hero.scroll}</span><i aria-hidden="true"></i></a>` : ''}
       `}
@@ -308,7 +309,7 @@ return function renderPage({
         </div>
         <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 14.5px;">${dict.quoteModal.intro}</p>
         
-        <form id="quote-form">
+        <form id="quote-form" data-lang="${lang}" data-whatsapp="${site.business.whatsapp}">
           <input type="hidden" id="q-villa" name="villa" value="">
           <div class="form-group">
             <label class="form-label" for="q-name">${dict.quoteModal.fullName} *</label>
@@ -330,7 +331,7 @@ return function renderPage({
           </div>
           <div class="form-group">
             <label class="form-label" for="q-guests">${dict.quoteModal.guests}</label>
-            <input type="text" id="q-guests" name="guests" class="form-input" placeholder="ex. 30 personnes / 15 chambres">
+            <input type="text" id="q-guests" name="guests" class="form-input" placeholder="${dict.quoteModal.guestsPlaceholder || dict.quoteModal.guests}">
           </div>
           <div class="form-group">
             <label class="form-label" for="q-dates">${dict.quoteModal.dates}</label>
@@ -344,9 +345,7 @@ return function renderPage({
           <button type="submit" class="btn-clay" style="width: 100%; margin-top: 10px;">
             ${dict.quoteModal.whatsappSubmit}
           </button>
-          <p style="font-size: 12px; color: var(--text-secondary); text-align: center; margin-top: 14px;">
-            ${dict.quoteModal.disclaimer}
-          </p>
+          ${legalStatus.confidentialite.published ? `<p class="quote-consent">${dict.supportPages.consentBefore}<a href="${urlFor(lang, 'confidentialite')}">${dict.supportPages.consentLink}</a>${dict.supportPages.consentAfter}</p>` : ''}
         </form>
       </div>
       <div class="modal-fade-bottom" aria-hidden="true"></div>
@@ -385,9 +384,10 @@ return function renderPage({
           <p class="footer-heading">${dict.footer.linksTitle}</p>
           <ul class="footer-links">
             <li><a href="${urlFor(lang, 'contact')}">${dict.nav.contact}</a></li>
-            <li><a href="${urlFor(lang, 'faq')}">${demo.faq.title[lang]}</a></li>
-            <li><a href="${urlFor(lang, 'brochure')}">${demo.brochure.title[lang]}</a></li>
+            ${faq.items.some(item => item.validated) ? `<li><a href="${urlFor(lang, 'faq')}">${dict.supportPages.faqTitle}</a></li>` : ''}
+            <li><a href="${urlFor(lang, 'brochure')}">${dict.supportPages.brochureTitle}</a></li>
             <li><a href="${urlFor(lang, 'nos-services')}">${dict.nav.services}</a></li>
+            ${Object.entries(legalStatus).filter(([, status]) => status.published).map(([slug]) => `<li><a href="${urlFor(lang, slug)}">${legal[slug].title[lang]}</a></li>`).join('')}
           </ul>
         </div>
 
